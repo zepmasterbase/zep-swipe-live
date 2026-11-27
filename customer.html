@@ -1,24 +1,14 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080908">
-<title>Zep Swipe | Customer</title>
+<title>Zep Swipe | Customer Dashboard</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
-:root{
-  --bg:#080908;
-  --panel:#141714;
-  --panel2:#1b201b;
-  --lime:#b8ff3b;
-  --text:#f5f7f2;
-  --muted:#92998f;
-  --line:#292f28;
-  --red:#ff7777;
-  --radius:19px;
-}
+:root{--bg:#080908;--panel:#141714;--lime:#b8ff3b;--text:#f5f7f2;--muted:#92998f;--line:#292f28;--red:#ff7777}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif}
 button,input,textarea,select{font:inherit}
@@ -39,7 +29,7 @@ button{cursor:pointer}
 .btn.danger{background:#391c1c;color:#ffb2b2}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:22px;padding-top:22px}
-.sidebar{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px;height:max-content;position:sticky;top:15px}
+.sidebar{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:12px;height:max-content;position:sticky;top:15px}
 .navbtn{width:100%;display:flex;align-items:center;gap:12px;padding:13px;border:0;border-radius:12px;background:transparent;color:#d9ded5;text-align:left;margin:2px 0}
 .navbtn.active,.navbtn:hover{background:#26311c;color:var(--lime)}
 .navbtn span{width:23px;font-size:18px;text-align:center}
@@ -49,7 +39,7 @@ button{cursor:pointer}
 .welcome{margin:12px 0 22px}
 .welcome h1{font-size:clamp(25px,4vw,36px);margin:0 0 7px;letter-spacing:-1px}
 .welcome p{color:var(--muted);margin:0}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:19px;min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:19px;min-width:0}
 .card h2,.card h3{margin:0 0 12px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
 .grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -70,7 +60,6 @@ input:focus,textarea:focus,select:focus{border-color:var(--lime)}
 textarea{min-height:110px;resize:vertical}
 .pill{display:inline-flex;align-items:center;padding:5px 10px;border-radius:30px;background:#292e28;color:#ddd;font-size:11px;font-weight:800}
 .pill.green{background:#26391a;color:var(--lime)}
-.pill.red{background:#3a2020;color:#ffaaaa}
 .divider{height:1px;background:var(--line);margin:14px 0}
 .job,.service,.application{background:#101310;border:1px solid var(--line);border-radius:15px;padding:15px}
 .job+.job,.service+.service,.application+.application{margin-top:11px}
@@ -80,8 +69,8 @@ textarea{min-height:110px;resize:vertical}
 .success{color:var(--lime)}
 .auth{max-width:430px;margin:8vh auto;padding:28px}
 .auth-logo{width:95px;height:95px;object-fit:contain;display:block;margin:0 auto 12px}
-.auth h1{text-align:center}
-.auth p{text-align:center;color:var(--muted)}
+.auth h1,.auth p{text-align:center}
+.auth p{color:var(--muted)}
 .footer{text-align:center;padding:35px 0 12px;color:#777;font-size:12px}
 .footer img{width:65px;height:65px;object-fit:contain;display:block;margin:0 auto 8px}
 .modal{position:fixed;inset:0;background:#000c;display:grid;place-items:center;padding:15px;z-index:20}
@@ -97,1320 +86,396 @@ textarea{min-height:110px;resize:vertical}
 .chat-bubble{max-width:85%;padding:11px 14px;border-radius:14px;background:#242a23;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
 .chat-bubble.mine{margin-left:auto;background:#b8ff3b;color:#101510}
 .chat-time{display:block;font-size:10px;opacity:.7;margin-top:5px}
-@media(max-width:850px){
- .layout{grid-template-columns:1fr}
- .sidebar{position:static;display:flex;overflow:auto;gap:4px;padding:7px}
- .navbtn{width:auto;white-space:nowrap;padding:10px}
- .navbtn span{display:none}
-}
-@media(max-width:560px){
- .shell{padding:12px}
- .topbar{padding-bottom:13px}
- .top-actions .btn{padding:9px 11px}
- .top-actions #topName{display:none}
- .grid,.grid.two,.form-grid{grid-template-columns:1fr}
- .card{padding:15px}
- .welcome h1{font-size:25px}
- .hero-action{align-items:flex-start;flex-direction:column}
- .hero-action button{width:100%}
- .section-head{align-items:flex-start;flex-wrap:wrap}
- .sidebar{border-radius:13px}
- .navbtn{font-size:12px}
-}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;gap:4px;padding:7px}.navbtn{width:auto;white-space:nowrap;padding:10px}.navbtn span{display:none}}
+@media(max-width:560px){.shell{padding:12px}.topbar{padding-bottom:13px}.top-actions .btn{padding:9px 11px}.top-actions #topName{display:none}.grid,.grid.two,.form-grid{grid-template-columns:1fr}.card{padding:15px}.welcome h1{font-size:25px}.hero-action{align-items:flex-start;flex-direction:column}.hero-action button{width:100%}.section-head{align-items:flex-start;flex-wrap:wrap}.sidebar{border-radius:13px}.navbtn{font-size:12px}}
 </style>
 </head>
-
 <body>
 
-<!-- CUSTOMER LOGIN -->
 <div id="authView" class="shell">
-  <div class="card auth">
-    <img class="auth-logo" src="https://payhip.com/cdn-cgi/image/format=auto,width=1500/https://pe56d.s3.amazonaws.com/o_1jrl9bj473pej4dqgtbqh12315.png" alt="Zep Swipe">
-    <h1>Welcome to Zep Swipe</h1>
-    <p>Your free customer workspace. Discover talent and get things done.</p>
-
-    <div class="stack">
-      <div class="field">
-        <label>Email address</label>
-        <input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com">
-      </div>
-
-      <div class="field">
-        <label>Password</label>
-        <input id="authPassword" type="password" autocomplete="current-password" placeholder="Your password">
-      </div>
-
-      <button class="btn" id="loginBtn">Sign in</button>
-      <button class="btn secondary" id="signupBtn">Create free customer account</button>
-      <button class="btn ghost" id="resetBtn">Forgot password?</button>
-
-      <p class="small" id="authMessage"></p>
-      <div class="notice">100% free customer access. No subscription. No monthly fee.</div>
-    </div>
+ <div class="card auth">
+  <img class="auth-logo" src="https://payhip.com/cdn-cgi/image/format=auto,width=1500/https://pe56d.s3.amazonaws.com/o_1jrl9bj473pej4dqgtbqh12315.png" alt="Zep Swipe">
+  <h1>Welcome to Zep Swipe</h1>
+  <p>Your free customer workspace. Discover talent and get things done.</p>
+  <div class="stack">
+   <div class="field"><label>Email address</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
+   <div class="field"><label>Password</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="Your password"></div>
+   <button class="btn" id="loginBtn">Sign in</button>
+   <button class="btn secondary" id="signupBtn">Create free customer account</button>
+   <button class="btn ghost" id="resetBtn">Forgot password?</button>
+   <p class="small" id="authMessage"></p>
+   <div class="notice">100% free customer access. No subscription. No monthly fee.</div>
   </div>
+ </div>
 </div>
 
-<!-- MAIN DASHBOARD -->
 <div id="appView" class="shell hidden">
-
 <header class="topbar">
-  <div class="brand">
-    <img src="https://payhip.com/cdn-cgi/image/format=auto,width=1500/https://pe56d.s3.amazonaws.com/o_1jrl9bj473pej4dqgtbqh12315.png" alt="Zep Swipe">
-    <span>ZEP <span class="lime">SWIPE</span></span>
-  </div>
-
-  <div class="top-actions">
-    <span id="topName" class="muted small"></span>
-    <img id="topAvatar" class="avatar" alt="Profile">
-    <button class="btn secondary" id="refreshBtn" title="Refresh">↻</button>
-    <button class="btn secondary" id="logoutBtn">↗</button>
-  </div>
+ <div class="brand"><img src="https://payhip.com/cdn-cgi/image/format=auto,width=1500/https://pe56d.s3.amazonaws.com/o_1jrl9bj473pej4dqgtbqh12315.png" alt="Zep Swipe"><span>ZEP <span class="lime">SWIPE</span></span></div>
+ <div class="top-actions"><span id="topName" class="muted small"></span><img id="topAvatar" class="avatar" alt="Profile"><button class="btn secondary" id="refreshBtn">↻</button><button class="btn secondary" id="logoutBtn">↗</button></div>
 </header>
 
 <div class="layout">
-
 <aside class="sidebar">
-  <button class="navbtn active" data-page="overview"><span>⌂</span>Home</button>
-  <button class="navbtn" data-page="explore"><span>⌕</span>Explore</button>
-  <button class="navbtn" data-page="post"><span>＋</span>Post a job</button>
-  <button class="navbtn" data-page="jobs"><span>▤</span>My jobs</button>
-  <button class="navbtn" data-page="applications"><span>♧</span>Applications</button>
-  <button class="navbtn" data-page="messages"><span>✉</span>Messages</button>
-  <button class="navbtn" data-page="profile"><span>◎</span>Profile</button>
+ <button class="navbtn active" data-page="overview"><span>⌂</span>Home</button>
+ <button class="navbtn" data-page="explore"><span>⌕</span>Explore</button>
+ <button class="navbtn" data-page="post"><span>＋</span>Post a job</button>
+ <button class="navbtn" data-page="jobs"><span>▤</span>My jobs</button>
+ <button class="navbtn" data-page="applications"><span>♧</span>Applications</button>
+ <button class="navbtn" data-page="messages"><span>✉</span>Messages</button>
+ <button class="navbtn" data-page="profile"><span>◎</span>Profile</button>
 </aside>
 
 <main class="content">
-
-<!-- HOME -->
 <section id="page-overview" class="page">
-  <div class="welcome">
-    <div class="small muted" style="letter-spacing:2px">YOUR CUSTOMER WORKSPACE</div>
-    <h1>Welcome, <span id="welcomeName" class="lime">there</span> 👋</h1>
-    <p>Find skilled students. Get things done. Grow together.</p>
-  </div>
-
-  <div class="hero-action">
-    <div>
-      <h2>What do you need done?</h2>
-      <p>Connect with talented students ready to work.</p>
-    </div>
-    <button data-goto="post">＋ Post a job</button>
-  </div>
-
-  <div class="grid" style="margin-top:15px">
-    <div class="card stat-card">
-      <div class="small muted">My jobs</div>
-      <div class="stat" id="statJobs">0</div>
-      <div class="small muted">Jobs posted</div>
-    </div>
-
-    <div class="card stat-card">
-      <div class="small muted">Applications</div>
-      <div class="stat lime" id="statApps">0</div>
-      <div class="small muted">Student applications</div>
-    </div>
-
-    <div class="card stat-card">
-      <div class="small muted">In progress</div>
-      <div class="stat" id="statActive">0</div>
-      <div class="small muted">Approved applications</div>
-    </div>
-  </div>
-
-  <div class="grid two" style="margin-top:15px">
-    <div class="card">
-      <h3>Discover student talent</h3>
-      <p class="muted small">Explore student services, skills and offers.</p>
-      <button class="btn secondary" data-goto="explore">Explore services ↗</button>
-    </div>
-
-    <div class="card">
-      <h3>Your account is free</h3>
-      <p class="muted small">Post jobs and connect with students at no customer subscription cost.</p>
-      <span class="pill green">FREE CUSTOMER ACCESS</span>
-    </div>
-  </div>
-
-  <div class="card" style="margin-top:15px">
-    <div class="section-head">
-      <h2>Recent jobs</h2>
-      <button class="btn ghost" data-goto="jobs">View all</button>
-    </div>
-    <div id="recentJobs" class="stack">
-      <div class="empty">Your jobs will appear here.</div>
-    </div>
-  </div>
+ <div class="welcome"><div class="small muted">YOUR CUSTOMER WORKSPACE</div><h1>Welcome, <span id="welcomeName" class="lime">there</span> 👋</h1><p>Find skilled students. Get things done. Grow together.</p></div>
+ <div class="hero-action"><div><h2>What do you need done?</h2><p>Connect with talented students ready to work.</p></div><button data-goto="post">＋ Post a job</button></div>
+ <div class="grid" style="margin-top:15px">
+  <div class="card stat-card"><div class="small muted">My jobs</div><div class="stat" id="statJobs">0</div><div class="small muted">Jobs posted</div></div>
+  <div class="card stat-card"><div class="small muted">Applications</div><div class="stat lime" id="statApps">0</div><div class="small muted">Student applications</div></div>
+  <div class="card stat-card"><div class="small muted">In progress</div><div class="stat" id="statActive">0</div><div class="small muted">Approved applications</div></div>
+ </div>
+ <div class="grid two" style="margin-top:15px">
+  <div class="card"><h3>Discover student talent</h3><p class="muted small">Explore student services, skills and offers.</p><button class="btn secondary" data-goto="explore">Explore services ↗</button></div>
+  <div class="card"><h3>Your account is free</h3><p class="muted small">Post jobs and connect with students at no customer subscription cost.</p><span class="pill green">FREE CUSTOMER ACCESS</span></div>
+ </div>
+ <div class="card" style="margin-top:15px"><div class="section-head"><h2>Recent jobs</h2><button class="btn ghost" data-goto="jobs">View all</button></div><div id="recentJobs" class="stack"><div class="empty">Your jobs will appear here.</div></div></div>
 </section>
 
-<!-- EXPLORE -->
 <section id="page-explore" class="page hidden">
-  <div class="section-head">
-    <h2>Explore student services</h2>
-    <button class="btn secondary" id="refreshServices">Refresh</button>
-  </div>
-
-  <div class="field" style="margin-bottom:15px">
-    <label>Search skills and services</label>
-    <input id="serviceSearch" placeholder="Try graphic design, tutoring, writing...">
-  </div>
-
-  <div id="servicesList">
-    <div class="empty">Loading services...</div>
-  </div>
+ <div class="section-head"><h2>Explore student services</h2><button class="btn secondary" id="refreshServices">Refresh</button></div>
+ <div class="field" style="margin-bottom:15px"><label>Search skills and services</label><input id="serviceSearch" placeholder="Try graphic design, tutoring, writing..."></div>
+ <div id="servicesList"><div class="empty">Loading services...</div></div>
 </section>
 
-<!-- POST JOB -->
 <section id="page-post" class="page hidden">
-  <div class="section-head">
-    <h2>Post a job</h2>
+ <div class="section-head"><h2>Post a job</h2></div>
+ <div class="notice" style="margin-bottom:15px">Posting a job is free. Describe what you need and let students apply.</div>
+ <form id="jobForm" class="card stack">
+  <div class="form-grid">
+   <div class="field full"><label>Job title *</label><input name="title" required maxlength="100" placeholder="e.g. Design a business flyer"></div>
+   <div class="field full"><label>Description *</label><textarea name="description" required placeholder="Describe the task, expected result and requirements..."></textarea></div>
+   <div class="field"><label>Budget / Amount (ZAR)</label><input name="budget" type="number" min="0" step="0.01" placeholder="e.g. 350"><span class="small muted">Enter what you are willing to pay. Leave blank if you want to discuss the price.</span></div>
+   <div class="field"><label>Category</label><select name="category"><option value="">Choose category</option><option>Design</option><option>Writing</option><option>Photography</option><option>Video & Editing</option><option>Tutoring</option><option>Technology</option><option>Marketing</option><option>Events</option><option>Other</option></select></div>
+   <div class="field full"><label>Location (optional)</label><input name="location" placeholder="City or suburb"></div>
   </div>
-
-  <div class="notice" style="margin-bottom:15px">
-    Posting a job is free. Describe what you need and let students apply.
-  </div>
-
-  <form id="jobForm" class="card stack">
-    <div class="form-grid">
-
-      <div class="field full">
-        <label>Job title *</label>
-        <input name="title" required maxlength="100" placeholder="e.g. Design a business flyer">
-      </div>
-
-      <div class="field full">
-        <label>Description *</label>
-        <textarea name="description" required placeholder="Describe the task, expected result and requirements..."></textarea>
-      </div>
-
-      <div class="field">
-        <label>Category</label>
-        <select name="category">
-          <option value="">Choose category</option>
-          <option>Design</option>
-          <option>Writing</option>
-          <option>Photography</option>
-          <option>Video & Editing</option>
-          <option>Tutoring</option>
-          <option>Technology</option>
-          <option>Marketing</option>
-          <option>Events</option>
-          <option>Other</option>
-        </select>
-      </div>
-
-      <div class="field full">
-        <label>Location (optional)</label>
-        <input name="location" placeholder="City or suburb">
-      </div>
-
-    </div>
-
-    <button class="btn" id="publishJobBtn" type="submit">Publish job ↗</button>
-    <p id="jobFormMessage" class="small muted"></p>
-  </form>
+  <button class="btn" id="publishJobBtn" type="submit">Publish job ↗</button>
+  <p id="jobFormMessage" class="small muted"></p>
+ </form>
 </section>
 
-<!-- MY JOBS -->
 <section id="page-jobs" class="page hidden">
-  <div class="section-head">
-    <h2>My jobs</h2>
-    <button class="btn" data-goto="post">＋ Post a job</button>
-  </div>
-
-  <div id="jobsList">
-    <div class="empty">Loading your jobs...</div>
-  </div>
+ <div class="section-head"><h2>My jobs</h2><button class="btn secondary" data-goto="post">＋ New job</button></div>
+ <div id="jobsList"><div class="empty">Your jobs will appear here.</div></div>
 </section>
 
-<!-- APPLICATIONS -->
 <section id="page-applications" class="page hidden">
-  <div class="section-head">
-    <h2>Student applications</h2>
-    <button class="btn secondary" id="refreshApplications">Refresh</button>
-  </div>
-
-  <p class="muted small">Review student profiles and approve the right person for your job.</p>
-
-  <div id="applicationsList">
-    <div class="empty">Loading applications...</div>
-  </div>
+ <div class="section-head"><h2>Student applications</h2><button class="btn secondary" id="refreshApplications">Refresh</button></div>
+ <p class="muted small">Review student profiles and approve the right person for your job.</p>
+ <div id="applicationsList"><div class="empty">Loading applications...</div></div>
 </section>
 
-<!-- MESSAGES -->
 <section id="page-messages" class="page hidden">
-  <div class="section-head">
-    <h2>Messages</h2>
-    <button class="btn secondary" id="refreshMessages">Refresh</button>
-  </div>
-
-  <div class="notice">Private messaging is available for approved applications. Your database policies must enforce this access rule.</div>
-
-  <div id="messagesList" class="stack" style="margin-top:15px">
-    <div class="empty">Your approved conversations will appear here.</div>
-  </div>
+ <div class="section-head"><h2>Messages</h2><button class="btn secondary" id="refreshMessages">Refresh</button></div>
+ <div class="notice">Private messaging is available for approved applications.</div>
+ <div id="messagesList" class="stack" style="margin-top:15px"><div class="empty">Your approved conversations will appear here.</div></div>
 </section>
 
-<!-- PROFILE -->
 <section id="page-profile" class="page hidden">
-  <div class="section-head">
-    <h2>My profile</h2>
+ <div class="section-head"><h2>My profile</h2></div>
+ <form id="profileForm" class="card stack">
+  <div class="row"><img id="profilePreview" class="avatar" style="width:75px;height:75px" alt="Profile"><div><strong id="profileDisplayName">Customer</strong><div class="small muted">Zep Swipe customer account</div></div></div>
+  <div class="form-grid">
+   <div class="field"><label>Full name</label><input name="full_name" required></div>
+   <div class="field"><label>Phone</label><input name="phone" type="tel" placeholder="+27..."></div>
+   <div class="field"><label>Location</label><input name="location" placeholder="City or suburb"></div>
+   <div class="field"><label>Email</label><input id="profileEmail" disabled></div>
+   <div class="field full"><label>About me</label><textarea name="bio" placeholder="Tell students a little about yourself or your business"></textarea></div>
   </div>
-
-  <form id="profileForm" class="card stack">
-    <div class="row">
-      <img id="profilePreview" class="avatar" style="width:75px;height:75px" alt="Profile">
-      <div>
-        <strong id="profileDisplayName">Customer</strong>
-        <div class="small muted">Zep Swipe customer account</div>
-      </div>
-    </div>
-
-    <div class="form-grid">
-      <div class="field">
-        <label>Full name</label>
-        <input name="full_name" required>
-      </div>
-
-      <div class="field">
-        <label>Phone</label>
-        <input name="phone" type="tel" placeholder="+27...">
-      </div>
-
-      <div class="field">
-        <label>Location</label>
-        <input name="location" placeholder="City or suburb">
-      </div>
-
-      <div class="field">
-        <label>Email</label>
-        <input id="profileEmail" disabled>
-      </div>
-
-      <div class="field full">
-        <label>About me</label>
-        <textarea name="bio" placeholder="Tell students a little about yourself or your business"></textarea>
-      </div>
-    </div>
-
-    <button class="btn" type="submit">Save profile</button>
-    <p id="profileMessage" class="small muted"></p>
-  </form>
-
-  <div class="card stack" style="margin-top:15px">
-    <h3>Refer & invite</h3>
-
-    <div class="field">
-      <label>Your referral code</label>
-      <div class="row">
-        <input id="referralCode" readonly value="Loading...">
-        <button class="btn secondary" id="copyCodeBtn">Copy</button>
-      </div>
-    </div>
-
-    <div class="field">
-      <label>Your referral link</label>
-      <div class="row">
-        <input id="referralLink" readonly value="Loading...">
-        <button class="btn" id="copyLinkBtn">Copy link</button>
-      </div>
-    </div>
-  </div>
+  <button class="btn" type="submit">Save profile</button><p id="profileMessage" class="small muted"></p>
+ </form>
+ <div class="card stack" style="margin-top:15px"><h3>Refer & invite</h3><div class="field"><label>Your referral code</label><div class="row"><input id="referralCode" readonly value="Loading..."><button class="btn secondary" id="copyCodeBtn">Copy</button></div></div><div class="field"><label>Your referral link</label><div class="row"><input id="referralLink" readonly value="Loading..."><button class="btn" id="copyLinkBtn">Copy link</button></div></div></div>
 </section>
-
 </main>
 </div>
 
-<footer class="footer">
-  <img src="https://payhip.com/cdn-cgi/image/format=auto,width=1500/https://pe56d.s3.amazonaws.com/o_1jrl9bj473pej4dqgtbqh12315.png" alt="Zep Swipe">
-  <strong>ZEP SWIPE</strong>
-  <div>DISCOVER · EARN · CONNECT · BUILD</div>
-  <div style="margin-top:7px">Customer access is free.</div>
-</footer>
+<footer class="footer"><img src="https://payhip.com/cdn-cgi/image/format=auto,width=1500/https://pe56d.s3.amazonaws.com/o_1jrl9bj473pej4dqgtbqh12315.png" alt="Zep Swipe"><strong>ZEP SWIPE</strong><div>DISCOVER · EARN · CONNECT · BUILD</div><div style="margin-top:7px">Customer access is free.</div></footer>
 </div>
 
-<!-- CHAT MODAL -->
-<div id="chatModal" class="modal hidden">
-  <div class="modal-box">
-    <div class="section-head">
-      <div>
-        <h2 id="chatTitle">Conversation</h2>
-        <div class="small muted">Zep Swipe private chat</div>
-      </div>
-      <button class="btn ghost" id="closeChatBtn">Close</button>
-    </div>
-
-    <div id="chatMessages" class="chat-list">
-      <div class="empty">Loading messages...</div>
-    </div>
-
-    <form id="chatForm" class="row" style="margin-top:14px">
-      <input id="chatInput" placeholder="Write a message..." required maxlength="3000">
-      <button class="btn" id="sendChatBtn">Send</button>
-    </form>
-  </div>
-</div>
-
+<div id="chatModal" class="modal hidden"><div class="modal-box"><div class="section-head"><div><h2 id="chatTitle">Conversation</h2><div class="small muted">Zep Swipe private chat</div></div><button class="btn ghost" id="closeChatBtn">Close</button></div><div id="chatMessages" class="chat-list"><div class="empty">Loading messages...</div></div><form id="chatForm" class="row" style="margin-top:14px"><input id="chatInput" placeholder="Write a message..." required maxlength="3000"><button class="btn" id="sendChatBtn">Send</button></form></div></div>
 <div id="toast" class="toast hidden"></div>
 
 <script>
-/* ======================================
-   ZEP SWIPE CUSTOMER DASHBOARD
-   Replace the public anon/publishable key.
-   Never use the service_role key in this file.
-====================================== */
+/* ZEP SWIPE CUSTOMER DASHBOARD
+   Replace YOUR_AMON_KEY with your public anon/publishable key.
+   Never put your service_role key in frontend code.
+*/
+const SUPABASE_URL="https://qhwjtdsbkjfdgwevemiv.supabase.co";
+const SUPABASE_ANON_KEY="YOUR_AMON_KEY";
+const CUSTOMER_ROLE="customer";
+const ready=!!(window.supabase&&!SUPABASE_URL.includes("YOUR_")&&SUPABASE_ANON_KEY&&!SUPABASE_ANON_KEY.includes("YOUR_"));
+const sb=ready?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
 
-const SUPABASE_URL = "https://qhwjtdsbkjfdgwevemiv.supabase.co";
-const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFod2p0ZHNia2pmZGd3ZXZlbWl2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg1MTM2ODQsImV4cCI6MjEwNDA4OTY4NH0.BauF1Ef7dDUu3JRFSwl4WX3-8AYnIAcEC0nk58ryJTo";
+let currentUser=null,currentProfile=null,customerJobs=[],allApplications=[],activeApplication=null,toastTimer=null,serviceCache=[],messageChannel=null;
+const $=id=>document.getElementById(id);
 
-const CUSTOMER_ROLE = "customer";
-const PROFILE_BUCKET = "profile-images";
-
-const ready = !!(
-  window.supabase &&
-  SUPABASE_URL &&
-  !SUPABASE_URL.includes("YOUR_") &&
-  SUPABASE_ANON_KEY &&
-  !SUPABASE_ANON_KEY.includes("YOUR_")
-);
-
-const sb = ready
-  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
-  : null;
-
-let currentUser = null;
-let currentProfile = null;
-let customerJobs = [];
-let allApplications = [];
-let activeApplication = null;
-let toastTimer = null;
-let serviceCache = [];
-let messageChannel = null;
-
-const $ = id => document.getElementById(id);
-
-function escapeHTML(value){
-  return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  }[c]));
-}
-
-function money(value){
-  if(value === null || value === undefined || value === "") return "Budget not specified";
-
-  return Number(value).toLocaleString("en-ZA",{
-    style:"currency",
-    currency:"ZAR",
-    maximumFractionDigits:2
-  });
-}
-
-function initials(name){
-  return String(name || "Z").trim().split(/\s+/).slice(0,2)
-    .map(part=>part[0] || "").join("").toUpperCase();
-}
-
-function avatarFallback(name){
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100">
-    <rect width="100" height="100" fill="#252b24"/>
-    <text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle"
-      font-family="Arial" font-size="34" fill="#b8ff3b">${initials(name)}</text>
-  </svg>`;
-
-  return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
-}
-
-function notify(message){
-  $("toast").textContent = message;
-  $("toast").classList.remove("hidden");
-
-  clearTimeout(toastTimer);
-
-  toastTimer = setTimeout(()=>{
-    $("toast").classList.add("hidden");
-  },3200);
-}
-
-function showAuth(message=""){
-  $("authView").classList.remove("hidden");
-  $("appView").classList.add("hidden");
-  $("authMessage").textContent = message;
-}
-
-function showApp(){
-  $("authView").classList.add("hidden");
-  $("appView").classList.remove("hidden");
-}
+function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function money(value){if(value===null||value===undefined||value==="")return "Budget not specified";return Number(value).toLocaleString("en-ZA",{style:"currency",currency:"ZAR",maximumFractionDigits:2});}
+function initials(name){return String(name||"Z").trim().split(/\s+/).slice(0,2).map(p=>p[0]||"").join("").toUpperCase();}
+function avatarFallback(name){const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="#252b24"/><text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" font-family="Arial" font-size="34" fill="#b8ff3b">${initials(name)}</text></svg>`;return "data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(svg);}
+function notify(message){$("toast").textContent=message;$("toast").classList.remove("hidden");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.add("hidden"),3200);}
+function showAuth(message=""){$("authView").classList.remove("hidden");$("appView").classList.add("hidden");$("authMessage").textContent=message;}
+function showApp(){$("authView").classList.add("hidden");$("appView").classList.remove("hidden");}
 
 function showPage(page){
-  document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
-
-  const target = $("page-" + page);
-  if(target) target.classList.remove("hidden");
-
-  document.querySelectorAll(".navbtn").forEach(button=>{
-    button.classList.toggle("active",button.dataset.page===page);
-  });
-
-  if(page==="jobs") loadJobs();
-  if(page==="explore") loadServices();
-  if(page==="applications") loadApplications();
-  if(page==="messages") loadMessages();
+ document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+ const target=$("page-"+page);if(target)target.classList.remove("hidden");
+ document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ if(page==="jobs")loadJobs();
+ if(page==="explore")loadServices();
+ if(page==="applications")loadApplications();
+ if(page==="messages")loadMessages();
 }
-
-function showError(target,message){
-  $(target).innerHTML = `<div class="empty error">${escapeHTML(message)}</div>`;
-}
-
-/* AUTHENTICATION */
+function showError(target,message){$(target).innerHTML=`<div class="empty error">${escapeHTML(message)}</div>`;}
 
 async function authAction(type){
-  if(!ready){
-    showAuth("Please add your Supabase public anon/publishable key in the setup section.");
-    return;
-  }
-
-  const email = $("authEmail").value.trim();
-  const password = $("authPassword").value;
-
-  if(!email){
-    $("authMessage").textContent = "Enter your email address.";
-    return;
-  }
-
-  if(type!=="reset" && !password){
-    $("authMessage").textContent = "Enter your password.";
-    return;
-  }
-
-  $("authMessage").textContent = "Please wait...";
-
-  let result;
-
-  if(type==="login"){
-    result = await sb.auth.signInWithPassword({email,password});
-  }
-
-  if(type==="signup"){
-    result = await sb.auth.signUp({
-      email,
-      password,
-      options:{
-        data:{role:CUSTOMER_ROLE},
-        emailRedirectTo:location.origin + location.pathname
-      }
-    });
-  }
-
-  if(type==="reset"){
-    result = await sb.auth.resetPasswordForEmail(email,{
-      redirectTo:location.origin + location.pathname
-    });
-  }
-
-  if(result.error){
-    $("authMessage").textContent = result.error.message;
-    return;
-  }
-
-  if(type==="signup"){
-    $("authMessage").textContent =
-      "Your free account has been created. Check your email if verification is required, then sign in.";
-    return;
-  }
-
-  if(type==="reset"){
-    $("authMessage").textContent = "Password reset email sent.";
-    return;
-  }
-
-  if(result.data.session){
-    currentUser = result.data.user;
-    await boot();
-  }
+ if(!ready){showAuth("Please add your Supabase public anon/publishable key.");return;}
+ const email=$("authEmail").value.trim(),password=$("authPassword").value;
+ if(!email){$("authMessage").textContent="Enter your email address.";return;}
+ if(type!=="reset"&&!password){$("authMessage").textContent="Enter your password.";return;}
+ $("authMessage").textContent="Please wait...";
+ let result;
+ if(type==="login")result=await sb.auth.signInWithPassword({email,password});
+ if(type==="signup")result=await sb.auth.signUp({email,password,options:{data:{role:CUSTOMER_ROLE},emailRedirectTo:location.origin+location.pathname}});
+ if(type==="reset")result=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+ if(result.error){$("authMessage").textContent=result.error.message;return;}
+ if(type==="signup"){$("authMessage").textContent="Your free account has been created. Check your email if verification is required, then sign in.";return;}
+ if(type==="reset"){$("authMessage").textContent="Password reset email sent.";return;}
+ if(result.data.session){currentUser=result.data.user;await boot();}
 }
 
 async function boot(){
-  if(!ready){
-    showAuth("Add your Supabase public anon/publishable key first.");
-    return;
-  }
-
-  const {data,error} = await sb.auth.getSession();
-
-  if(error){
-    showAuth(error.message);
-    return;
-  }
-
-  if(!data.session){
-    currentUser = null;
-    showAuth();
-    return;
-  }
-
-  currentUser = data.session.user;
-
-  try{
-    await loadProfile();
-    await loadJobs(true);
-    await loadApplications(true);
-    updateStats();
-    showApp();
-  }catch(error){
-    console.error("CUSTOMER DASHBOARD START ERROR:",error);
-    showAuth(error.message || "Unable to load your customer account.");
-  }
+ if(!ready){showAuth("Add your Supabase public anon/publishable key first.");return;}
+ const {data,error}=await sb.auth.getSession();
+ if(error){showAuth(error.message);return;}
+ if(!data.session){currentUser=null;showAuth();return;}
+ currentUser=data.session.user;
+ try{await loadProfile();await loadJobs(true);await loadApplications(true);updateStats();showApp();}
+ catch(error){console.error("CUSTOMER DASHBOARD:",error);showAuth(error.message||"Unable to load your customer account.");}
 }
 
-/* PROFILE */
-
+/* CUSTOMER PROFILE */
 async function loadProfile(){
-  const {data,error} = await sb
-    .from("profiles")
-    .select("*")
-    .eq("id",currentUser.id)
-    .maybeSingle();
-
-  if(error) throw error;
-
-  if(!data){
-    const profile = {
-      id:currentUser.id,
-      email:currentUser.email,
-      role:CUSTOMER_ROLE,
-      full_name:currentUser.user_metadata?.full_name ||
-        currentUser.email?.split("@")[0] || "Customer"
-    };
-
-    const result = await sb.from("profiles")
-      .insert(profile)
-      .select()
-      .single();
-
-    if(result.error) throw result.error;
-
-    currentProfile = result.data;
-  }else{
-    if(data.role && data.role !== CUSTOMER_ROLE){
-      throw new Error("This account is not registered as a customer. Please use a customer account.");
-    }
-
-    currentProfile = data;
-  }
-
-  renderProfile();
+ const {data,error}=await sb.from("profiles").select("*").eq("id",currentUser.id).maybeSingle();
+ if(error)throw error;
+ if(!data){
+  const profile={id:currentUser.id,email:currentUser.email,role:CUSTOMER_ROLE,full_name:currentUser.user_metadata?.full_name||currentUser.email?.split("@")[0]||"Customer"};
+  const result=await sb.from("profiles").insert(profile).select().single();
+  if(result.error)throw result.error;
+  currentProfile=result.data;
+ }else{
+  if(data.role&&data.role!==CUSTOMER_ROLE)throw new Error("This account is not registered as a customer.");
+  currentProfile=data;
+ }
+ renderProfile();
 }
-
 function renderProfile(){
-  const name = currentProfile?.full_name ||
-    currentUser.email?.split("@")[0] || "Customer";
-
-  const avatar = currentProfile?.avatar_url || avatarFallback(name);
-
-  $("welcomeName").textContent = name.split(" ")[0];
-  $("topName").textContent = name;
-  $("topAvatar").src = avatar;
-  $("profilePreview").src = avatar;
-  $("profileDisplayName").textContent = name;
-  $("profileEmail").value = currentUser.email || "";
-
-  const form = $("profileForm");
-
-  form.elements.full_name.value = currentProfile?.full_name || "";
-  form.elements.phone.value = currentProfile?.phone || "";
-  form.elements.location.value = currentProfile?.location || "";
-  form.elements.bio.value = currentProfile?.bio || "";
-
-  $("referralCode").value = currentProfile?.referral_code || "Not configured";
-
-  $("referralLink").value = currentProfile?.referral_code
-    ? `${location.origin}${location.pathname}?ref=${encodeURIComponent(currentProfile.referral_code)}`
-    : "Referral link not configured";
+ const name=currentProfile?.full_name||currentUser.email?.split("@")[0]||"Customer";
+ const avatar=currentProfile?.avatar_url||avatarFallback(name);
+ $("welcomeName").textContent=name.split(" ")[0];$("topName").textContent=name;$("topAvatar").src=avatar;$("profilePreview").src=avatar;$("profileDisplayName").textContent=name;$("profileEmail").value=currentUser.email||"";
+ const f=$("profileForm");f.elements.full_name.value=currentProfile?.full_name||"";f.elements.phone.value=currentProfile?.phone||"";f.elements.location.value=currentProfile?.location||"";f.elements.bio.value=currentProfile?.bio||"";
+ $("referralCode").value=currentProfile?.referral_code||"Not configured";
+ $("referralLink").value=currentProfile?.referral_code?`${location.origin}${location.pathname}?ref=${encodeURIComponent(currentProfile.referral_code)}`:"Referral link not configured";
 }
-
 async function saveProfile(event){
-  event.preventDefault();
-
-  const form = event.currentTarget;
-  const message = $("profileMessage");
-
-  message.textContent = "Saving...";
-
-  const patch = {
-    id:currentUser.id,
-    email:currentUser.email,
-    role:CUSTOMER_ROLE,
-    full_name:form.elements.full_name.value.trim(),
-    phone:form.elements.phone.value.trim(),
-    location:form.elements.location.value.trim(),
-    bio:form.elements.bio.value.trim(),
-    updated_at:new Date().toISOString()
-  };
-
-  const {data,error} = await sb.from("profiles")
-    .update(patch)
-    .eq("id",currentUser.id)
-    .select()
-    .single();
-
-  if(error){
-    console.error("PROFILE UPDATE:",error);
-    message.textContent = error.message;
-    message.className = "small error";
-    return;
-  }
-
-  currentProfile = data;
-  renderProfile();
-
-  message.textContent = "Profile updated successfully.";
-  message.className = "small success";
-
-  notify("Profile saved.");
+ event.preventDefault();const f=event.currentTarget,m=$("profileMessage");m.textContent="Saving...";
+ const patch={id:currentUser.id,email:currentUser.email,role:CUSTOMER_ROLE,full_name:f.elements.full_name.value.trim(),phone:f.elements.phone.value.trim(),location:f.elements.location.value.trim(),bio:f.elements.bio.value.trim(),updated_at:new Date().toISOString()};
+ const {data,error}=await sb.from("profiles").update(patch).eq("id",currentUser.id).select().single();
+ if(error){m.textContent=error.message;m.className="small error";return;}
+ currentProfile=data;renderProfile();m.textContent="Profile updated successfully.";m.className="small success";notify("Profile saved.");
 }
 
 /* JOBS */
-
 async function loadJobs(silent=false){
-  if(!currentUser) return;
-
-  if(!silent){
-    $("jobsList").innerHTML = '<div class="empty">Loading your jobs...</div>';
-  }
-
-  const {data,error} = await sb.from("jobs")
-    .select("*")
-    .eq("created_by",currentUser.id)
-    .order("created_at",{ascending:false});
-
-  if(error){
-    console.error("CUSTOMER JOBS:",error);
-
-    if(!silent) showError("jobsList",error.message);
-
-    return;
-  }
-
-  customerJobs = data || [];
-
-  renderJobs();
-  renderRecentJobs();
-  updateStats();
+ if(!currentUser)return;
+ if(!silent)$("jobsList").innerHTML='<div class="empty">Loading your jobs...</div>';
+ const {data,error}=await sb.from("jobs").select("*").eq("created_by",currentUser.id).order("created_at",{ascending:false});
+ if(error){console.error("CUSTOMER JOBS:",error);if(!silent)showError("jobsList",error.message);return;}
+ customerJobs=data||[];renderJobs();renderRecentJobs();updateStats();
 }
-
 function renderJobs(){
-  if(!customerJobs.length){
-    $("jobsList").innerHTML =
-      '<div class="empty">You have not posted any jobs yet. Post your first job to connect with students.</div>';
-
-    return;
-  }
-
-  $("jobsList").innerHTML = customerJobs.map(job=>`
-    <article class="job">
-      <div class="row between wrap">
-        <strong>${escapeHTML(job.title || "Untitled job")}</strong>
-        <span class="pill ${job.status==="open"?"green":""}">${escapeHTML(job.status || "open")}</span>
-      </div>
-
-      <p class="muted small">${escapeHTML(job.description || "")}</p>
-
-      <div class="row between wrap small">
-        <span>${escapeHTML(job.category || "General task")}</span>
-        <span>${escapeHTML(job.location || "Location flexible")}</span>
-      </div>
-
-      <div class="row wrap" style="margin-top:13px">
-        <button class="btn secondary" data-view-apps="${escapeHTML(job.id)}">View applications</button>
-
-        ${job.status==="open"
-          ? `<button class="btn ghost" data-pause-job="${escapeHTML(job.id)}">Pause job</button>`
-          : job.status==="paused"
-            ? `<button class="btn ghost" data-open-job="${escapeHTML(job.id)}">Reopen job</button>`
-            : ""}
-      </div>
-    </article>
-  `).join("");
+ if(!customerJobs.length){$("jobsList").innerHTML='<div class="empty">You have not posted any jobs yet. Post your first job to connect with students.</div>';return;}
+ $("jobsList").innerHTML=customerJobs.map(job=>`
+  <article class="job">
+   <div class="row between wrap"><strong>${escapeHTML(job.title||"Untitled job")}</strong><span class="pill ${job.status==="open"?"green":""}">${escapeHTML(job.status||"open")}</span></div>
+   <p class="muted small">${escapeHTML(job.description||"")}</p>
+   <div class="row between wrap small"><span>${escapeHTML(job.category||"General task")}</span><span>${escapeHTML(job.location||"Location flexible")}</span></div>
+   <div class="small lime" style="margin-top:8px">Budget: ${money(job.budget)}</div>
+   <div class="row wrap" style="margin-top:13px">
+    <button class="btn secondary" data-view-apps="${escapeHTML(job.id)}">View applications</button>
+    ${job.status==="open"?`<button class="btn ghost" data-pause-job="${escapeHTML(job.id)}">Pause job</button>`:job.status==="paused"?`<button class="btn ghost" data-open-job="${escapeHTML(job.id)}">Reopen job</button>`:""}
+   </div>
+  </article>`).join("");
 }
-
 function renderRecentJobs(){
-  const recent = customerJobs.slice(0,3);
-
-  $("recentJobs").innerHTML = recent.length
-    ? recent.map(job=>`
-      <div class="row between">
-        <div>
-          <strong>${escapeHTML(job.title)}</strong>
-          <div class="small muted">${escapeHTML(job.status || "open")}</div>
-        </div>
-        <span class="pill">${escapeHTML(job.category || "Job")}</span>
-      </div>
-      <div class="divider"></div>
-    `).join("")
-    : '<div class="empty">No jobs yet. Post your first job to get started.</div>';
+ const recent=customerJobs.slice(0,3);
+ $("recentJobs").innerHTML=recent.length?recent.map(job=>`<div class="row between"><div><strong>${escapeHTML(job.title)}</strong><div class="small muted">${escapeHTML(job.status||"open")}</div></div><span class="pill">${money(job.budget)}</span></div><div class="divider"></div>`).join(""):'<div class="empty">No jobs yet. Post your first job to get started.</div>';
 }
-
 async function createJob(event){
-  event.preventDefault();
-
-  const form = event.currentTarget;
-  const button = $("publishJobBtn");
-  const message = $("jobFormMessage");
-
-  button.disabled = true;
-  button.textContent = "Publishing...";
-  message.textContent = "";
-
-  const fd = new FormData(form);
-
-  const job = {
-    // created_by is required by the current jobs table.
-    // This insert deliberately avoids the previously missing columns.
-    created_by:currentUser.id,
-    title:String(fd.get("title") || "").trim(),
-    description:String(fd.get("description") || "").trim(),
-    category:fd.get("category") || null,
-    location:fd.get("location") || null,
-    status:"open"
-  };
-
-  if(!job.title || !job.description){
-    message.textContent = "Please complete the job title and description.";
-
-    button.disabled = false;
-    button.textContent = "Publish job ↗";
-
-    return;
-  }
-
-  const {error} = await sb.from("jobs").insert(job);
-
-  button.disabled = false;
-  button.textContent = "Publish job ↗";
-
-  if(error){
-    console.error("CREATE JOB:",error);
-
-    message.textContent = error.message;
-    message.className = "small error";
-
-    return;
-  }
-
-  form.reset();
-
-  message.textContent = "Your job has been published.";
-  message.className = "small success";
-
-  notify("Job published successfully.");
-
-  await loadJobs(true);
-  showPage("jobs");
+ event.preventDefault();
+ const form=event.currentTarget,button=$("publishJobBtn"),message=$("jobFormMessage");
+ button.disabled=true;button.textContent="Publishing...";message.textContent="";
+ const {data:authData,error:authError}=await sb.auth.getUser();
+ const signedInUser=authData?.user;
+ if(authError||!signedInUser){button.disabled=false;button.textContent="Publish job ↗";message.textContent="Your session has expired. Please sign in again.";message.className="small error";return;}
+ currentUser=signedInUser;
+ const fd=new FormData(form),enteredBudget=String(fd.get("budget")||"").trim();
+ if(enteredBudget!==""&&(!Number.isFinite(Number(enteredBudget))||Number(enteredBudget)<0)){button.disabled=false;button.textContent="Publish job ↗";message.textContent="Please enter a valid budget amount.";message.className="small error";return;}
+ const job={
+  created_by:signedInUser.id,
+  title:String(fd.get("title")||"").trim(),
+  description:String(fd.get("description")||"").trim(),
+  budget:enteredBudget!==""?Number(enteredBudget):null,
+  category:fd.get("category")||null,
+  location:fd.get("location")||null,
+  status:"open"
+ };
+ if(!job.title||!job.description){button.disabled=false;button.textContent="Publish job ↗";message.textContent="Please complete the job title and description.";return;}
+ const {error}=await sb.from("jobs").insert(job);
+ button.disabled=false;button.textContent="Publish job ↗";
+ if(error){
+  console.error("CREATE JOB:",error);
+  const isRls=error.code==="42501"||/row-level security|violates row-level/i.test(error.message||"");
+  message.textContent=isRls?"Supabase blocked this post. Check that the jobs INSERT policy allows authenticated users when created_by = auth.uid().":error.message;
+  message.className="small error";return;
+ }
+ form.reset();message.textContent="Your job has been published.";message.className="small success";notify("Job published successfully.");await loadJobs(true);showPage("jobs");
 }
-
 async function updateJobStatus(jobId,status){
-  const {error} = await sb.from("jobs")
-    .update({status})
-    .eq("id",jobId)
-    .eq("created_by",currentUser.id);
-
-  if(error){
-    notify("Could not update job: " + error.message);
-    return;
-  }
-
-  notify("Job status updated.");
-
-  await loadJobs(true);
+ const {error}=await sb.from("jobs").update({status}).eq("id",jobId).eq("created_by",currentUser.id);
+ if(error){notify("Could not update job: "+error.message);return;}
+ notify("Job status updated.");await loadJobs(true);
 }
 
 /* STUDENT SERVICES */
-
 async function loadServices(){
-  $("servicesList").innerHTML =
-    '<div class="empty">Finding student services...</div>';
-
-  const {data,error} = await sb.from("services")
-    .select("id,provider_id,title,category,description,price,delivery_time,image_url,status,created_at")
-    .eq("status","active")
-    .order("created_at",{ascending:false})
-    .limit(60);
-
-  if(error){
-    console.error("SERVICES:",error);
-    showError("servicesList",error.message);
-    return;
-  }
-
-  serviceCache = data || [];
-
-  const ids = [...new Set(serviceCache.map(s=>s.provider_id).filter(Boolean))];
-
-  let profiles = [];
-
-  if(ids.length){
-    const result = await sb.from("profiles")
-      .select("id,full_name,avatar_url")
-      .in("id",ids);
-
-    if(!result.error){
-      profiles = result.data || [];
-    }
-  }
-
-  const map = Object.fromEntries(profiles.map(p=>[p.id,p]));
-
-  serviceCache = serviceCache.map(service=>({
-    ...service,
-    provider:map[service.provider_id] || null
-  }));
-
-  renderServices();
+ $("servicesList").innerHTML='<div class="empty">Finding student services...</div>';
+ const {data,error}=await sb.from("services").select("id,provider_id,title,category,description,price,delivery_time,image_url,status,created_at").eq("status","active").order("created_at",{ascending:false}).limit(60);
+ if(error){console.error("SERVICES:",error);showError("servicesList",error.message);return;}
+ serviceCache=data||[];
+ const ids=[...new Set(serviceCache.map(s=>s.provider_id).filter(Boolean))];let profiles=[];
+ if(ids.length){const result=await sb.from("profiles").select("id,full_name,avatar_url").in("id",ids);if(!result.error)profiles=result.data||[];}
+ const map=Object.fromEntries(profiles.map(p=>[p.id,p]));
+ serviceCache=serviceCache.map(s=>({...s,provider:map[s.provider_id]||null}));renderServices();
 }
-
 function renderServices(){
-  const q = ($("serviceSearch").value || "").toLowerCase();
-
-  const filtered = serviceCache.filter(service=>
-    `${service.title || ""} ${service.category || ""} ${service.description || ""}`
-      .toLowerCase().includes(q)
-  );
-
-  $("servicesList").innerHTML = filtered.length
-    ? filtered.map(service=>{
-      const name = service.provider?.full_name || "Student provider";
-      const avatar = service.provider?.avatar_url || avatarFallback(name);
-
-      return `
-        <article class="service">
-          <div class="row">
-            <img class="avatar" src="${escapeHTML(avatar)}" alt="">
-
-            <div style="flex:1;min-width:0">
-              <strong>${escapeHTML(service.title)}</strong>
-              <div class="small muted">${escapeHTML(name)} · ${escapeHTML(service.category || "Service")}</div>
-            </div>
-
-            <span class="pill green">${money(service.price)}</span>
-          </div>
-
-          <p class="muted small">${escapeHTML(service.description || "")}</p>
-
-          <div class="row between wrap">
-            <span class="small muted">${escapeHTML(service.delivery_time || "Delivery time to be agreed")}</span>
-            <button class="btn secondary" data-request-service="${escapeHTML(service.id)}">Request service</button>
-          </div>
-        </article>
-      `;
-    }).join("")
-    : '<div class="empty">No active services match your search.</div>';
+ const q=($("serviceSearch").value||"").toLowerCase();
+ const filtered=serviceCache.filter(s=>`${s.title||""} ${s.category||""} ${s.description||""}`.toLowerCase().includes(q));
+ $("servicesList").innerHTML=filtered.length?filtered.map(s=>{
+  const name=s.provider?.full_name||"Student provider",avatar=s.provider?.avatar_url||avatarFallback(name);
+  return `<article class="service"><div class="row"><img class="avatar" src="${escapeHTML(avatar)}" alt=""><div style="flex:1;min-width:0"><strong>${escapeHTML(s.title)}</strong><div class="small muted">${escapeHTML(name)} · ${escapeHTML(s.category||"Service")}</div></div><span class="pill green">${money(s.price)}</span></div><p class="muted small">${escapeHTML(s.description||"")}</p><div class="row between wrap"><span class="small muted">${escapeHTML(s.delivery_time||"Delivery time to be agreed")}</span><button class="btn secondary" data-request-service="${escapeHTML(s.id)}">Request service</button></div></article>`;
+ }).join(""):'<div class="empty">No active services match your search.</div>';
 }
-
 function requestService(serviceId){
-  const service = serviceCache.find(s=>String(s.id)===String(serviceId));
-
-  if(!service) return;
-
-  showPage("post");
-
-  $("jobForm").elements.title.value = "Request: " + service.title;
-
-  $("jobForm").elements.description.value =
-    "I am interested in this student service: " + service.title +
-    "\n\nPlease contact me to discuss the requirements and delivery.";
-
-  if(service.category){
-    $("jobForm").elements.category.value = service.category;
-  }
+ const service=serviceCache.find(s=>String(s.id)===String(serviceId));if(!service)return;
+ showPage("post");$("jobForm").elements.title.value="Request: "+service.title;
+ $("jobForm").elements.description.value="I am interested in this student service: "+service.title+"\n\nPlease contact me to discuss the requirements and delivery.";
+ if(service.category)$("jobForm").elements.category.value=service.category;
+ if(service.price!==null&&service.price!==undefined)$("jobForm").elements.budget.value=service.price;
 }
 
 /* APPLICATIONS */
-
 async function loadApplications(silent=false){
-  if(!currentUser) return;
-
-  if(!silent){
-    $("applicationsList").innerHTML =
-      '<div class="empty">Loading applications...</div>';
-  }
-
-  const jobIds = customerJobs.map(job=>job.id);
-
-  if(!jobIds.length){
-    allApplications = [];
-
-    $("applicationsList").innerHTML =
-      '<div class="empty">Post a job to receive student applications.</div>';
-
-    updateStats();
-
-    return;
-  }
-
-  const {data,error} = await sb.from("job_applications")
-    .select("id,job_id,student_id,customer_id,cover_message,status,created_at")
-    .in("job_id",jobIds)
-    .eq("customer_id",currentUser.id)
-    .order("created_at",{ascending:false});
-
-  if(error){
-    console.error("APPLICATIONS:",error);
-
-    if(!silent){
-      showError("applicationsList",error.message);
-    }
-
-    return;
-  }
-
-  allApplications = data || [];
-
-  const studentIds = [...new Set(allApplications.map(a=>a.student_id).filter(Boolean))];
-
-  let profiles = [];
-
-  if(studentIds.length){
-    const result = await sb.from("profiles")
-      .select("id,full_name,avatar_url,username,bio")
-      .in("id",studentIds);
-
-    if(result.error){
-      console.error("STUDENT PROFILES:",result.error);
-    }else{
-      profiles = result.data || [];
-    }
-  }
-
-  const profileMap = Object.fromEntries(profiles.map(p=>[p.id,p]));
-
-  allApplications = allApplications.map(app=>({
-    ...app,
-    student:profileMap[app.student_id] || null,
-    job:customerJobs.find(j=>String(j.id)===String(app.job_id))
-  }));
-
-  renderApplications();
-  updateStats();
+ if(!currentUser)return;
+ if(!silent)$("applicationsList").innerHTML='<div class="empty">Loading applications...</div>';
+ const jobIds=customerJobs.map(j=>j.id);
+ if(!jobIds.length){allApplications=[];$("applicationsList").innerHTML='<div class="empty">Post a job to receive student applications.</div>';updateStats();return;}
+ const {data,error}=await sb.from("job_applications").select("id,job_id,student_id,customer_id,cover_message,status,created_at").in("job_id",jobIds).eq("customer_id",currentUser.id).order("created_at",{ascending:false});
+ if(error){console.error("APPLICATIONS:",error);if(!silent)showError("applicationsList",error.message);return;}
+ allApplications=data||[];
+ const studentIds=[...new Set(allApplications.map(a=>a.student_id).filter(Boolean))];let profiles=[];
+ if(studentIds.length){const result=await sb.from("profiles").select("id,full_name,avatar_url,username,bio").in("id",studentIds);if(!result.error)profiles=result.data||[];}
+ const profileMap=Object.fromEntries(profiles.map(p=>[p.id,p]));
+ allApplications=allApplications.map(a=>({...a,student:profileMap[a.student_id]||null,job:customerJobs.find(j=>String(j.id)===String(a.job_id))}));
+ renderApplications();updateStats();
 }
-
 function renderApplications(){
-  if(!allApplications.length){
-    $("applicationsList").innerHTML =
-      '<div class="empty">No applications received yet. Your student applications will appear here.</div>';
-
-    return;
-  }
-
-  $("applicationsList").innerHTML = allApplications.map(app=>{
-    const studentName = app.student?.full_name || "Student";
-    const avatar = app.student?.avatar_url || avatarFallback(studentName);
-    const status = String(app.status || "pending").toLowerCase();
-
-    const approved =
-      status === "approved" ||
-      status === "accepted" ||
-      status === "in_progress";
-
-    const rejected = status === "rejected";
-
-    return `
-      <article class="application">
-        <div class="row between wrap">
-          <span class="pill ${approved?"green":rejected?"red":""}">${escapeHTML(status.replace("_"," "))}</span>
-          <span class="small muted">${app.created_at ? new Date(app.created_at).toLocaleDateString("en-ZA") : ""}</span>
-        </div>
-
-        <div class="student-line" style="margin-top:13px">
-          <img src="${escapeHTML(avatar)}" alt="">
-
-          <div>
-            <strong>${escapeHTML(studentName)}</strong>
-            <div class="small muted">${escapeHTML(app.student?.username ? "@"+app.student.username.replace(/^@/,"") : "Student applicant")}</div>
-          </div>
-        </div>
-
-        <div class="divider"></div>
-
-        <div class="small muted">JOB</div>
-        <strong>${escapeHTML(app.job?.title || "Your job")}</strong>
-
-        <p class="muted small">${escapeHTML(app.cover_message || "No introduction supplied.")}</p>
-
-        <div class="row wrap">
-          ${approved
-            ? `<button class="btn" data-chat-app="${escapeHTML(app.id)}">Message student</button>`
-            : rejected
-              ? `<span class="small muted">Application declined</span>`
-              : `
-                <button class="btn" data-approve-app="${escapeHTML(app.id)}">Approve student</button>
-                <button class="btn danger" data-reject-app="${escapeHTML(app.id)}">Decline</button>
-              `
-          }
-        </div>
-      </article>
-    `;
-  }).join("");
+ if(!allApplications.length){$("applicationsList").innerHTML='<div class="empty">No applications received yet. Your student applications will appear here.</div>';return;}
+ $("applicationsList").innerHTML=allApplications.map(app=>{
+  const studentName=app.student?.full_name||"Student",avatar=app.student?.avatar_url||avatarFallback(studentName),status=String(app.status||"pending").toLowerCase();
+  const approved=["approved","accepted","in_progress"].includes(status),rejected=status==="rejected";
+  return `<article class="application"><div class="row between wrap"><span class="pill ${approved?"green":rejected?"red":""}">${escapeHTML(status.replace("_"," "))}</span><span class="small muted">${app.created_at?new Date(app.created_at).toLocaleDateString("en-ZA"):""}</span></div><div class="student-line" style="margin-top:13px"><img src="${escapeHTML(avatar)}" alt=""><div><strong>${escapeHTML(studentName)}</strong><div class="small muted">${escapeHTML(app.student?.username?"@"+app.student.username.replace(/^@/,""):"Student applicant")}</div></div></div><div class="divider"></div><div class="small muted">JOB</div><strong>${escapeHTML(app.job?.title||"Your job")}</strong><p class="muted small">${escapeHTML(app.cover_message||"No introduction supplied.")}</p><div class="row wrap">${approved?`<button class="btn" data-chat-app="${escapeHTML(app.id)}">Message student</button>`:rejected?'<span class="small muted">Application declined</span>':`<button class="btn" data-approve-app="${escapeHTML(app.id)}">Approve student</button><button class="btn danger" data-reject-app="${escapeHTML(app.id)}">Decline</button>`}</div></article>`;
+ }).join("");
 }
-
 async function updateApplication(applicationId,status){
-  const app = allApplications.find(a=>String(a.id)===String(applicationId));
-
-  if(!app) return;
-
-  if(!["approved","rejected"].includes(status)) return;
-
-  const confirmText = status==="approved"
-    ? "Approve this student? This will unlock messaging."
-    : "Decline this application?";
-
-  if(!confirm(confirmText)) return;
-
-  const {data,error} = await sb.from("job_applications")
-    .update({status})
-    .eq("id",applicationId)
-    .eq("customer_id",currentUser.id)
-    .select()
-    .single();
-
-  if(error){
-    console.error("APPLICATION UPDATE:",error);
-    notify("Could not update application: " + error.message);
-    return;
-  }
-
-  notify(status==="approved"
-    ? "Student approved. Messaging is now available."
-    : "Application declined.");
-
-  await loadApplications(true);
+ const app=allApplications.find(a=>String(a.id)===String(applicationId));if(!app||!["approved","rejected"].includes(status))return;
+ if(!confirm(status==="approved"?"Approve this student? This will unlock messaging.":"Decline this application?"))return;
+ const {error}=await sb.from("job_applications").update({status}).eq("id",applicationId).eq("customer_id",currentUser.id).select().single();
+ if(error){console.error("APPLICATION UPDATE:",error);notify("Could not update application: "+error.message);return;}
+ notify(status==="approved"?"Student approved. Messaging is now available.":"Application declined.");await loadApplications(true);
 }
 
 /* MESSAGING */
-
 async function loadMessages(){
-  const approved = allApplications.filter(app=>
-    ["approved","accepted","in_progress"].includes(String(app.status).toLowerCase())
-  );
-
-  if(!approved.length){
-    $("messagesList").innerHTML =
-      '<div class="empty">Approve a student application to start a private conversation.</div>';
-
-    return;
-  }
-
-  $("messagesList").innerHTML = approved.map(app=>{
-    const name = app.student?.full_name || "Student";
-    const avatar = app.student?.avatar_url || avatarFallback(name);
-
-    return `
-      <article class="application">
-        <div class="student-line">
-          <img src="${escapeHTML(avatar)}" alt="">
-
-          <div style="flex:1">
-            <strong>${escapeHTML(name)}</strong>
-            <div class="small muted">${escapeHTML(app.job?.title || "Approved job")}</div>
-          </div>
-
-          <button class="btn" data-chat-app="${escapeHTML(app.id)}">Open chat</button>
-        </div>
-      </article>
-    `;
-  }).join("");
+ const approved=allApplications.filter(a=>["approved","accepted","in_progress"].includes(String(a.status).toLowerCase()));
+ if(!approved.length){$("messagesList").innerHTML='<div class="empty">Approve a student application to start a private conversation.</div>';return;}
+ $("messagesList").innerHTML=approved.map(app=>{
+  const name=app.student?.full_name||"Student",avatar=app.student?.avatar_url||avatarFallback(name);
+  return `<article class="application"><div class="student-line"><img src="${escapeHTML(avatar)}" alt=""><div style="flex:1"><strong>${escapeHTML(name)}</strong><div class="small muted">${escapeHTML(app.job?.title||"Approved job")}</div></div><button class="btn" data-chat-app="${escapeHTML(app.id)}">Open chat</button></div></article>`;
+ }).join("");
 }
-
 async function openChat(applicationId){
-  const app = allApplications.find(a=>String(a.id)===String(applicationId));
-
-  if(!app || !["approved","accepted","in_progress"].includes(String(app.status).toLowerCase())){
-    notify("Messaging is available after approval.");
-    return;
-  }
-
-  activeApplication = app;
-
-  $("chatTitle").textContent = app.student?.full_name || "Student conversation";
-  $("chatModal").classList.remove("hidden");
-
-  await loadChatMessages();
-
-  if(messageChannel){
-    await sb.removeChannel(messageChannel);
-    messageChannel = null;
-  }
-
-  messageChannel = sb.channel("customer-chat-"+app.id)
-    .on("postgres_changes",{
-      event:"INSERT",
-      schema:"public",
-      table:"job_messages",
-      filter:"application_id=eq."+app.id
-    },payload=>{
-      if(payload.new.sender_id !== currentUser.id){
-        loadChatMessages();
-      }
-    })
-    .subscribe();
+ const app=allApplications.find(a=>String(a.id)===String(applicationId));
+ if(!app||!["approved","accepted","in_progress"].includes(String(app.status).toLowerCase())){notify("Messaging is available after approval.");return;}
+ activeApplication=app;$("chatTitle").textContent=app.student?.full_name||"Student conversation";$("chatModal").classList.remove("hidden");await loadChatMessages();
+ if(messageChannel){await sb.removeChannel(messageChannel);messageChannel=null;}
+ messageChannel=sb.channel("customer-chat-"+app.id).on("postgres_changes",{event:"INSERT",schema:"public",table:"job_messages",filter:"application_id=eq."+app.id},payload=>{if(payload.new.sender_id!==currentUser.id)loadChatMessages();}).subscribe();
 }
-
 async function loadChatMessages(){
-  if(!activeApplication) return;
-
-  $("chatMessages").innerHTML =
-    '<div class="empty">Loading messages...</div>';
-
-  const {data,error} = await sb.from("job_messages")
-    .select("id,application_id,sender_id,receiver_id,message,created_at")
-    .eq("application_id",activeApplication.id)
-    .order("created_at",{ascending:true});
-
-  if(error){
-    console.error("CHAT LOAD:",error);
-
-    showError("chatMessages","Messages could not be loaded. Check job_messages RLS.");
-
-    return;
-  }
-
-  if(!data?.length){
-    $("chatMessages").innerHTML =
-      '<div class="empty">No messages yet. Start the conversation.</div>';
-
-    return;
-  }
-
-  $("chatMessages").innerHTML = data.map(message=>{
-    const mine = message.sender_id === currentUser.id;
-
-    return `
-      <div class="chat-bubble ${mine?"mine":""}">
-        ${escapeHTML(message.message)}
-        <span class="chat-time">${mine?"You":"Student"} · ${new Date(message.created_at).toLocaleString("en-ZA")}</span>
-      </div>
-    `;
-  }).join("");
-
-  $("chatMessages").scrollTop = $("chatMessages").scrollHeight;
+ if(!activeApplication)return;
+ $("chatMessages").innerHTML='<div class="empty">Loading messages...</div>';
+ const {data,error}=await sb.from("job_messages").select("id,application_id,sender_id,receiver_id,message,created_at").eq("application_id",activeApplication.id).order("created_at",{ascending:true});
+ if(error){console.error("CHAT LOAD:",error);showError("chatMessages","Messages could not be loaded. Check job_messages RLS.");return;}
+ if(!data?.length){$("chatMessages").innerHTML='<div class="empty">No messages yet. Start the conversation.</div>';return;}
+ $("chatMessages").innerHTML=data.map(m=>{const mine=m.sender_id===currentUser.id;return `<div class="chat-bubble ${mine?"mine":""}">${escapeHTML(m.message)}<span class="chat-time">${mine?"You":"Student"} · ${new Date(m.created_at).toLocaleString("en-ZA")}</span></div>`;}).join("");
+ $("chatMessages").scrollTop=$("chatMessages").scrollHeight;
 }
-
 async function sendMessage(event){
-  event.preventDefault();
-
-  if(!activeApplication || !currentUser) return;
-
-  const message = $("chatInput").value.trim();
-
-  if(!message) return;
-
-  if(!["approved","accepted","in_progress"].includes(String(activeApplication.status).toLowerCase())){
-    notify("This conversation is not approved.");
-    return;
-  }
-
-  const button = $("sendChatBtn");
-  button.disabled = true;
-
-  const {error} = await sb.from("job_messages").insert({
-    application_id:activeApplication.id,
-    sender_id:currentUser.id,
-    receiver_id:activeApplication.student_id,
-    message
-  });
-
-  button.disabled = false;
-
-  if(error){
-    console.error("SEND MESSAGE:",error);
-    notify("Message could not be sent: " + error.message);
-    return;
-  }
-
-  $("chatInput").value = "";
-
-  await loadChatMessages();
+ event.preventDefault();if(!activeApplication||!currentUser)return;
+ const message=$("chatInput").value.trim();if(!message)return;
+ if(!["approved","accepted","in_progress"].includes(String(activeApplication.status).toLowerCase())){notify("This conversation is not approved.");return;}
+ const button=$("sendChatBtn");button.disabled=true;
+ const {error}=await sb.from("job_messages").insert({application_id:activeApplication.id,sender_id:currentUser.id,receiver_id:activeApplication.student_id,message});
+ button.disabled=false;
+ if(error){console.error("SEND MESSAGE:",error);notify("Message could not be sent: "+error.message);return;}
+ $("chatInput").value="";await loadChatMessages();
 }
-
 async function closeChat(){
-  $("chatModal").classList.add("hidden");
-
-  if(messageChannel){
-    await sb.removeChannel(messageChannel);
-    messageChannel = null;
-  }
-
-  activeApplication = null;
+ $("chatModal").classList.add("hidden");if(messageChannel){await sb.removeChannel(messageChannel);messageChannel=null;}activeApplication=null;
 }
 
-/* DASHBOARD COUNTS */
-
+/* DASHBOARD */
 function updateStats(){
-  $("statJobs").textContent = customerJobs.length;
-  $("statApps").textContent = allApplications.length;
-
-  $("statActive").textContent = allApplications.filter(app=>
-    ["approved","accepted","in_progress"].includes(String(app.status).toLowerCase())
-  ).length;
+ $("statJobs").textContent=customerJobs.length;$("statApps").textContent=allApplications.length;
+ $("statActive").textContent=allApplications.filter(a=>["approved","accepted","in_progress"].includes(String(a.status).toLowerCase())).length;
 }
-
-/* REFRESH */
-
 async function refreshDashboard(){
-  $("refreshBtn").disabled = true;
-
-  try{
-    await loadProfile();
-    await loadJobs(true);
-    await loadApplications(true);
-
-    notify("Dashboard refreshed.");
-  }catch(error){
-    console.error("REFRESH:",error);
-    notify(error.message);
-  }
-
-  $("refreshBtn").disabled = false;
+ $("refreshBtn").disabled=true;
+ try{await loadProfile();await loadJobs(true);await loadApplications(true);notify("Dashboard refreshed.");}
+ catch(error){console.error("REFRESH:",error);notify(error.message);}
+ $("refreshBtn").disabled=false;
 }
-
-/* COPY */
-
 async function copyValue(value){
-  if(!value || value==="Not configured" || value.includes("not configured")){
-    notify("Referral information is not configured yet.");
-    return;
-  }
-
-  try{
-    await navigator.clipboard.writeText(value);
-    notify("Copied to clipboard.");
-  }catch(error){
-    notify("Copy unavailable. Please copy the text manually.");
-  }
+ if(!value||value==="Not configured"||value.includes("not configured")){notify("Referral information is not configured yet.");return;}
+ try{await navigator.clipboard.writeText(value);notify("Copied to clipboard.");}
+ catch(error){notify("Copy unavailable. Please copy the text manually.");}
 }
 
 /* EVENTS */
-
 $("loginBtn").addEventListener("click",()=>authAction("login"));
 $("signupBtn").addEventListener("click",()=>authAction("signup"));
 $("resetBtn").addEventListener("click",()=>authAction("reset"));
-
-$("logoutBtn").addEventListener("click",async()=>{
-  if(messageChannel){
-    await sb.removeChannel(messageChannel);
-  }
-
-  await sb.auth.signOut();
-
-  currentUser = null;
-  currentProfile = null;
-
-  showAuth("You have signed out.");
-});
-
+$("logoutBtn").addEventListener("click",async()=>{if(messageChannel)await sb.removeChannel(messageChannel);await sb.auth.signOut();currentUser=null;currentProfile=null;showAuth("You have signed out.");});
 $("refreshBtn").addEventListener("click",refreshDashboard);
 $("jobForm").addEventListener("submit",createJob);
 $("profileForm").addEventListener("submit",saveProfile);
@@ -1418,91 +483,35 @@ $("refreshServices").addEventListener("click",loadServices);
 $("refreshApplications").addEventListener("click",()=>loadApplications());
 $("refreshMessages").addEventListener("click",loadMessages);
 $("serviceSearch").addEventListener("input",renderServices);
-
-$("copyCodeBtn").addEventListener("click",()=>{
-  copyValue($("referralCode").value);
-});
-
-$("copyLinkBtn").addEventListener("click",()=>{
-  copyValue($("referralLink").value);
-});
-
+$("copyCodeBtn").addEventListener("click",()=>copyValue($("referralCode").value));
+$("copyLinkBtn").addEventListener("click",()=>copyValue($("referralLink").value));
 $("chatForm").addEventListener("submit",sendMessage);
 $("closeChatBtn").addEventListener("click",closeChat);
 
-document.querySelectorAll(".navbtn").forEach(button=>{
-  button.addEventListener("click",()=>{
-    showPage(button.dataset.page);
-  });
-});
-
-document.querySelectorAll("[data-goto]").forEach(button=>{
-  button.addEventListener("click",()=>{
-    showPage(button.dataset.goto);
-  });
-});
-
+document.querySelectorAll(".navbtn").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+document.querySelectorAll("[data-goto]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.goto)));
 $("jobsList").addEventListener("click",event=>{
-  const pause = event.target.closest("[data-pause-job]");
-  const reopen = event.target.closest("[data-open-job]");
-  const view = event.target.closest("[data-view-apps]");
-
-  if(pause){
-    updateJobStatus(pause.dataset.pauseJob,"paused");
-  }
-
-  if(reopen){
-    updateJobStatus(reopen.dataset.openJob,"open");
-  }
-
-  if(view){
-    showPage("applications");
-    loadApplications();
-  }
+ const pause=event.target.closest("[data-pause-job]"),reopen=event.target.closest("[data-open-job]"),view=event.target.closest("[data-view-apps]");
+ if(pause)updateJobStatus(pause.dataset.pauseJob,"paused");
+ if(reopen)updateJobStatus(reopen.dataset.openJob,"open");
+ if(view){showPage("applications");loadApplications();}
 });
-
+$("servicesList").addEventListener("click",event=>{const request=event.target.closest("[data-request-service]");if(request)requestService(request.dataset.requestService);});
 $("applicationsList").addEventListener("click",event=>{
-  const approve = event.target.closest("[data-approve-app]");
-  const reject = event.target.closest("[data-reject-app]");
-  const chat = event.target.closest("[data-chat-app]");
-
-  if(approve){
-    updateApplication(approve.dataset.approveApp,"approved");
-  }
-
-  if(reject){
-    updateApplication(reject.dataset.rejectApp,"rejected");
-  }
-
-  if(chat){
-    openChat(chat.dataset.chatApp);
-  }
+ const approve=event.target.closest("[data-approve-app]"),reject=event.target.closest("[data-reject-app]"),chat=event.target.closest("[data-chat-app]");
+ if(approve)updateApplication(approve.dataset.approveApp,"approved");
+ if(reject)updateApplication(reject.dataset.rejectApp,"rejected");
+ if(chat)openChat(chat.dataset.chatApp);
 });
-
-$("messagesList").addEventListener("click",event=>{
-  const chat = event.target.closest("[data-chat-app]");
-
-  if(chat){
-    openChat(chat.dataset.chatApp);
-  }
-});
+$("messagesList").addEventListener("click",event=>{const chat=event.target.closest("[data-chat-app]");if(chat)openChat(chat.dataset.chatApp);});
 
 /* SESSION START */
-
 if(ready){
-  sb.auth.onAuthStateChange((event,session)=>{
-    if(event==="SIGNED_OUT"){
-      currentUser = null;
-      currentProfile = null;
-      showAuth();
-    }
-  });
-
-  boot();
+ sb.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"){currentUser=null;currentProfile=null;showAuth();}});
+ boot();
 }else{
-  showAuth("Setup required: replace YOUR_AMON_KEY with your public anon/publishable key.");
+ showAuth("Setup required: replace YOUR_AMON_KEY with your public anon/publishable key.");
 }
 </script>
-
 </body>
 </html>
