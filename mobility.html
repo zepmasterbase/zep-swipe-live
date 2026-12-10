@@ -1,0 +1,1711 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="Discover your next vehicle, connect with mobility specialists and explore vehicle protection rewards with Zep Swipe Mobility.">
+<title>Zep Swipe Mobility | Your Next Move Starts Here</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root {
+  --bg:#080808;
+  --panel:#121212;
+  --panel2:#191919;
+  --yellow:#d7ff35;
+  --white:#ffffff;
+  --muted:#a3a3a3;
+  --border:rgba(255,255,255,.10);
+  --radius:20px;
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+
+html {scroll-behavior:smooth}
+
+body {
+  background:var(--bg);
+  color:var(--white);
+  font-family:Inter,Arial,sans-serif;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+button,input,select,textarea {font:inherit}
+
+a {text-decoration:none;color:inherit}
+
+button {cursor:pointer}
+
+.container {
+  width:min(1160px,92%);
+  margin:auto;
+}
+
+.section {padding:85px 0}
+
+.eyebrow {
+  color:var(--yellow);
+  text-transform:uppercase;
+  letter-spacing:2px;
+  font-size:11px;
+  font-weight:800;
+}
+
+.section-heading {
+  font-size:clamp(30px,5vw,48px);
+  line-height:1.1;
+  letter-spacing:-1.8px;
+  font-weight:900;
+  margin:12px 0;
+}
+
+.section-description {
+  color:var(--muted);
+  max-width:620px;
+  font-size:15px;
+}
+
+.btn {
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+  border:0;
+  border-radius:12px;
+  padding:15px 21px;
+  font-weight:800;
+  font-size:13px;
+  transition:.2s;
+  cursor:pointer;
+}
+
+.btn-primary {
+  background:var(--yellow);
+  color:#080808;
+}
+
+.btn-primary:hover {background:#c5ee26;transform:translateY(-2px)}
+
+.btn-outline {
+  border:1px solid rgba(255,255,255,.35);
+  background:rgba(0,0,0,.2);
+  color:white;
+}
+
+.btn-outline:hover {border-color:var(--yellow);color:var(--yellow)}
+
+.btn-dark {
+  background:#202020;
+  color:white;
+}
+
+.btn:disabled {
+  opacity:.55;
+  cursor:not-allowed;
+  transform:none;
+}
+
+/* NAVIGATION */
+
+.navbar {
+  position:absolute;
+  z-index:20;
+  width:100%;
+  top:0;
+  left:0;
+  padding:20px 0;
+}
+
+.nav-inner {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:900;
+  font-size:19px;
+  letter-spacing:-.8px;
+}
+
+.logo img {
+  width:39px;
+  height:39px;
+  object-fit:contain;
+}
+
+.logo span {color:var(--yellow)}
+
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:27px;
+  font-size:12px;
+  font-weight:700;
+}
+
+.nav-links a {color:#ddd}
+.nav-links a:hover {color:var(--yellow)}
+
+.nav-cta {
+  background:var(--yellow);
+  color:#080808!important;
+  padding:11px 16px;
+  border-radius:9px;
+}
+
+.menu-toggle {
+  display:none;
+  border:0;
+  color:white;
+  background:transparent;
+  font-size:23px;
+}
+
+/* HERO */
+
+.hero {
+  min-height:690px;
+  display:flex;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.65) 48%,rgba(0,0,0,.15) 100%),
+    linear-gradient(0deg,#080808 0%,transparent 35%),
+    url("assets/images/mobility-car.jpg") center/cover no-repeat,
+    #171717;
+}
+
+.hero-content {
+  position:relative;
+  z-index:2;
+  padding-top:95px;
+  max-width:680px;
+}
+
+.hero h1 {
+  font-size:clamp(43px,8vw,82px);
+  font-weight:900;
+  line-height:.99;
+  letter-spacing:-4px;
+  margin:19px 0;
+}
+
+.hero h1 span {color:var(--yellow)}
+
+.hero-description {
+  max-width:500px;
+  color:#d0d0d0;
+  font-size:16px;
+  margin-bottom:30px;
+}
+
+.hero-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+.hero-bottom {
+  display:flex;
+  gap:28px;
+  margin-top:65px;
+  flex-wrap:wrap;
+}
+
+.hero-stat strong {
+  display:block;
+  font-size:13px;
+}
+
+.hero-stat span {
+  color:var(--muted);
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+
+/* INTRO STRIP */
+
+.intro-strip {
+  background:var(--yellow);
+  color:#080808;
+  padding:15px 0;
+  overflow:hidden;
+}
+
+.strip-inner {
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+/* VEHICLE DISCOVERY */
+
+.vehicle-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
+  margin-top:35px;
+}
+
+.vehicle-card {
+  border:1px solid var(--border);
+  background:var(--panel);
+  border-radius:var(--radius);
+  overflow:hidden;
+  transition:.25s;
+}
+
+.vehicle-card:hover {
+  transform:translateY(-5px);
+  border-color:rgba(215,255,53,.5);
+}
+
+.vehicle-image {
+  height:250px;
+  position:relative;
+  overflow:hidden;
+  background:#222;
+}
+
+.vehicle-image img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:.5s;
+}
+
+.vehicle-card:hover .vehicle-image img {transform:scale(1.04)}
+
+.vehicle-image:after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(0deg,rgba(0,0,0,.55),transparent 60%);
+}
+
+.vehicle-label {
+  position:absolute;
+  bottom:17px;
+  left:20px;
+  z-index:2;
+  font-weight:900;
+  font-size:24px;
+}
+
+.vehicle-content {padding:22px}
+
+.vehicle-content p {
+  color:var(--muted);
+  font-size:13px;
+  margin:8px 0 20px;
+}
+
+.text-link {
+  color:var(--yellow);
+  font-size:12px;
+  font-weight:800;
+  display:inline-flex;
+  gap:9px;
+  align-items:center;
+}
+
+/* PROCESS */
+
+.process-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-top:35px;
+}
+
+.process-card {
+  padding:25px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:17px;
+}
+
+.process-icon {
+  width:45px;
+  height:45px;
+  display:grid;
+  place-items:center;
+  background:rgba(215,255,53,.12);
+  color:var(--yellow);
+  border-radius:13px;
+  font-size:18px;
+  margin-bottom:18px;
+}
+
+.process-card h3 {font-size:16px;margin-bottom:7px}
+.process-card p {color:var(--muted);font-size:12px}
+
+/* CARTRACK */
+
+.tracking-section {
+  background:#111;
+  position:relative;
+  overflow:hidden;
+}
+
+.tracking-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:45px;
+  align-items:center;
+}
+
+.tracking-visual {
+  min-height:420px;
+  border-radius:var(--radius);
+  background:
+    linear-gradient(0deg,rgba(0,0,0,.25),rgba(0,0,0,.05)),
+    url("assets/images/mobility-tracking.jpg") center/cover no-repeat,
+    #222;
+}
+
+.tracking-copy p {
+  color:var(--muted);
+  font-size:14px;
+  margin:15px 0 22px;
+}
+
+.tracking-list {
+  display:grid;
+  gap:13px;
+  margin:24px 0;
+}
+
+.tracking-list div {
+  display:flex;
+  gap:12px;
+  align-items:center;
+  font-size:13px;
+}
+
+.tracking-list i {color:var(--yellow)}
+
+/* REWARDS */
+
+.reward-section {
+  padding:80px 0;
+}
+
+.reward-card {
+  background:
+    radial-gradient(circle at 90% 10%,rgba(215,255,53,.15),transparent 35%),
+    #151515;
+  border:1px solid rgba(215,255,53,.25);
+  border-radius:25px;
+  padding:45px;
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:25px;
+  align-items:center;
+}
+
+.reward-amount {
+  font-size:clamp(43px,7vw,70px);
+  font-weight:900;
+  letter-spacing:-3px;
+  color:var(--yellow);
+  line-height:1;
+  margin:12px 0;
+}
+
+.reward-card p {
+  max-width:580px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.reward-icon {
+  width:125px;
+  height:125px;
+  display:grid;
+  place-items:center;
+  background:rgba(215,255,53,.10);
+  color:var(--yellow);
+  border-radius:50%;
+  font-size:48px;
+}
+
+/* FORMS */
+
+.form-section {
+  background:#101010;
+  padding:85px 0;
+}
+
+.form-layout {
+  display:grid;
+  grid-template-columns:.8fr 1.2fr;
+  gap:45px;
+  align-items:start;
+}
+
+.form-info p {
+  color:var(--muted);
+  font-size:13px;
+  margin-top:15px;
+}
+
+.form-info ul {
+  list-style:none;
+  margin-top:25px;
+  display:grid;
+  gap:13px;
+}
+
+.form-info li {
+  color:#ddd;
+  font-size:12px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.form-info li i {color:var(--yellow)}
+
+.form-card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:28px;
+}
+
+.form-card h3 {
+  font-size:21px;
+  margin-bottom:5px;
+}
+
+.form-subtitle {
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:23px;
+}
+
+.form-tabs {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-bottom:23px;
+}
+
+.form-tab {
+  border:1px solid var(--border);
+  background:#1c1c1c;
+  color:#bbb;
+  padding:12px 8px;
+  border-radius:10px;
+  font-size:11px;
+  font-weight:800;
+}
+
+.form-tab.active {
+  color:#080808;
+  background:var(--yellow);
+  border-color:var(--yellow);
+}
+
+.form-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+
+.field {
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+}
+
+.field.full {grid-column:1/-1}
+
+.field label {
+  color:#ddd;
+  font-size:11px;
+  font-weight:700;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width:100%;
+  background:#202020;
+  color:white;
+  border:1px solid #353535;
+  border-radius:9px;
+  padding:13px;
+  outline:none;
+  font-size:12px;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color:var(--yellow);
+}
+
+.field select option {background:#202020}
+
+.field textarea {
+  min-height:90px;
+  resize:vertical;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {color:#777}
+
+.consent-box {
+  margin-top:20px;
+  display:grid;
+  gap:14px;
+}
+
+.consent {
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  color:#bbb;
+  font-size:10px;
+  line-height:1.6;
+}
+
+.consent input {
+  accent-color:var(--yellow);
+  margin-top:3px;
+  flex-shrink:0;
+}
+
+.consent a {
+  color:var(--yellow);
+  text-decoration:underline;
+}
+
+.form-submit {
+  width:100%;
+  margin-top:22px;
+}
+
+.form-message {
+  display:none;
+  margin-top:15px;
+  border-radius:10px;
+  padding:13px;
+  font-size:12px;
+}
+
+.form-message.success {
+  display:block;
+  background:rgba(46,160,67,.12);
+  border:1px solid rgba(46,160,67,.4);
+  color:#8fe0a0;
+}
+
+.form-message.error {
+  display:block;
+  background:rgba(255,70,70,.10);
+  border:1px solid rgba(255,70,70,.35);
+  color:#ffaaaa;
+}
+
+.hidden {display:none!important}
+
+/* FAQ */
+
+.faq-list {
+  max-width:800px;
+  margin:35px auto 0;
+}
+
+.faq-item {
+  border-bottom:1px solid var(--border);
+  padding:20px 0;
+}
+
+.faq-item summary {
+  cursor:pointer;
+  font-size:14px;
+  font-weight:700;
+  list-style:none;
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+}
+
+.faq-item summary:after {
+  content:"+";
+  color:var(--yellow);
+  font-size:19px;
+}
+
+.faq-item[open] summary:after {content:"−"}
+
+.faq-item p {
+  color:var(--muted);
+  font-size:12px;
+  padding-top:13px;
+}
+
+/* FOOTER */
+
+.footer {
+  padding:45px 0 25px;
+  border-top:1px solid var(--border);
+  background:#080808;
+}
+
+.footer-top {
+  display:flex;
+  justify-content:space-between;
+  gap:25px;
+  flex-wrap:wrap;
+  margin-bottom:35px;
+}
+
+.footer-links {
+  display:flex;
+  flex-wrap:wrap;
+  gap:20px;
+  font-size:11px;
+  color:var(--muted);
+}
+
+.footer-bottom {
+  border-top:1px solid var(--border);
+  padding-top:20px;
+  color:#777;
+  font-size:10px;
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:800px) {
+  .section {padding:65px 0}
+  .hero {min-height:690px;background-position:60% center}
+  .hero h1 {letter-spacing:-2.5px}
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:75px;
+    left:4%;
+    width:92%;
+    background:#151515;
+    padding:22px;
+    border:1px solid var(--border);
+    border-radius:15px;
+    flex-direction:column;
+    align-items:stretch;
+    gap:19px;
+  }
+  .nav-links.open {display:flex}
+  .menu-toggle {display:block}
+  .vehicle-grid {grid-template-columns:1fr}
+  .vehicle-image {height:230px}
+  .tracking-grid,.form-layout {grid-template-columns:1fr}
+  .tracking-visual {min-height:280px;order:2}
+  .reward-card {grid-template-columns:1fr;padding:30px}
+  .reward-icon {display:none}
+  .process-grid {grid-template-columns:1fr}
+}
+
+@media(max-width:500px) {
+  .hero {min-height:650px}
+  .hero-description {font-size:14px}
+  .hero-actions {flex-direction:column}
+  .hero-actions .btn {width:100%}
+  .hero-bottom {gap:18px;margin-top:45px}
+  .strip-inner {justify-content:center;text-align:center}
+  .form-card {padding:19px}
+  .form-grid {grid-template-columns:1fr}
+  .field.full {grid-column:auto}
+  .reward-amount {letter-spacing:-2px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header class="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo">
+      <img src="assets/images/zep-logo.png" alt="Zep Swipe">
+      <div>ZEP <span>SWIPE</span></div>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="marketplace.html">Marketplace</a>
+      <a href="mobility.html">Mobility</a>
+      <a href="deals.html">Deals</a>
+      <a href="account.html">Account</a>
+      <a href="#vehicle-enquiry" class="nav-cta">Get started</a>
+    </nav>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="eyebrow">Zep Swipe Mobility</div>
+
+      <h1>
+        YOUR NEXT<br>
+        MOVE <span>STARTS</span><br>
+        HERE.
+      </h1>
+
+      <p class="hero-description">
+        Discover your next vehicle. Explore vehicle protection.
+        Connect with the right mobility specialists.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#vehicle-discovery" class="btn btn-primary">
+          EXPLORE VEHICLES <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+        <a href="#tracking" class="btn btn-outline">
+          VEHICLE PROTECTION
+        </a>
+      </div>
+
+      <div class="hero-bottom">
+        <div class="hero-stat">
+          <strong>DISCOVER</strong>
+          <span>Vehicle options</span>
+        </div>
+        <div class="hero-stat">
+          <strong>CONNECT</strong>
+          <span>Mobility specialists</span>
+        </div>
+        <div class="hero-stat">
+          <strong>MOVE</strong>
+          <span>With confidence</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="intro-strip">
+  <div class="container strip-inner">
+    <span>DISCOVER YOUR NEXT VEHICLE</span>
+    <span>CONNECT WITH SPECIALISTS</span>
+    <span>EXPLORE MOBILITY REWARDS</span>
+  </div>
+</div>
+
+<!-- VEHICLE DISCOVERY -->
+<section class="section" id="vehicle-discovery">
+  <div class="container">
+    <div class="eyebrow">Vehicle discovery</div>
+    <h2 class="section-heading">FIND THE VEHICLE<br>THAT MOVES YOU.</h2>
+    <p class="section-description">
+      Explore vehicle options and submit an enquiry.
+      Tell us what you are looking for and we will use your
+      enquiry to identify the appropriate dealership contact,
+      subject to availability and partner arrangements.
+    </p>
+
+    <div class="vehicle-grid">
+
+      <article class="vehicle-card">
+        <div class="vehicle-image">
+          <img src="assets/images/haval-vehicle.jpg"
+               alt="Haval vehicle"
+               loading="lazy"
+               onerror="this.style.display='none'">
+          <div class="vehicle-label">HAVAL</div>
+        </div>
+        <div class="vehicle-content">
+          <h3>Discover Haval</h3>
+          <p>
+            Interested in an SUV? Tell us which Haval model
+            you are considering and request vehicle information.
+          </p>
+          <a href="#vehicle-enquiry"
+             class="text-link"
+             data-brand="Haval">
+            MAKE A VEHICLE ENQUIRY
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </article>
+
+      <article class="vehicle-card">
+        <div class="vehicle-image">
+          <img src="assets/images/gwm-vehicle.jpg"
+               alt="GWM vehicle"
+               loading="lazy"
+               onerror="this.style.display='none'">
+          <div class="vehicle-label">GWM</div>
+        </div>
+        <div class="vehicle-content">
+          <h3>Discover GWM</h3>
+          <p>
+            Explore SUV and pickup options. Submit your enquiry
+            and indicate the model you would like to know about.
+          </p>
+          <a href="#vehicle-enquiry"
+             class="text-link"
+             data-brand="GWM">
+            MAKE A VEHICLE ENQUIRY
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </article>
+
+    </div>
+
+    <p style="font-size:10px;color:#777;margin-top:17px">
+      Vehicle brands are shown for customer enquiry purposes.
+      Zep Swipe does not imply manufacturer or dealership
+      endorsement or affiliation unless separately confirmed.
+    </p>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" style="background:#101010">
+  <div class="container">
+    <div class="eyebrow">Simple process</div>
+    <h2 class="section-heading">YOUR JOURNEY.<br>MADE SIMPLE.</h2>
+
+    <div class="process-grid">
+      <div class="process-card">
+        <div class="process-icon">
+          <i class="fa-solid fa-car"></i>
+        </div>
+        <h3>01. Discover</h3>
+        <p>Explore vehicle options or vehicle-protection solutions.</p>
+      </div>
+
+      <div class="process-card">
+        <div class="process-icon">
+          <i class="fa-solid fa-file-circle-check"></i>
+        </div>
+        <h3>02. Enquire</h3>
+        <p>Submit your details and tell us what you need.</p>
+      </div>
+
+      <div class="process-card">
+        <div class="process-icon">
+          <i class="fa-solid fa-handshake"></i>
+        </div>
+        <h3>03. Connect</h3>
+        <p>Your eligible enquiry is reviewed and routed to the relevant contact.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARTRACK TRACKING -->
+<section class="section tracking-section" id="tracking">
+  <div class="container tracking-grid">
+
+    <div class="tracking-visual" role="img"
+         aria-label="Vehicle driving on an open road"></div>
+
+    <div class="tracking-copy">
+      <div class="eyebrow">Vehicle protection</div>
+      <h2 class="section-heading">
+        YOUR VEHICLE<br>DESERVES MORE.
+      </h2>
+
+      <p>
+        Looking for vehicle tracking or fleet solutions?
+        Request a specialist call to discuss your needs
+        and explore the available options.
+      </p>
+
+      <div class="tracking-list">
+        <div><i class="fa-solid fa-check"></i> Vehicle tracking enquiries</div>
+        <div><i class="fa-solid fa-check"></i> Vehicle recovery solutions</div>
+        <div><i class="fa-solid fa-check"></i> Business and fleet enquiries</div>
+        <div><i class="fa-solid fa-check"></i> Specialist consultation requests</div>
+      </div>
+
+      <a href="#vehicle-enquiry"
+         class="btn btn-primary"
+         id="trackingCta">
+        REQUEST A SPECIALIST CALL
+        <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- MOBILITY REWARDS -->
+<section class="reward-section">
+  <div class="container">
+    <div class="reward-card">
+      <div>
+        <div class="eyebrow">Zep Swipe Mobility Rewards</div>
+        <div class="reward-amount">R250</div>
+        <h2 style="font-size:23px;margin-bottom:12px">
+          GET REWARDED FOR YOUR NEXT MOVE.
+        </h2>
+        <p>
+          Complete an eligible Cartrack consultation and activate
+          a qualifying subscription to become eligible for a
+          R250 Pick n Pay voucher through the Zep Swipe Mobility
+          Rewards campaign.
+        </p>
+
+        <a href="#vehicle-enquiry"
+           class="btn btn-primary"
+           style="margin-top:23px">
+          CHECK YOUR ELIGIBILITY
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+        <p style="font-size:10px;margin-top:16px">
+          The reward is subject to campaign approval, eligibility,
+          Cartrack subscription verification, the agreed commission
+          conditions and published campaign terms. One reward per
+          eligible customer, subject to verification. No cash
+          alternative. Pick n Pay is not represented as a campaign
+          sponsor or partner.
+        </p>
+      </div>
+
+      <div class="reward-icon">
+        <i class="fa-solid fa-gift"></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENQUIRY FORMS -->
+<section class="form-section" id="vehicle-enquiry">
+  <div class="container form-layout">
+
+    <div class="form-info">
+      <div class="eyebrow">Start your journey</div>
+      <h2 class="section-heading">
+        LET'S GET<br>YOU MOVING.
+      </h2>
+
+      <p>
+        Tell us what you are looking for. Choose your enquiry
+        type and provide your details. We will review your
+        enquiry and, where appropriate, connect you with the
+        relevant specialist or dealership contact.
+      </p>
+
+      <ul>
+        <li><i class="fa-solid fa-check-circle"></i> Separate vehicle and tracking enquiries</li>
+        <li><i class="fa-solid fa-check-circle"></i> Secure enquiry submission</li>
+        <li><i class="fa-solid fa-check-circle"></i> Free Zep Swipe account option</li>
+        <li><i class="fa-solid fa-check-circle"></i> Track eligible rewards in your account</li>
+      </ul>
+
+      <p style="font-size:11px">
+        Submitting an enquiry does not guarantee a vehicle,
+        subscription, specialist call or voucher.
+      </p>
+    </div>
+
+    <div class="form-card">
+      <h3>Make an enquiry</h3>
+      <p class="form-subtitle">
+        Select the service you are interested in.
+      </p>
+
+      <div class="form-tabs">
+        <button type="button"
+                class="form-tab active"
+                id="purchaseTab"
+                onclick="setLeadType('vehicle_purchase')">
+          <i class="fa-solid fa-car"></i> BUY A VEHICLE
+        </button>
+
+        <button type="button"
+                class="form-tab"
+                id="trackingTab"
+                onclick="setLeadType('cartrack_tracking')">
+          <i class="fa-solid fa-shield-halved"></i> VEHICLE TRACKING
+        </button>
+      </div>
+
+      <form id="mobilityForm">
+
+        <!-- VEHICLE PURCHASE FIELDS -->
+        <div id="purchaseFields">
+          <div class="form-grid">
+
+            <div class="field">
+              <label for="brand">Preferred brand *</label>
+              <select id="brand" required>
+                <option value="">Select brand</option>
+                <option>Haval</option>
+                <option>GWM</option>
+                <option>Other brand</option>
+                <option>Not sure yet</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="model">Preferred model</label>
+              <input id="model" placeholder="e.g. H6, Jolion, Tank 300">
+            </div>
+
+            <div class="field">
+              <label for="condition">Vehicle condition *</label>
+              <select id="condition" required>
+                <option value="">Select</option>
+                <option>New vehicle</option>
+                <option>Used vehicle</option>
+                <option>Either</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="purchaseTimeline">When do you want to buy? *</label>
+              <select id="purchaseTimeline" required>
+                <option value="">Select timeframe</option>
+                <option>Immediately</option>
+                <option>Within 30 days</option>
+                <option>Within 1–3 months</option>
+                <option>Within 3–6 months</option>
+                <option>Just researching</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="budget">Estimated budget</label>
+              <select id="budget">
+                <option value="">Select budget</option>
+                <option>Under R200,000</option>
+                <option>R200,000–R350,000</option>
+                <option>R350,000–R500,000</option>
+                <option>R500,000–R750,000</option>
+                <option>R750,000–R1,000,000</option>
+                <option>Over R1,000,000</option>
+                <option>Not sure</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="paymentMethod">Payment preference</label>
+              <select id="paymentMethod">
+                <option value="">Select</option>
+                <option>Vehicle finance</option>
+                <option>Cash</option>
+                <option>Not decided</option>
+              </select>
+            </div>
+
+            <div class="field full">
+              <label for="tradeIn">Do you have a trade-in?</label>
+              <select id="tradeIn">
+                <option value="">Select</option>
+                <option>Yes</option>
+                <option>No</option>
+                <option>Considering it</option>
+              </select>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- CARTRACK FIELDS -->
+        <div id="trackingFields" class="hidden">
+          <div class="form-grid">
+
+            <div class="field full">
+              <label for="vehicleOwner">Are you the vehicle owner or authorised decision-maker? *</label>
+              <select id="vehicleOwner">
+                <option value="">Select</option>
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="vehicleCount">Number of vehicles *</label>
+              <select id="vehicleCount">
+                <option value="">Select</option>
+                <option>1</option>
+                <option>2–5</option>
+                <option>6–10</option>
+                <option>11–20</option>
+                <option>More than 20</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="vehicleType">Vehicle type *</label>
+              <select id="vehicleType">
+                <option value="">Select</option>
+                <option>Private car</option>
+                <option>SUV / 4x4</option>
+                <option>Pickup / bakkie</option>
+                <option>Commercial vehicle</option>
+                <option>Mixed fleet</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <div class="field full">
+              <label for="trackingInterest">What are you interested in? *</label>
+              <select id="trackingInterest">
+                <option value="">Select interest</option>
+                <option>Vehicle tracking</option>
+                <option>Vehicle recovery</option>
+                <option>Fleet monitoring</option>
+                <option>Insurance-related tracking solutions</option>
+                <option>General consultation</option>
+              </select>
+            </div>
+
+            <div class="field full">
+              <label for="callTiming">When would you like a specialist to contact you? *</label>
+              <select id="callTiming">
+                <option value="">Select</option>
+                <option>As soon as possible</option>
+                <option>Within 7 days</option>
+                <option>Within 30 days</option>
+                <option>Just researching</option>
+              </select>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- COMMON DETAILS -->
+        <div class="form-grid" style="margin-top:20px">
+
+          <div class="field">
+            <label for="fullName">Full name *</label>
+            <input id="fullName" autocomplete="name" required
+                   placeholder="Your full name">
+          </div>
+
+          <div class="field">
+            <label for="phone">Mobile number *</label>
+            <input id="phone" type="tel" autocomplete="tel"
+                   required placeholder="e.g. 082 123 4567">
+          </div>
+
+          <div class="field full">
+            <label for="email">Email address *</label>
+            <input id="email" type="email" autocomplete="email"
+                   required placeholder="you@example.com">
+          </div>
+
+          <div class="field">
+            <label for="province">Province *</label>
+            <select id="province" required>
+              <option value="">Select province</option>
+              <option>Eastern Cape</option>
+              <option>Free State</option>
+              <option>Gauteng</option>
+              <option>KwaZulu-Natal</option>
+              <option>Limpopo</option>
+              <option>Mpumalanga</option>
+              <option>North West</option>
+              <option>Northern Cape</option>
+              <option>Western Cape</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="city">City / Town *</label>
+            <input id="city" required placeholder="Your city or town">
+          </div>
+
+          <div class="field full">
+            <label for="notes">Additional information (optional)</label>
+            <textarea id="notes"
+                      placeholder="Tell us anything else we should know."></textarea>
+          </div>
+
+        </div>
+
+        <!-- CONSENT -->
+        <div class="consent-box">
+
+          <label class="consent">
+            <input type="checkbox" id="privacyConsent" required>
+            <span>
+              I have read the <a href="privacy.html" target="_blank">Privacy Policy</a>
+              and consent to Zep Swipe collecting and processing
+              my information to manage this enquiry. *
+            </span>
+          </label>
+
+          <label class="consent">
+            <input type="checkbox" id="partnerConsent" required>
+            <span id="partnerConsentText">
+              I consent to Zep Swipe sharing my enquiry and contact
+              details with the relevant vehicle-tracking specialist
+              or service provider so they can respond to my request. *
+            </span>
+          </label>
+
+          <label class="consent">
+            <input type="checkbox" id="marketingConsent">
+            <span>
+              I would like to receive optional Zep Swipe updates,
+              offers and promotions. I can unsubscribe at any time.
+            </span>
+          </label>
+
+        </div>
+
+        <!-- HONEYPOT -->
+        <div class="hidden" aria-hidden="true">
+          <label for="website">Leave this field empty</label>
+          <input id="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <button type="submit" class="btn btn-primary form-submit"
+                id="submitButton">
+          SUBMIT MY ENQUIRY
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+
+        <div id="formMessage" class="form-message" role="status"
+             aria-live="polite"></div>
+
+        <p style="font-size:10px;color:#777;margin-top:14px">
+          Submitting this form does not automatically create a
+          Zep Swipe account, activate a vehicle subscription or
+          guarantee a voucher. You can create a free account
+          separately to track eligible rewards.
+        </p>
+
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- REWARD FAQ -->
+<section class="section">
+  <div class="container">
+    <div style="text-align:center">
+      <div class="eyebrow">Frequently asked questions</div>
+      <h2 class="section-heading">GOOD TO KNOW.</h2>
+    </div>
+
+    <div class="faq-list">
+
+      <details class="faq-item">
+        <summary>Do I need a Zep Swipe account to submit an enquiry?</summary>
+        <p>
+          No. You can submit a mobility enquiry without an account.
+          A free Zep Swipe account is recommended for tracking
+          your enquiry and any eligible Mobility Rewards.
+        </p>
+      </details>
+
+      <details class="faq-item">
+        <summary>How do I qualify for the R250 voucher?</summary>
+        <p>
+          The R250 Pick n Pay voucher is intended for eligible
+          Cartrack customers who complete the required specialist
+          consultation and activate a qualifying subscription.
+          Eligibility, activation and the agreed commission
+          conditions must be verified before the voucher is approved.
+        </p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Can I receive the voucher just for submitting an enquiry?</summary>
+        <p>
+          No. Submitting an enquiry alone does not qualify you.
+          The qualifying subscription and other campaign conditions
+          must be completed and verified.
+        </p>
+      </details>
+
+      <details class="faq-item">
+        <summary>How will a vehicle specialist contact me?</summary>
+        <p>
+          If your enquiry meets the relevant requirements and
+          partner arrangements are available, your details can be
+          shared with the appropriate specialist or authorised
+          dealership after your consent.
+        </p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Does Zep Swipe sell vehicles or provide tracking services?</summary>
+        <p>
+          Zep Swipe provides an enquiry and connection platform.
+          Vehicle sales, subscriptions, product availability,
+          pricing and specialist services are provided by the
+          relevant independent manufacturer, dealership or
+          service provider.
+        </p>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <a href="index.html" class="logo">
+        <img src="assets/images/zep-logo.png" alt="Zep Swipe">
+        <div>ZEP <span>SWIPE</span></div>
+      </a>
+
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="marketplace.html">Marketplace</a>
+        <a href="mobility.html">Mobility</a>
+        <a href="deals.html">Deals</a>
+        <a href="account.html">Account</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Zep Swipe. All rights reserved.</span>
+      <span>DISCOVER. EARN. CONNECT. BUILD.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- SUPABASE -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+/* =========================================
+   ZEP SWIPE SUPABASE CONFIGURATION
+========================================= */
+
+const SUPABASE_URL = "https://tieekcelcathtuluwcfc.supabase.co";
+
+/* Replace this with your Supabase anon/public key.
+   NEVER use your service_role key in this file. */
+
+const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+
+let supabaseClient = null;
+
+if (
+  window.supabase &&
+  SUPABASE_ANON_KEY !== "YOUR_SUPABASE_ANON_KEY"
+) {
+  supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+  );
+}
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+  });
+});
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+/* =========================================
+   FORM TYPE
+========================================= */
+
+let currentLeadType = "vehicle_purchase";
+
+const purchaseFields = document.getElementById("purchaseFields");
+const trackingFields = document.getElementById("trackingFields");
+const purchaseTab = document.getElementById("purchaseTab");
+const trackingTab = document.getElementById("trackingTab");
+const partnerConsentText = document.getElementById("partnerConsentText");
+
+const purchaseRequired = [
+  "brand",
+  "condition",
+  "purchaseTimeline"
+];
+
+const trackingRequired = [
+  "vehicleOwner",
+  "vehicleCount",
+  "vehicleType",
+  "trackingInterest",
+  "callTiming"
+];
+
+function setRequiredFields(ids, required) {
+  ids.forEach(id => {
+    document.getElementById(id).required = required;
+  });
+}
+
+function setLeadType(type) {
+  currentLeadType = type;
+
+  const isTracking = type === "cartrack_tracking";
+
+  purchaseFields.classList.toggle("hidden", isTracking);
+  trackingFields.classList.toggle("hidden", !isTracking);
+
+  purchaseTab.classList.toggle("active", !isTracking);
+  trackingTab.classList.toggle("active", isTracking);
+
+  setRequiredFields(purchaseRequired, !isTracking);
+  setRequiredFields(trackingRequired, isTracking);
+
+  if (isTracking) {
+    partnerConsentText.textContent =
+      "I consent to Zep Swipe sharing my enquiry and contact details with Cartrack for the purpose of responding to my vehicle-tracking or fleet enquiry. *";
+  } else {
+    partnerConsentText.textContent =
+      "I consent to Zep Swipe sharing my enquiry and contact details with the relevant vehicle manufacturer or authorised dealership, where available, for the purpose of responding to my vehicle enquiry. *";
+  }
+
+  document.getElementById("formMessage").className = "form-message";
+  document.getElementById("formMessage").textContent = "";
+}
+
+/* Initial state */
+setLeadType("vehicle_purchase");
+
+/* Brand cards automatically select a brand */
+document.querySelectorAll("[data-brand]").forEach(link => {
+  link.addEventListener("click", () => {
+    const brand = link.dataset.brand;
+    setLeadType("vehicle_purchase");
+
+    setTimeout(() => {
+      document.getElementById("brand").value = brand;
+    }, 100);
+  });
+});
+
+/* Tracking CTA selects tracking enquiry */
+document.getElementById("trackingCta").addEventListener("click", () => {
+  setLeadType("cartrack_tracking");
+});
+
+/* =========================================
+   CAMPAIGN TRACKING
+========================================= */
+
+const queryParams = new URLSearchParams(window.location.search);
+
+const campaignData = {
+  source: queryParams.get("utm_source") || "direct",
+  medium: queryParams.get("utm_medium") || "",
+  campaign: queryParams.get("utm_campaign") || "",
+  content: queryParams.get("utm_content") || "",
+  referralCode: queryParams.get("ref") || "",
+  landingPage: window.location.pathname
+};
+
+/* =========================================
+   FORM SUBMISSION
+========================================= */
+
+const form = document.getElementById("mobilityForm");
+const submitButton = document.getElementById("submitButton");
+const formMessage = document.getElementById("formMessage");
+
+function showMessage(message, type) {
+  formMessage.textContent = message;
+  formMessage.className = "form-message " + type;
+}
+
+function valueOf(id) {
+  return document.getElementById(id)?.value?.trim() || null;
+}
+
+function normalisePhone(phone) {
+  return phone.replace(/[\s()-]/g, "");
+}
+
+function validSouthAfricanPhone(phone) {
+  const cleaned = normalisePhone(phone);
+  return /^(\+27|0)[6-8][0-9]{8}$/.test(cleaned);
+}
+
+form.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  if (!form.reportValidity()) return;
+
+  /* Simple spam trap */
+  if (valueOf("website")) return;
+
+  if (!supabaseClient) {
+    showMessage(
+      "The enquiry system is not configured yet. Please contact Zep Swipe or try again later.",
+      "error"
+    );
+    return;
+  }
+
+  const phone = valueOf("phone");
+
+  if (!validSouthAfricanPhone(phone)) {
+    showMessage(
+      "Please enter a valid South African mobile number.",
+      "error"
+    );
+    document.getElementById("phone").focus();
+    return;
+  }
+
+  const email = valueOf("email");
+
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    showMessage("Please enter a valid email address.", "error");
+    return;
+  }
+
+  if (!document.getElementById("privacyConsent").checked) {
+    showMessage("Please accept the privacy consent to continue.", "error");
+    return;
+  }
+
+  if (!document.getElementById("partnerConsent").checked) {
+    showMessage("Please consent to the relevant partner receiving your enquiry.", "error");
+    return;
+  }
+
+  submitButton.disabled = true;
+  submitButton.innerHTML =
+    '<i class="fa-solid fa-spinner fa-spin"></i> SUBMITTING...';
+
+  try {
+    let userId = null;
+
+    /* Attach account ID if user is already signed in */
+    const { data: authData } = await supabaseClient.auth.getUser();
+
+    if (authData?.user) {
+      userId = authData.user.id;
+    }
+
+    const isTracking = currentLeadType === "cartrack_tracking";
+
+    const lead = {
+      user_id: userId,
+      lead_type: currentLeadType,
+
+      full_name: valueOf("fullName"),
+      phone: normalisePhone(phone),
+      email: email.toLowerCase(),
+
+      province: valueOf("province"),
+      city: valueOf("city"),
+
+      brand: isTracking ? null : valueOf("brand"),
+      model: isTracking ? null : valueOf("model"),
+      vehicle_condition: isTracking ? null : valueOf("condition"),
+      purchase_timeline: isTracking ? null : valueOf("purchaseTimeline"),
+      budget: isTracking ? null : valueOf("budget"),
+      payment_method: isTracking ? null : valueOf("paymentMethod"),
+      trade_in: isTracking ? null : valueOf("tradeIn"),
+
+      vehicle_owner: isTracking ? valueOf("vehicleOwner") : null,
+      vehicle_count: isTracking ? valueOf("vehicleCount") : null,
+      vehicle_type: isTracking ? valueOf("vehicleType") : null,
+      tracking_interest: isTracking ? valueOf("trackingInterest") : null,
+      call_timing: isTracking ? valueOf("callTiming") : null,
+
+      notes: valueOf("notes"),
+
+      privacy_consent: true,
+      partner_consent: true,
+      marketing_consent:
+        document.getElementById("marketingConsent").checked,
+
+      consent_at: new Date().toISOString(),
+      consent_version: "mobility-2026-12-v1",
+
+      campaign_source: campaignData.source,
+      campaign_medium: campaignData.medium,
+      campaign_name: campaignData.campaign,
+      campaign_content: campaignData.content,
+      referral_code: campaignData.referralCode,
+      landing_page: campaignData.landingPage,
+
+      status: "new",
+      qualification_status: "pending_review",
+      reward_status: isTracking ? "not_verified" : "not_applicable"
+    };
+
+    const { error } = await supabaseClient
+      .from("mobility_leads")
+      .insert([lead]);
+
+    if (error) throw error;
+
+    form.reset();
+    setLeadType("vehicle_purchase");
+
+    showMessage(
+      "Your enquiry has been received. Zep Swipe will review it and contact you about the next step where appropriate. Thank you for choosing Zep Swipe Mobility.",
+      "success"
+    );
+
+    submitButton.innerHTML =
+      'ENQUIRY RECEIVED <i class="fa-solid fa-check"></i>';
+
+  } catch (error) {
+    console.error("Mobility enquiry error:", error);
+
+    showMessage(
+      "We could not submit your enquiry. Please check your connection and try again. If the problem continues, contact Zep Swipe.",
+      "error"
+    );
+
+    submitButton.disabled = false;
+    submitButton.innerHTML =
+      'SUBMIT MY ENQUIRY <i class="fa-solid fa-arrow-right"></i>';
+  }
+});
+</script>
+
+</body>
+</html>
