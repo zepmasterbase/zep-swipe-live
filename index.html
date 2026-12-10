@@ -1,2241 +1,1621 @@
 
-
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
-  <meta charset="UTF-8">
-
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <meta name="theme-color" content="#070707">
-
-  <meta name="description" content="Discover opportunities, earn through your skills, connect with businesses and build your future with Zep Swipe.">
-
-  <title>Zep Swipe | Discover. Earn. Connect. Build.</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-  <style>
-
-    :root {
-
-      --bg: #070707;
-
-      --panel: #111111;
-
-      --card: #141414;
-
-      --card-hover: #1b1b1b;
-
-      --lime: #b8ff3b;
-
-      --white: #ffffff;
-
-      --muted: #999999;
-
-      --border: #292929;
-
-      --radius: 20px;
-
-    }
-
-    * {
-
-      box-sizing: border-box;
-
-      margin: 0;
-
-      padding: 0;
-
-    }
-
-    html {
-
-      scroll-behavior: smooth;
-
-      scroll-padding-top: 90px;
-
-    }
-
-    body {
-
-      background: var(--bg);
-
-      color: var(--white);
-
-      font-family: Inter, Arial, sans-serif;
-
-      line-height: 1.5;
-
-      min-height: 100vh;
-
-    }
-
-    a {
-
-      color: inherit;
-
-      text-decoration: none;
-
-    }
-
-    button, a {
-
-      -webkit-tap-highlight-color: transparent;
-
-    }
-
-    button:focus-visible,
-
-    a:focus-visible {
-
-      outline: 2px solid var(--lime);
-
-      outline-offset: 4px;
-
-    }
-
-    button {
-
-      font: inherit;
-
-    }
-
-    .container {
-
-      width: min(1120px, calc(100% - 40px));
-
-      margin: 0 auto;
-
-    }
-
-    /* HEADER */
-
-    .header {
-
-      position: sticky;
-
-      top: 0;
-
-      z-index: 100;
-
-      background: rgba(7, 7, 7, .94);
-
-      backdrop-filter: blur(18px);
-
-      border-bottom: 1px solid var(--border);
-
-    }
-
-    .header-inner {
-
-      min-height: 76px;
-
-      display: flex;
-
-      align-items: center;
-
-      justify-content: space-between;
-
-      gap: 22px;
-
-    }
-
-    .brand {
-
-      display: inline-flex;
-
-      align-items: center;
-
-      gap: 10px;
-
-      flex-shrink: 0;
-
-    }
-
-    .brand-logo {
-
-      width: 42px;
-
-      height: 42px;
-
-      object-fit: contain;
-
-      border-radius: 10px;
-
-    }
-
-    .brand-name {
-
-      font-size: 19px;
-
-      font-weight: 900;
-
-      letter-spacing: -1px;
-
-      white-space: nowrap;
-
-    }
-
-    .brand-name span {
-
-      color: var(--lime);
-
-    }
-
-    .desktop-nav {
-
-      display: flex;
-
-      align-items: center;
-
-      gap: 26px;
-
-    }
-
-    .nav-link {
-
-      color: #c1c1c1;
-
-      font-size: 12px;
-
-      font-weight: 600;
-
-      transition: color .2s;
-
-    }
-
-    .nav-link:hover {
-
-      color: var(--lime);
-
-    }
-
-    .header-actions {
-
-      display: flex;
-
-      align-items: center;
-
-      gap: 10px;
-
-    }
-
-    .button {
-
-      display: inline-flex;
-
-      justify-content: center;
-
-      align-items: center;
-
-      gap: 9px;
-
-      min-height: 45px;
-
-      padding: 0 19px;
-
-      border: 1px solid transparent;
-
-      border-radius: 12px;
-
-      font-size: 12px;
-
-      font-weight: 800;
-
-      text-align: center;
-
-      cursor: pointer;
-
-      transition: transform .18s, background .18s, border-color .18s;
-
-    }
-
-    .button:hover {
-
-      transform: translateY(-2px);
-
-    }
-
-    .button-primary {
-
-      background: var(--lime);
-
-      color: #080808;
-
-    }
-
-    .button-primary:hover {
-
-      background: #c9ff70;
-
-    }
-
-    .button-secondary {
-
-      background: transparent;
-
-      color: var(--white);
-
-      border-color: #383838;
-
-    }
-
-    .button-secondary:hover {
-
-      background: #181818;
-
-      border-color: #606060;
-
-    }
-
-    .menu-toggle {
-
-      display: none;
-
-      width: 42px;
-
-      height: 42px;
-
-      border: 1px solid var(--border);
-
-      border-radius: 12px;
-
-      background: var(--panel);
-
-      color: var(--white);
-
-      font-size: 22px;
-
-      cursor: pointer;
-
-    }
-
-    .mobile-menu {
-
-      display: none;
-
-      padding: 10px 20px 18px;
-
-      border-top: 1px solid var(--border);
-
-      background: #0b0b0b;
-
-    }
-
-    .mobile-menu.open {
-
-      display: grid;
-
-      gap: 4px;
-
-    }
-
-    .mobile-menu a {
-
-      padding: 13px 10px;
-
-      color: #dedede;
-
-      border-radius: 10px;
-
-      font-size: 13px;
-
-      font-weight: 600;
-
-    }
-
-    .mobile-menu a:hover {
-
-      background: var(--card);
-
-      color: var(--lime);
-
-    }
-
-    /* HERO */
-
-    .hero {
-
-      position: relative;
-
-      overflow: hidden;
-
-      padding: 76px 0 68px;
-
-    }
-
-    .hero::before {
-
-      content: "";
-
-      position: absolute;
-
-      width: 460px;
-
-      height: 460px;
-
-      top: -140px;
-
-      right: -180px;
-
-      background: radial-gradient(circle, rgba(184,255,59,.09), transparent 70%);
-
-      pointer-events: none;
-
-    }
-
-    .hero-grid {
-
-      display: grid;
-
-      grid-template-columns: 1.15fr .85fr;
-
-      align-items: center;
-
-      gap: 55px;
-
-      position: relative;
-
-    }
-
-    .eyebrow {
-
-      display: inline-flex;
-
-      align-items: center;
-
-      gap: 9px;
-
-      color: var(--lime);
-
-      text-transform: uppercase;
-
-      font-size: 10px;
-
-      font-weight: 800;
-
-      letter-spacing: 2px;
-
-    }
-
-    .eyebrow::before {
-
-      content: "";
-
-      display: inline-block;
-
-      width: 22px;
-
-      height: 2px;
-
-      background: var(--lime);
-
-    }
-
-    .hero h1 {
-
-      margin-top: 22px;
-
-      font-size: clamp(39px, 5.7vw, 69px);
-
-      line-height: 1.06;
-
-      letter-spacing: -3.6px;
-
-      font-weight: 900;
-
-      max-width: 660px;
-
-    }
-
-    .hero h1 span {
-
-      color: var(--lime);
-
-    }
-
-    .hero-description {
-
-      max-width: 530px;
-
-      margin-top: 23px;
-
-      color: #aaa;
-
-      font-size: 15px;
-
-      line-height: 1.9;
-
-    }
-
-    .hero-buttons {
-
-      display: flex;
-
-      flex-wrap: wrap;
-
-      gap: 12px;
-
-      margin-top: 29px;
-
-    }
-
-    .hero-buttons .button {
-
-      min-height: 53px;
-
-      padding: 0 22px;
-
-      font-size: 13px;
-
-    }
-
-    .hero-note {
-
-      display: flex;
-
-      align-items: center;
-
-      gap: 9px;
-
-      margin-top: 23px;
-
-      color: #858585;
-
-      font-size: 11px;
-
-    }
-
-    .live-dot {
-
-      width: 7px;
-
-      height: 7px;
-
-      border-radius: 50%;
-
-      background: var(--lime);
-
-      box-shadow: 0 0 12px rgba(184,255,59,.55);
-
-    }
-
-    /* RIGHT SIDE */
-
-    .hero-visual {
-
-      position: relative;
-
-      padding: 18px 0;
-
-    }
-
-    .visual-card {
-
-      position: relative;
-
-      padding: 26px;
-
-      background: linear-gradient(145deg, #191d12, #111111 65%);
-
-      border: 1px solid #30392a;
-
-      border-radius: 25px;
-
-      overflow: hidden;
-
-    }
-
-    .visual-card::after {
-
-      content: "";
-
-      position: absolute;
-
-      right: -85px;
-
-      top: -90px;
-
-      width: 230px;
-
-      height: 230px;
-
-      border: 1px solid rgba(184,255,59,.13);
-
-      border-radius: 50%;
-
-      box-shadow: 0 0 0 25px rgba(184,255,59,.025),
-
-                  0 0 0 50px rgba(184,255,59,.02);
-
-      pointer-events: none;
-
-    }
-
-    .visual-top {
-
-      display: flex;
-
-      align-items: center;
-
-      justify-content: space-between;
-
-      gap: 12px;
-
-      position: relative;
-
-      z-index: 1;
-
-    }
-
-    .visual-label {
-
-      font-size: 10px;
-
-      color: #b5b5b5;
-
-      text-transform: uppercase;
-
-      letter-spacing: 1.5px;
-
-      font-weight: 700;
-
-    }
-
-    .visual-tag {
-
-      padding: 6px 9px;
-
-      background: rgba(184,255,59,.09);
-
-      border: 1px solid #3c4c2a;
-
-      border-radius: 30px;
-
-      color: var(--lime);
-
-      font-size: 9px;
-
-      font-weight: 800;
-
-    }
-
-    .visual-heading {
-
-      position: relative;
-
-      z-index: 1;
-
-      margin-top: 33px;
-
-      font-size: 30px;
-
-      line-height: 1.2;
-
-      letter-spacing: -1.2px;
-
-    }
-
-    .visual-heading span {
-
-      color: var(--lime);
-
-    }
-
-    .visual-subtitle {
-
-      margin-top: 10px;
-
-      color: #999;
-
-      font-size: 12px;
-
-    }
-
-    .path-list {
-
-      display: grid;
-
-      gap: 11px;
-
-      margin-top: 25px;
-
-      position: relative;
-
-      z-index: 1;
-
-    }
-
-    .path-item {
-
-      display: flex;
-
-      align-items: center;
-
-      gap: 13px;
-
-      padding: 14px;
-
-      background: rgba(255,255,255,.035);
-
-      border: 1px solid rgba(255,255,255,.07);
-
-      border-radius: 14px;
-
-    }
-
-    .path-icon {
-
-      display: grid;
-
-      place-items: center;
-
-      width: 40px;
-
-      height: 40px;
-
-      flex-shrink: 0;
-
-      border-radius: 12px;
-
-      background: #22271a;
-
-      color: var(--lime);
-
-      font-size: 18px;
-
-      font-weight: 800;
-
-    }
-
-    .path-copy {
-
-      flex: 1;
-
-      min-width: 0;
-
-    }
-
-    .path-copy strong {
-
-      display: block;
-
-      font-size: 12px;
-
-      font-weight: 750;
-
-    }
-
-    .path-copy small {
-
-      display: block;
-
-      margin-top: 4px;
-
-      color: #909090;
-
-      font-size: 10px;
-
-    }
-
-    .path-arrow {
-
-      color: var(--lime);
-
-      font-size: 18px;
-
-    }
-
-    .visual-footer {
-
-      margin-top: 22px;
-
-      color: #929292;
-
-      font-size: 10px;
-
-      text-align: center;
-
-      letter-spacing: .5px;
-
-      position: relative;
-
-      z-index: 1;
-
-    }
-
-    /* QUICK ACTIONS */
-
-    .quick-actions {
-
-      padding: 8px 0 65px;
-
-    }
-
-    .section-heading {
-
-      margin-bottom: 21px;
-
-    }
-
-    .section-heading h2 {
-
-      font-size: 24px;
-
-      letter-spacing: -1px;
-
-      font-weight: 850;
-
-    }
-
-    .section-heading p {
-
-      margin-top: 7px;
-
-      color: var(--muted);
-
-      font-size: 12px;
-
-      line-height: 1.7;
-
-    }
-
-    .action-grid {
-
-      display: grid;
-
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-
-      gap: 15px;
-
-    }
-
-    .action-card {
-
-      display: flex;
-
-      flex-direction: column;
-
-      align-items: flex-start;
-
-      min-height: 190px;
-
-      padding: 22px;
-
-      border: 1px solid var(--border);
-
-      border-radius: var(--radius);
-
-      background: var(--card);
-
-      transition: background .2s, border-color .2s, transform .2s;
-
-    }
-
-    .action-card:hover {
-
-      background: var(--card-hover);
-
-      border-color: #4b5b34;
-
-      transform: translateY(-3px);
-
-    }
-
-    .action-icon {
-
-      display: grid;
-
-      place-items: center;
-
-      width: 44px;
-
-      height: 44px;
-
-      border-radius: 13px;
-
-      background: #22291a;
-
-      color: var(--lime);
-
-      font-size: 21px;
-
-      font-weight: 800;
-
-    }
-
-    .action-card h3 {
-
-      margin-top: 19px;
-
-      font-size: 15px;
-
-      font-weight: 800;
-
-    }
-
-    .action-card p {
-
-      margin-top: 7px;
-
-      color: var(--muted);
-
-      font-size: 11px;
-
-      line-height: 1.7;
-
-      flex: 1;
-
-    }
-
-    .action-link {
-
-      display: inline-flex;
-
-      align-items: center;
-
-      gap: 7px;
-
-      margin-top: 17px;
-
-      color: var(--lime);
-
-      font-size: 11px;
-
-      font-weight: 800;
-
-    }
-
-    /* HOW IT WORKS */
-
-    .how-section {
-
-      padding: 62px 0;
-
-      border-top: 1px solid var(--border);
-
-      border-bottom: 1px solid var(--border);
-
-      background: #0b0b0b;
-
-    }
-
-    .center-heading {
-
-      max-width: 590px;
-
-      margin: 0 auto 34px;
-
-      text-align: center;
-
-    }
-
-    .center-heading .eyebrow {
-
-      justify-content: center;
-
-    }
-
-    .center-heading h2 {
-
-      margin-top: 15px;
-
-      font-size: clamp(27px, 4vw, 38px);
-
-      line-height: 1.2;
-
-      letter-spacing: -1.5px;
-
-    }
-
-    .center-heading p {
-
-      margin-top: 12px;
-
-      color: var(--muted);
-
-      font-size: 12px;
-
-      line-height: 1.8;
-
-    }
-
-    .steps-grid {
-
-      display: grid;
-
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-
-      gap: 13px;
-
-    }
-
-    .step-card {
-
-      padding: 20px 17px;
-
-      background: #121212;
-
-      border: 1px solid var(--border);
-
-      border-radius: 16px;
-
-    }
-
-    .step-number {
-
-      color: var(--lime);
-
-      font-size: 11px;
-
-      font-weight: 900;
-
-      letter-spacing: 1px;
-
-    }
-
-    .step-card h3 {
-
-      margin-top: 14px;
-
-      font-size: 14px;
-
-    }
-
-    .step-card p {
-
-      margin-top: 8px;
-
-      color: var(--muted);
-
-      font-size: 11px;
-
-      line-height: 1.7;
-
-    }
-
-    /* AMBASSADOR CTA */
-
-    .ambassador-section {
-
-      padding: 65px 0;
-
-    }
-
-    .ambassador-card {
-
-      display: flex;
-
-      align-items: center;
-
-      justify-content: space-between;
-
-      gap: 28px;
-
-      padding: 32px;
-
-      border-radius: 23px;
-
-      background: var(--lime);
-
-      color: #080808;
-
-    }
-
-    .ambassador-copy {
-
-      max-width: 590px;
-
-    }
-
-    .ambassador-copy .eyebrow {
-
-      color: #35451f;
-
-    }
-
-    .ambassador-copy .eyebrow::before {
-
-      background: #35451f;
-
-    }
-
-    .ambassador-copy h2 {
-
-      margin-top: 12px;
-
-      font-size: clamp(23px, 3.5vw, 34px);
-
-      line-height: 1.2;
-
-      letter-spacing: -1.3px;
-
-    }
-
-    .ambassador-copy p {
-
-      margin-top: 10px;
-
-      color: #354025;
-
-      font-size: 12px;
-
-      line-height: 1.8;
-
-    }
-
-    .ambassador-button {
-
-      background: #080808;
-
-      color: white;
-
-      flex-shrink: 0;
-
-    }
-
-    .ambassador-button:hover {
-
-      background: #272727;
-
-    }
-
-    /* FOOTER */
-
-    .footer {
-
-      border-top: 1px solid var(--border);
-
-      padding: 33px 0 100px;
-
-    }
-
-    .footer-top {
-
-      display: flex;
-
-      align-items: flex-start;
-
-      justify-content: space-between;
-
-      gap: 25px;
-
-    }
-
-    .footer-brand p {
-
-      max-width: 280px;
-
-      margin-top: 12px;
-
-      color: #858585;
-
-      font-size: 11px;
-
-      line-height: 1.8;
-
-    }
-
-    .footer-links {
-
-      display: flex;
-
-      flex-wrap: wrap;
-
-      gap: 20px;
-
-    }
-
-    .footer-links a {
-
-      color: #a9a9a9;
-
-      font-size: 11px;
-
-      font-weight: 600;
-
-    }
-
-    .footer-links a:hover {
-
-      color: var(--lime);
-
-    }
-
-    .footer-bottom {
-
-      display: flex;
-
-      justify-content: space-between;
-
-      flex-wrap: wrap;
-
-      gap: 12px;
-
-      margin-top: 28px;
-
-      padding-top: 20px;
-
-      border-top: 1px solid var(--border);
-
-      color: #696969;
-
-      font-size: 10px;
-
-    }
-
-    /* MOBILE BOTTOM NAV */
-
-    .bottom-nav {
-
-      display: none;
-
-    }
-
-    @media (max-width: 900px) {
-
-      .desktop-nav {
-
-        gap: 15px;
-
-      }
-
-      .hero-grid {
-
-        gap: 30px;
-
-      }
-
-      .hero h1 {
-
-        letter-spacing: -2.6px;
-
-      }
-
-      .steps-grid {
-
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-
-      }
-
-    }
-
-    @media (max-width: 720px) {
-
-      .container {
-
-        width: calc(100% - 30px);
-
-      }
-
-      .header-inner {
-
-        min-height: 66px;
-
-        gap: 12px;
-
-      }
-
-      .brand {
-
-        gap: 8px;
-
-      }
-
-      .brand-logo {
-
-        width: 36px;
-
-        height: 36px;
-
-      }
-
-      .brand-name {
-
-        font-size: 17px;
-
-      }
-
-      .desktop-nav {
-
-        display: none;
-
-      }
-
-      .header-actions .button-secondary {
-
-        display: none;
-
-      }
-
-      .header-actions .button {
-
-        min-height: 39px;
-
-        padding: 0 12px;
-
-        font-size: 11px;
-
-      }
-
-      .menu-toggle {
-
-        display: block;
-
-        flex-shrink: 0;
-
-      }
-
-      .hero {
-
-        padding: 49px 0 42px;
-
-      }
-
-      .hero-grid {
-
-        grid-template-columns: 1fr;
-
-        gap: 27px;
-
-      }
-
-      .hero h1 {
-
-        max-width: 520px;
-
-        font-size: clamp(41px, 10vw, 59px);
-
-        letter-spacing: -2.8px;
-
-      }
-
-      .hero-description {
-
-        font-size: 13px;
-
-        margin-top: 18px;
-
-      }
-
-      .hero-buttons {
-
-        display: grid;
-
-        grid-template-columns: 1fr;
-
-        gap: 10px;
-
-        margin-top: 23px;
-
-      }
-
-      .hero-buttons .button {
-
-        width: 100%;
-
-        min-height: 51px;
-
-      }
-
-      .hero-visual {
-
-        padding: 4px 0;
-
-      }
-
-      .visual-card {
-
-        padding: 22px;
-
-      }
-
-      .visual-heading {
-
-        font-size: 27px;
-
-      }
-
-      .quick-actions {
-
-        padding-bottom: 45px;
-
-      }
-
-      .section-heading h2 {
-
-        font-size: 22px;
-
-      }
-
-      .action-grid {
-
-        grid-template-columns: 1fr;
-
-        gap: 11px;
-
-      }
-
-      .action-card {
-
-        min-height: unset;
-
-        display: grid;
-
-        grid-template-columns: 45px 1fr;
-
-        column-gap: 13px;
-
-        padding: 17px;
-
-      }
-
-      .action-icon {
-
-        grid-row: 1 / span 3;
-
-      }
-
-      .action-card h3 {
-
-        margin-top: 0;
-
-        align-self: end;
-
-      }
-
-      .action-card p {
-
-        margin-top: 5px;
-
-      }
-
-      .action-link {
-
-        margin-top: 9px;
-
-      }
-
-      .how-section {
-
-        padding: 48px 0;
-
-      }
-
-      .center-heading {
-
-        margin-bottom: 25px;
-
-      }
-
-      .steps-grid {
-
-        gap: 10px;
-
-      }
-
-      .step-card {
-
-        padding: 17px 13px;
-
-      }
-
-      .ambassador-section {
-
-        padding: 43px 0;
-
-      }
-
-      .ambassador-card {
-
-        align-items: stretch;
-
-        flex-direction: column;
-
-        padding: 24px;
-
-        gap: 20px;
-
-      }
-
-      .ambassador-button {
-
-        width: 100%;
-
-      }
-
-      .footer-top {
-
-        flex-direction: column;
-
-      }
-
-      .footer-links {
-
-        gap: 16px;
-
-      }
-
-      .bottom-nav {
-
-        position: fixed;
-
-        z-index: 90;
-
-        bottom: 0;
-
-        left: 0;
-
-        right: 0;
-
-        display: grid;
-
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-
-        padding: 9px 5px calc(9px + env(safe-area-inset-bottom));
-
-        background: rgba(10,10,10,.97);
-
-        backdrop-filter: blur(18px);
-
-        border-top: 1px solid var(--border);
-
-      }
-
-      .bottom-nav a {
-
-        display: flex;
-
-        align-items: center;
-
-        flex-direction: column;
-
-        justify-content: center;
-
-        gap: 4px;
-
-        color: #999;
-
-        font-size: 9px;
-
-        font-weight: 650;
-
-        padding: 3px 0;
-
-      }
-
-      .bottom-nav a span:first-child {
-
-        font-size: 18px;
-
-        line-height: 1.2;
-
-      }
-
-      .bottom-nav a.active,
-
-      .bottom-nav a:hover {
-
-        color: var(--lime);
-
-      }
-
-      .footer {
-
-        padding-bottom: 35px;
-
-      }
-
-    }
-
-    @media (max-width: 370px) {
-
-      .brand-name {
-
-        font-size: 15px;
-
-      }
-
-      .brand-logo {
-
-        width: 32px;
-
-        height: 32px;
-
-      }
-
-      .header-actions .button {
-
-        padding: 0 9px;
-
-      }
-
-      .hero h1 {
-
-        font-size: 38px;
-
-      }
-
-      .steps-grid {
-
-        grid-template-columns: 1fr;
-
-      }
-
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-
-      *, *::before, *::after {
-
-        scroll-behavior: auto !important;
-
-        transition: none !important;
-
-      }
-
-    }
-
-  </style>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+
+<title>Zep Swipe | Opportunity Moves</title>
+
+<meta name="description" content="Discover opportunities, earn through your skills, connect with businesses and explore mobility and deals with Zep Swipe.">
+<meta name="keywords" content="Zep Swipe, student jobs, student gigs, student services, marketplace, mobility, student opportunities, South Africa">
+
+<meta property="og:title" content="Zep Swipe | Opportunity Moves">
+<meta property="og:description" content="Discover. Earn. Connect. Build. Explore the Zep Swipe opportunity ecosystem.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.zepswipe.com/">
+<meta property="og:image" content="https://www.zepswipe.com/assets/images/zep-social.jpg">
+
+<link rel="icon" href="assets/images/zep-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root {
+  --bg:#080808;
+  --surface:#111111;
+  --surface2:#181818;
+  --yellow:#D7FF35;
+  --white:#FFFFFF;
+  --muted:#A1A1A1;
+  --border:rgba(255,255,255,.10);
+  --radius:20px;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:85px;
+}
+
+body {
+  background:var(--bg);
+  color:var(--white);
+  font-family:Inter,Arial,sans-serif;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+body.menu-open {
+  overflow:hidden;
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+button {
+  font:inherit;
+  cursor:pointer;
+}
+
+img {
+  max-width:100%;
+  display:block;
+}
+
+.container {
+  width:min(1160px,92%);
+  margin:auto;
+}
+
+.section {
+  padding:100px 0;
+}
+
+.eyebrow {
+  color:var(--yellow);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.section-heading {
+  font-size:clamp(34px,5vw,58px);
+  line-height:1.05;
+  letter-spacing:-2.5px;
+  font-weight:900;
+  margin:14px 0;
+}
+
+.section-description {
+  color:var(--muted);
+  max-width:620px;
+  font-size:14px;
+  line-height:1.9;
+}
+
+.btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:11px;
+  padding:15px 22px;
+  border-radius:11px;
+  font-size:12px;
+  font-weight:800;
+  border:1px solid transparent;
+  transition:.25s ease;
+}
+
+.btn-primary {
+  color:#080808;
+  background:var(--yellow);
+}
+
+.btn-primary:hover {
+  background:#c8f02e;
+  transform:translateY(-3px);
+}
+
+.btn-outline {
+  border-color:rgba(255,255,255,.4);
+  color:white;
+  background:rgba(0,0,0,.15);
+}
+
+.btn-outline:hover {
+  border-color:var(--yellow);
+  color:var(--yellow);
+}
+
+.btn-dark {
+  background:#202020;
+  color:white;
+}
+
+.text-link {
+  color:var(--yellow);
+  font-size:12px;
+  font-weight:800;
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+}
+
+.text-link:hover {
+  gap:14px;
+}
+
+/* NAVIGATION */
+
+.navbar {
+  position:fixed;
+  z-index:100;
+  top:0;
+  left:0;
+  width:100%;
+  background:rgba(8,8,8,.85);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(255,255,255,.06);
+  transition:.3s;
+}
+
+.nav-inner {
+  min-height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logo {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:19px;
+  font-weight:900;
+  letter-spacing:-.8px;
+  flex-shrink:0;
+}
+
+.logo img {
+  width:38px;
+  height:38px;
+  object-fit:contain;
+}
+
+.logo span {
+  color:var(--yellow);
+}
+
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:27px;
+}
+
+.nav-links a {
+  font-size:11px;
+  font-weight:700;
+  color:#dedede;
+  transition:.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color:var(--yellow);
+}
+
+.nav-links .nav-account {
+  color:#080808;
+  background:var(--yellow);
+  border-radius:9px;
+  padding:11px 16px;
+}
+
+.menu-toggle {
+  display:none;
+  border:0;
+  background:transparent;
+  color:white;
+  font-size:22px;
+}
+
+/* HERO */
+
+.hero {
+  min-height:760px;
+  height:94svh;
+  max-height:900px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+
+  background:
+    linear-gradient(90deg,
+      rgba(0,0,0,.92) 0%,
+      rgba(0,0,0,.70) 42%,
+      rgba(0,0,0,.18) 100%),
+    linear-gradient(0deg,
+      #080808 0%,
+      transparent 38%),
+    url("assets/images/hero-campus.jpg") center/cover no-repeat,
+    #171717;
+}
+
+.hero-content {
+  position:relative;
+  z-index:2;
+  padding-top:65px;
+  max-width:740px;
+}
+
+.hero-tag {
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  color:var(--yellow);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.hero-tag:before {
+  content:"";
+  height:2px;
+  width:25px;
+  background:var(--yellow);
+}
+
+.hero h1 {
+  font-size:clamp(55px,9vw,100px);
+  line-height:.95;
+  font-weight:900;
+  letter-spacing:-5px;
+  margin:25px 0;
+}
+
+.hero h1 span {
+  color:var(--yellow);
+}
+
+.hero-description {
+  max-width:510px;
+  color:#D0D0D0;
+  font-size:15px;
+  line-height:1.9;
+  margin-bottom:30px;
+}
+
+.hero-actions {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.hero-bottom {
+  display:flex;
+  align-items:center;
+  gap:35px;
+  margin-top:75px;
+  flex-wrap:wrap;
+}
+
+.hero-stat strong {
+  display:block;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+
+.hero-stat span {
+  display:block;
+  color:#999;
+  font-size:10px;
+  margin-top:3px;
+}
+
+/* INTRO STRIP */
+
+.brand-strip {
+  background:var(--yellow);
+  color:#080808;
+  padding:15px 0;
+}
+
+.strip-inner {
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:1.3px;
+}
+
+/* ECOSYSTEM */
+
+.ecosystem {
+  padding:105px 0 75px;
+}
+
+.ecosystem-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:25px;
+  margin-bottom:35px;
+}
+
+.ecosystem-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:17px;
+}
+
+.ecosystem-card {
+  position:relative;
+  min-height:290px;
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  background:var(--surface);
+  overflow:hidden;
+  padding:28px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  transition:.3s;
+}
+
+.ecosystem-card:hover {
+  border-color:rgba(215,255,53,.5);
+  transform:translateY(-5px);
+}
+
+.ecosystem-card .card-number {
+  font-size:10px;
+  color:#888;
+  font-weight:800;
+  letter-spacing:1px;
+}
+
+.ecosystem-icon {
+  width:48px;
+  height:48px;
+  display:grid;
+  place-items:center;
+  border-radius:14px;
+  background:rgba(215,255,53,.10);
+  color:var(--yellow);
+  font-size:20px;
+  margin:18px 0;
+}
+
+.ecosystem-card h3 {
+  font-size:27px;
+  font-weight:900;
+  letter-spacing:-1px;
+}
+
+.ecosystem-card p {
+  max-width:400px;
+  color:var(--muted);
+  font-size:12px;
+  margin:8px 0 19px;
+}
+
+.ecosystem-card .card-arrow {
+  position:absolute;
+  right:27px;
+  top:27px;
+  color:#888;
+  font-size:18px;
+}
+
+.ecosystem-card:hover .card-arrow {
+  color:var(--yellow);
+}
+
+/* MARKETPLACE FEATURE */
+
+.marketplace-section {
+  padding:85px 0;
+  background:#111;
+}
+
+.feature-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:65px;
+}
+
+.feature-image {
+  min-height:480px;
+  border-radius:var(--radius);
+  overflow:hidden;
+  position:relative;
+  background:
+    linear-gradient(0deg,rgba(0,0,0,.20),transparent),
+    url("assets/images/student-earning.jpg") center/cover no-repeat,
+    #222;
+}
+
+.feature-image .image-caption {
+  position:absolute;
+  left:22px;
+  bottom:22px;
+  color:white;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+
+.feature-copy p {
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.9;
+  margin:17px 0 25px;
+}
+
+.category-list {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:13px;
+  margin:25px 0 30px;
+}
+
+.category-item {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:11px;
+  color:#ddd;
+}
+
+.category-item i {
+  color:var(--yellow);
+}
+
+/* BUSINESS FEATURE */
+
+.business-section {
+  padding:100px 0;
+}
+
+.business-feature {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:60px;
+  align-items:center;
+}
+
+.business-image {
+  min-height:430px;
+  border-radius:var(--radius);
+  background:
+    linear-gradient(0deg,rgba(0,0,0,.18),transparent),
+    url("assets/images/student-business.jpg") center/cover no-repeat,
+    #222;
+}
+
+.business-copy p {
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.9;
+  margin:18px 0 25px;
+}
+
+.business-benefits {
+  display:grid;
+  gap:13px;
+  margin-bottom:30px;
+}
+
+.business-benefits div {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:12px;
+  color:#ddd;
+}
+
+.business-benefits i {
+  color:var(--yellow);
+}
+
+/* MOBILITY FEATURE */
+
+.mobility-section {
+  padding:0 0 100px;
+}
+
+.mobility-feature {
+  min-height:470px;
+  display:flex;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+  border-radius:var(--radius);
+
+  background:
+    linear-gradient(90deg,
+      rgba(0,0,0,.94) 0%,
+      rgba(0,0,0,.65) 52%,
+      rgba(0,0,0,.10) 100%),
+    url("assets/images/mobility-car.jpg") center/cover no-repeat,
+    #171717;
+}
+
+.mobility-content {
+  max-width:570px;
+  padding:55px;
+}
+
+.mobility-content p {
+  color:#CCC;
+  font-size:13px;
+  line-height:1.9;
+  margin:16px 0 25px;
+}
+
+.mobility-points {
+  display:flex;
+  flex-wrap:wrap;
+  gap:17px;
+  margin:23px 0;
+}
+
+.mobility-points span {
+  font-size:10px;
+  color:#eee;
+}
+
+.mobility-points i {
+  color:var(--yellow);
+  margin-right:6px;
+}
+
+/* DEALS */
+
+.deals-section {
+  background:#111;
+  padding:95px 0;
+}
+
+.deals-feature {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:55px;
+}
+
+.deals-image {
+  min-height:390px;
+  border-radius:var(--radius);
+  background:
+    linear-gradient(0deg,rgba(0,0,0,.15),transparent),
+    url("assets/images/student-deals.jpg") center/cover no-repeat,
+    #222;
+}
+
+.deals-copy p {
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.9;
+  margin:16px 0 25px;
+}
+
+/* HOW IT WORKS */
+
+.how-section {
+  padding:100px 0;
+}
+
+.how-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+  margin-top:38px;
+}
+
+.how-card {
+  padding:27px;
+  border-radius:17px;
+  border:1px solid var(--border);
+  background:var(--surface);
+}
+
+.how-number {
+  color:var(--yellow);
+  font-size:12px;
+  font-weight:900;
+}
+
+.how-card h3 {
+  font-size:17px;
+  margin:16px 0 8px;
+}
+
+.how-card p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
+}
+
+/* FINAL CTA */
+
+.final-section {
+  padding:35px 0 100px;
+}
+
+.final-card {
+  border-radius:25px;
+  background:
+    radial-gradient(circle at 90% 15%,
+      rgba(215,255,53,.15),
+      transparent 35%),
+    #141414;
+  border:1px solid rgba(215,255,53,.20);
+  padding:65px 40px;
+  text-align:center;
+}
+
+.final-card h2 {
+  font-size:clamp(37px,6vw,65px);
+  font-weight:900;
+  letter-spacing:-3px;
+  line-height:1.05;
+  margin:15px 0;
+}
+
+.final-card h2 span {
+  color:var(--yellow);
+}
+
+.final-card p {
+  color:var(--muted);
+  font-size:13px;
+  max-width:540px;
+  margin:0 auto 25px;
+}
+
+/* FOOTER */
+
+.footer {
+  background:#080808;
+  border-top:1px solid var(--border);
+  padding:50px 0 25px;
+}
+
+.footer-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:30px;
+  flex-wrap:wrap;
+  margin-bottom:40px;
+}
+
+.footer-brand p {
+  max-width:280px;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.8;
+  margin-top:15px;
+}
+
+.footer-links {
+  display:flex;
+  gap:45px;
+  flex-wrap:wrap;
+}
+
+.footer-column {
+  display:grid;
+  gap:12px;
+}
+
+.footer-column strong {
+  font-size:11px;
+  margin-bottom:5px;
+}
+
+.footer-column a {
+  color:var(--muted);
+  font-size:11px;
+}
+
+.footer-column a:hover {
+  color:var(--yellow);
+}
+
+.footer-bottom {
+  padding-top:20px;
+  border-top:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+  color:#777;
+  font-size:10px;
+}
+
+/* MOBILE */
+
+@media(max-width:850px) {
+  .section {
+    padding:75px 0;
+  }
+
+  .nav-links {
+    display:none;
+    position:fixed;
+    top:76px;
+    left:0;
+    width:100%;
+    height:calc(100dvh - 76px);
+    background:#080808;
+    padding:35px 7%;
+    flex-direction:column;
+    align-items:stretch;
+    gap:0;
+    overflow-y:auto;
+  }
+
+  .nav-links.open {
+    display:flex;
+  }
+
+  .nav-links a {
+    padding:19px 0;
+    border-bottom:1px solid var(--border);
+    font-size:14px;
+  }
+
+  .nav-links .nav-account {
+    margin-top:22px;
+    text-align:center;
+    border:0;
+    padding:15px;
+  }
+
+  .menu-toggle {
+    display:block;
+  }
+
+  .hero {
+    min-height:740px;
+    height:90svh;
+    background-position:60% center;
+  }
+
+  .ecosystem-header {
+    display:block;
+  }
+
+  .ecosystem-grid {
+    grid-template-columns:1fr 1fr;
+  }
+
+  .feature-grid,
+  .business-feature,
+  .deals-feature {
+    grid-template-columns:1fr;
+    gap:35px;
+  }
+
+  .feature-image,
+  .business-image,
+  .deals-image {
+    min-height:340px;
+  }
+
+  .mobility-content {
+    padding:38px;
+  }
+
+  .how-grid {
+    grid-template-columns:1fr;
+  }
+
+  .footer-links {
+    gap:35px;
+  }
+}
+
+@media(max-width:550px) {
+  .hero {
+    min-height:720px;
+    height:90svh;
+    background-position:63% center;
+  }
+
+  .hero h1 {
+    font-size:clamp(53px,13vw,72px);
+    letter-spacing:-3.5px;
+  }
+
+  .hero-description {
+    font-size:13px;
+  }
+
+  .hero-actions {
+    flex-direction:column;
+  }
+
+  .hero-actions .btn {
+    width:100%;
+  }
+
+  .hero-bottom {
+    gap:18px;
+    margin-top:55px;
+  }
+
+  .hero-stat {
+    min-width:90px;
+  }
+
+  .strip-inner {
+    justify-content:center;
+    text-align:center;
+    font-size:9px;
+  }
+
+  .ecosystem-grid {
+    grid-template-columns:1fr;
+  }
+
+  .ecosystem-card {
+    min-height:245px;
+  }
+
+  .category-list {
+    grid-template-columns:1fr;
+  }
+
+  .feature-image,
+  .business-image,
+  .deals-image {
+    min-height:270px;
+  }
+
+  .mobility-feature {
+    min-height:490px;
+    background-position:60% center;
+  }
+
+  .mobility-content {
+    padding:28px;
+  }
+
+  .final-card {
+    padding:45px 22px;
+  }
+
+  .final-card h2 {
+    letter-spacing:-2px;
+  }
+
+  .footer-links {
+    width:100%;
+    justify-content:space-between;
+    gap:25px;
+  }
+
+  .footer-column {
+    min-width:110px;
+  }
+
+  .footer-bottom {
+    flex-direction:column;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior:auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition:none!important;
+    animation:none!important;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <!-- HEADER -->
+<!-- NAVIGATION -->
 
-  <header class="header">
+<header class="navbar">
+  <div class="container nav-inner">
 
-    <div class="container header-inner">
+    <a href="index.html" class="logo" aria-label="Zep Swipe home">
+      <img src="assets/images/zep-logo.png" alt="Zep Swipe logo">
+      <div>ZEP <span>SWIPE.</span></div>
+    </a>
 
-      <a class="brand" href="index.html" aria-label="Zep Swipe home">
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html" class="active">HOME</a>
+      <a href="marketplace.html">MARKETPLACE</a>
+      <a href="mobility.html">MOBILITY</a>
+      <a href="deals.html">DEALS</a>
+      <a href="account.html" class="nav-account">MY ACCOUNT <i class="fa-solid fa-arrow-right"></i></a>
+    </nav>
 
-        <img
+    <button class="menu-toggle"
+            id="menuToggle"
+            aria-label="Toggle navigation"
+            aria-expanded="false">
+      <i class="fa-solid fa-bars"></i>
+    </button>
 
-          class="brand-logo"
+  </div>
+</header>
 
-          src="https://payhip.com/cdn-cgi/image/format=auto,width=1500/https://pe56d.s3.amazonaws.com/o_1jrl9bj473pej4dqgtbqh12315.png"
 
-          alt="Zep Swipe logo"
+<!-- HERO -->
 
-        >
+<main>
 
-        <div class="brand-name">ZEP <span>SWIPE</span></div>
+<section class="hero">
+  <div class="container">
+
+    <div class="hero-content">
+
+      <div class="hero-tag">
+        THE OPPORTUNITY NETWORK
+      </div>
+
+      <h1>
+        YOUR NEXT<br>
+        MOVE <span>STARTS</span><br>
+        HERE.
+      </h1>
+
+      <p class="hero-description">
+        Discover opportunities. Earn through your skills.
+        Connect with businesses. Build your future.
+
+        One ecosystem. More ways to move forward.
+      </p>
+
+      <div class="hero-actions">
+
+        <a href="marketplace.html" class="btn btn-primary">
+          EXPLORE MARKETPLACE
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+        <a href="account.html" class="btn btn-outline">
+          GET STARTED
+        </a>
+
+      </div>
+
+      <div class="hero-bottom">
+
+        <div class="hero-stat">
+          <strong>DISCOVER.</strong>
+          <span>Find opportunities</span>
+        </div>
+
+        <div class="hero-stat">
+          <strong>EARN.</strong>
+          <span>Put your skills to work</span>
+        </div>
+
+        <div class="hero-stat">
+          <strong>BUILD.</strong>
+          <span>Move forward</span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- BRAND STRIP -->
+
+<div class="brand-strip">
+  <div class="container strip-inner">
+    <span>DISCOVER OPPORTUNITIES</span>
+    <span>EARN THROUGH YOUR SKILLS</span>
+    <span>CONNECT WITH BUSINESSES</span>
+    <span>BUILD YOUR FUTURE</span>
+  </div>
+</div>
+
+
+<!-- ECOSYSTEM -->
+
+<section class="ecosystem">
+  <div class="container">
+
+    <div class="ecosystem-header">
+
+      <div>
+        <div class="eyebrow">THE ZEP SWIPE ECOSYSTEM</div>
+
+        <h2 class="section-heading">
+          ONE PLATFORM.<br>
+          MORE WAYS TO MOVE.
+        </h2>
+
+        <p class="section-description">
+          From earning opportunities to business growth,
+          mobility and everyday value. Discover what is
+          possible with Zep Swipe.
+        </p>
+      </div>
+
+    </div>
+
+
+    <div class="ecosystem-grid">
+
+      <!-- MARKETPLACE -->
+
+      <a href="marketplace.html" class="ecosystem-card">
+
+        <span class="card-number">01 / MARKETPLACE</span>
+
+        <i class="fa-solid fa-arrow-up-right-from-square card-arrow"></i>
+
+        <div>
+          <div class="ecosystem-icon">
+            <i class="fa-solid fa-store"></i>
+          </div>
+
+          <h3>Marketplace.</h3>
+
+          <p>
+            Discover jobs, gigs, freelance services,
+            student talent and businesses.
+          </p>
+
+          <span class="text-link">
+            EXPLORE MARKETPLACE
+            <i class="fa-solid fa-arrow-right"></i>
+          </span>
+        </div>
 
       </a>
 
-      <nav class="desktop-nav" aria-label="Main navigation">
 
-        <a class="nav-link" href="opportunity.html">Opportunities</a>
+      <!-- MOBILITY -->
 
-        <a class="nav-link" href="marketplace.html">Services</a>
+      <a href="mobility.html" class="ecosystem-card">
 
-        <a class="nav-link" href="business-deals.html">Student Deals</a>
+        <span class="card-number">02 / MOBILITY</span>
 
-      </nav>
+        <i class="fa-solid fa-arrow-up-right-from-square card-arrow"></i>
 
-      <div class="header-actions">
+        <div>
+          <div class="ecosystem-icon">
+            <i class="fa-solid fa-car-side"></i>
+          </div>
 
-        <a class="button button-secondary" href="auth.html">Sign In</a>
+          <h3>Mobility.</h3>
 
-        <a class="button button-primary" href="auth.html">Get Started ↗</a>
+          <p>
+            Discover vehicles, explore vehicle protection
+            and connect with mobility specialists.
+          </p>
 
-        <button class="menu-toggle" id="menuToggle"
+          <span class="text-link">
+            EXPLORE MOBILITY
+            <i class="fa-solid fa-arrow-right"></i>
+          </span>
+        </div>
 
-          type="button" aria-label="Open navigation menu"
+      </a>
 
-          aria-expanded="false" aria-controls="mobileMenu">☰</button>
+
+      <!-- DEALS -->
+
+      <a href="deals.html" class="ecosystem-card">
+
+        <span class="card-number">03 / DEALS</span>
+
+        <i class="fa-solid fa-arrow-up-right-from-square card-arrow"></i>
+
+        <div>
+          <div class="ecosystem-icon">
+            <i class="fa-solid fa-tags"></i>
+          </div>
+
+          <h3>Deals.</h3>
+
+          <p>
+            Discover offers, promotions and value
+            from participating businesses and brands.
+          </p>
+
+          <span class="text-link">
+            DISCOVER DEALS
+            <i class="fa-solid fa-arrow-right"></i>
+          </span>
+        </div>
+
+      </a>
+
+
+      <!-- ACCOUNT -->
+
+      <a href="account.html" class="ecosystem-card">
+
+        <span class="card-number">04 / YOUR ACCOUNT</span>
+
+        <i class="fa-solid fa-arrow-up-right-from-square card-arrow"></i>
+
+        <div>
+          <div class="ecosystem-icon">
+            <i class="fa-solid fa-wallet"></i>
+          </div>
+
+          <h3>Your account.</h3>
+
+          <p>
+            Manage your profile, activity, earnings
+            and eligible rewards in one place.
+          </p>
+
+          <span class="text-link">
+            OPEN YOUR ACCOUNT
+            <i class="fa-solid fa-arrow-right"></i>
+          </span>
+        </div>
+
+      </a>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- MARKETPLACE -->
+
+<section class="marketplace-section">
+  <div class="container feature-grid">
+
+    <div class="feature-image">
+      <div class="image-caption">
+        SKILLS. TALENT. OPPORTUNITY.
+      </div>
+    </div>
+
+    <div class="feature-copy">
+
+      <div class="eyebrow">01 / MARKETPLACE</div>
+
+      <h2 class="section-heading">
+        YOUR SKILLS<br>
+        HAVE <span style="color:var(--yellow)">VALUE.</span>
+      </h2>
+
+      <p>
+        Turn your skills into opportunities. Discover
+        freelance work, part-time jobs, gigs and services.
+        Connect with people and businesses looking for
+        what you have to offer.
+      </p>
+
+      <div class="category-list">
+
+        <div class="category-item">
+          <i class="fa-solid fa-check-circle"></i>
+          Student jobs
+        </div>
+
+        <div class="category-item">
+          <i class="fa-solid fa-check-circle"></i>
+          Freelance gigs
+        </div>
+
+        <div class="category-item">
+          <i class="fa-solid fa-check-circle"></i>
+          Student services
+        </div>
+
+        <div class="category-item">
+          <i class="fa-solid fa-check-circle"></i>
+          Creative services
+        </div>
+
+        <div class="category-item">
+          <i class="fa-solid fa-check-circle"></i>
+          Business services
+        </div>
+
+        <div class="category-item">
+          <i class="fa-solid fa-check-circle"></i>
+          Local opportunities
+        </div>
+
+      </div>
+
+      <a href="marketplace.html" class="btn btn-primary">
+        DISCOVER OPPORTUNITIES
+        <i class="fa-solid fa-arrow-right"></i>
+      </a>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- BUSINESS HUB -->
+
+<section class="business-section">
+  <div class="container business-feature">
+
+    <div class="business-copy">
+
+      <div class="eyebrow">FOR BUSINESSES</div>
+
+      <h2 class="section-heading">
+        GROW YOUR<br>
+        BUSINESS WITH<br>
+        <span style="color:var(--yellow)">ZEP SWIPE.</span>
+      </h2>
+
+      <p>
+        Reach new customers, discover student talent,
+        promote your business and connect with people
+        ready to work and grow.
+      </p>
+
+      <div class="business-benefits">
+
+        <div>
+          <i class="fa-solid fa-check-circle"></i>
+          Reach customers and local communities
+        </div>
+
+        <div>
+          <i class="fa-solid fa-check-circle"></i>
+          Publish jobs and freelance opportunities
+        </div>
+
+        <div>
+          <i class="fa-solid fa-check-circle"></i>
+          Discover student talent and services
+        </div>
+
+        <div>
+          <i class="fa-solid fa-check-circle"></i>
+          Promote products, services and deals
+        </div>
+
+      </div>
+
+      <a href="account.html?role=business" class="btn btn-primary">
+        JOIN AS A BUSINESS
+        <i class="fa-solid fa-arrow-right"></i>
+      </a>
+
+    </div>
+
+    <div class="business-image"></div>
+
+  </div>
+</section>
+
+
+<!-- MOBILITY -->
+
+<section class="mobility-section">
+  <div class="container">
+
+    <div class="mobility-feature">
+
+      <div class="mobility-content">
+
+        <div class="eyebrow">02 / ZEP SWIPE MOBILITY</div>
+
+        <h2 class="section-heading">
+          YOUR NEXT MOVE.<br>
+          YOUR NEXT <span style="color:var(--yellow)">VEHICLE.</span>
+        </h2>
+
+        <p>
+          Explore vehicle options, request vehicle-tracking
+          consultations and connect with mobility specialists.
+          Your next move starts with one enquiry.
+        </p>
+
+        <div class="mobility-points">
+
+          <span>
+            <i class="fa-solid fa-check"></i>
+            Vehicle discovery
+          </span>
+
+          <span>
+            <i class="fa-solid fa-check"></i>
+            Specialist calls
+          </span>
+
+          <span>
+            <i class="fa-solid fa-check"></i>
+            Eligible rewards
+          </span>
+
+        </div>
+
+        <a href="mobility.html" class="btn btn-primary">
+          EXPLORE MOBILITY
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
 
       </div>
 
     </div>
 
-    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
+  </div>
+</section>
 
-      <a href="index.html">Home</a>
 
-      <a href="opportunity.html">Explore Opportunities</a>
+<!-- DEALS -->
 
-      <a href="auth.html">Sign In / Create Account</a>
+<section class="deals-section">
+  <div class="container deals-feature">
 
-      <a href="marketplace.html">Student Services</a>
+    <div class="deals-image"></div>
 
-      <a href="business-deals.html">Student Deals</a>
+    <div class="deals-copy">
 
-      <a href="auth.html?role=ambassador">Campus Ambassador</a>
+      <div class="eyebrow">03 / ZEP SWIPE DEALS</div>
 
-    </nav>
+      <h2 class="section-heading">
+        MORE VALUE<br>
+        IN EVERY <span style="color:var(--yellow)">MOVE.</span>
+      </h2>
 
-  </header>
+      <p>
+        Discover special offers, promotions and deals
+        from participating businesses. Find more value
+        in the brands and services you love.
+      </p>
 
-  <main>
+      <a href="deals.html" class="btn btn-primary">
+        DISCOVER DEALS
+        <i class="fa-solid fa-arrow-right"></i>
+      </a>
 
-    <!-- HERO -->
+    </div>
 
-    <section class="hero">
+  </div>
+</section>
 
-      <div class="container hero-grid">
 
-        <div class="hero-copy">
+<!-- HOW IT WORKS -->
 
-          <div class="eyebrow">The student opportunity economy</div>
+<section class="how-section">
+  <div class="container">
 
-          <h1>
+    <div class="eyebrow">GET STARTED</div>
 
-            Your next opportunity is
+    <h2 class="section-heading">
+      SIMPLE TO JOIN.<br>
+      BUILT TO MOVE.
+    </h2>
 
-            <span>one swipe away.</span>
+    <p class="section-description">
+      Start with a Zep Swipe account and explore
+      the parts of the ecosystem that matter to you.
+    </p>
 
-          </h1>
+    <div class="how-grid">
 
-          <p class="hero-description">
+      <div class="how-card">
+        <div class="how-number">01 / JOIN</div>
+        <h3>Create your account.</h3>
+        <p>
+          Sign up as a student, customer or business
+          and set up your profile.
+        </p>
+      </div>
 
-            Discover opportunities, earn through your skills, find useful
+      <div class="how-card">
+        <div class="how-number">02 / DISCOVER</div>
+        <h3>Explore the ecosystem.</h3>
+        <p>
+          Find opportunities, services, deals
+          and mobility solutions.
+        </p>
+      </div>
 
-            services and connect with businesses. Zep Swipe helps students
+      <div class="how-card">
+        <div class="how-number">03 / MOVE</div>
+        <h3>Take your next step.</h3>
+        <p>
+          Connect, enquire, offer your skills
+          and manage your activity.
+        </p>
+      </div>
 
-            turn possibilities into progress.
+    </div>
 
-          </p>
+  </div>
+</section>
 
-          <div class="hero-buttons">
 
-            <a class="button button-primary" href="opportunity.html">
+<!-- FINAL CTA -->
 
-              Explore Opportunities <span aria-hidden="true">↗</span>
+<section class="final-section">
+  <div class="container">
 
-            </a>
+    <div class="final-card">
 
-            <a class="button button-secondary" href="auth.html">
+      <div class="eyebrow">OPPORTUNITY MOVES.</div>
 
-              Sign In / Create Account
+      <h2>
+        WHERE WILL YOU<br>
+        GO <span>NEXT?</span>
+      </h2>
 
-            </a>
+      <p>
+        Your skills. Your ambition. Your opportunities.
+        Start discovering what is possible with Zep Swipe.
+      </p>
 
-          </div>
+      <a href="account.html" class="btn btn-primary">
+        JOIN ZEP SWIPE
+        <i class="fa-solid fa-arrow-right"></i>
+      </a>
 
-          <div class="hero-note">
+    </div>
 
-            <span class="live-dot"></span>
+  </div>
+</section>
 
-            One place to discover, earn, connect and build.
+</main>
 
-          </div>
 
-        </div>
+<!-- FOOTER -->
 
-        <!-- QUICK VISUAL GUIDE -->
+<footer class="footer">
+  <div class="container">
 
-        <div class="hero-visual">
+    <div class="footer-top">
 
-          <div class="visual-card">
+      <div class="footer-brand">
 
-            <div class="visual-top">
+        <a href="index.html" class="logo">
+          <img src="assets/images/zep-logo.png" alt="Zep Swipe">
+          <div>ZEP <span>SWIPE.</span></div>
+        </a>
 
-              <span class="visual-label">Your Zep Swipe journey</span>
-
-              <span class="visual-tag">GET STARTED</span>
-
-            </div>
-
-            <h2 class="visual-heading">
-
-              Discover more.<br>
-
-              <span>Build your future.</span>
-
-            </h2>
-
-            <p class="visual-subtitle">
-
-              Start with what you need today.
-
-            </p>
-
-            <div class="path-list">
-
-              <a class="path-item" href="opportunity.html">
-
-                <div class="path-icon" aria-hidden="true">⌕</div>
-
-                <div class="path-copy">
-
-                  <strong>Find Opportunities</strong>
-
-                  <small>Jobs, mobility, housing and funding</small>
-
-                </div>
-
-                <span class="path-arrow" aria-hidden="true">↗</span>
-
-              </a>
-
-              <a class="path-item" href="marketplace.html">
-
-                <div class="path-icon" aria-hidden="true">◇</div>
-
-                <div class="path-copy">
-
-                  <strong>Explore Services</strong>
-
-                  <small>Discover student skills and services</small>
-
-                </div>
-
-                <span class="path-arrow" aria-hidden="true">↗</span>
-
-              </a>
-
-              <a class="path-item" href="business-deals.html">
-
-                <div class="path-icon" aria-hidden="true">%</div>
-
-                <div class="path-copy">
-
-                  <strong>Discover Student Deals</strong>
-
-                  <small>Explore offers from businesses</small>
-
-                </div>
-
-                <span class="path-arrow" aria-hidden="true">↗</span>
-
-              </a>
-
-              <a class="path-item" href="auth.html">
-
-                <div class="path-icon" aria-hidden="true">→</div>
-
-                <div class="path-copy">
-
-                  <strong>Access Your Account</strong>
-
-                  <small>Sign in or create an account</small>
-
-                </div>
-
-                <span class="path-arrow" aria-hidden="true">↗</span>
-
-              </a>
-
-            </div>
-
-            <div class="visual-footer">
-
-              DISCOVER · EARN · CONNECT · BUILD
-
-            </div>
-
-          </div>
-
-        </div>
+        <p>
+          An opportunity ecosystem connecting people,
+          customers and businesses. Discover. Earn.
+          Connect. Build.
+        </p>
 
       </div>
 
-    </section>
 
-    <!-- QUICK ACTIONS -->
+      <div class="footer-links">
 
-    <section class="quick-actions">
-
-      <div class="container">
-
-        <div class="section-heading">
-
-          <h2>What would you like to do?</h2>
-
-          <p>Choose an option to go directly where you need to be.</p>
-
+        <div class="footer-column">
+          <strong>EXPLORE</strong>
+          <a href="marketplace.html">Marketplace</a>
+          <a href="mobility.html">Mobility</a>
+          <a href="deals.html">Deals</a>
         </div>
 
-        <div class="action-grid">
-
-          <a class="action-card" href="opportunity.html">
-
-            <div class="action-icon" aria-hidden="true">⌕</div>
-
-            <h3>Explore Opportunities</h3>
-
-            <p>
-
-              Find opportunities related to jobs, mobility, housing,
-
-              funding and more.
-
-            </p>
-
-            <span class="action-link">Explore now <span>→</span></span>
-
-          </a>
-
-          <a class="action-card" href="auth.html">
-
-            <div class="action-icon" aria-hidden="true">↗</div>
-
-            <h3>Sign In or Join</h3>
-
-            <p>
-
-              Create your account or sign in to access the features
-
-              available to your account.
-
-            </p>
-
-            <span class="action-link">Access account <span>→</span></span>
-
-          </a>
-
-          <a class="action-card" href="auth.html?role=ambassador">
-
-            <div class="action-icon" aria-hidden="true">◎</div>
-
-            <h3>Campus Ambassador</h3>
-
-            <p>
-
-              Interested in representing Zep Swipe and helping more
-
-              students discover opportunities?
-
-            </p>
-
-            <span class="action-link">Get involved <span>→</span></span>
-
-          </a>
-
-          <a class="action-card" href="marketplace.html">
-
-            <div class="action-icon" aria-hidden="true">◇</div>
-
-            <h3>Student Services</h3>
-
-            <p>
-
-              Explore services offered by students and discover
-
-              skills available in the community.
-
-            </p>
-
-            <span class="action-link">Browse services <span>→</span></span>
-
-          </a>
-
-          <a class="action-card" href="business-deals.html">
-
-            <div class="action-icon" aria-hidden="true">%</div>
-
-            <h3>Student Deals</h3>
-
-            <p>
-
-              Discover offers and deals listed for the student
-
-              community by participating businesses.
-
-            </p>
-
-            <span class="action-link">View deals <span>→</span></span>
-
-          </a>
-
-          <a class="action-card" href="auth.html">
-
-            <div class="action-icon" aria-hidden="true">＋</div>
-
-            <h3>For Businesses</h3>
-
-            <p>
-
-              Join Zep Swipe to explore ways to reach students
-
-              and introduce your business.
-
-            </p>
-
-            <span class="action-link">Get started <span>→</span></span>
-
-          </a>
-
+        <div class="footer-column">
+          <strong>ACCOUNT</strong>
+          <a href="account.html">My Account</a>
+          <a href="account.html?role=student">Students</a>
+          <a href="account.html?role=business">Businesses</a>
+          <a href="account.html?role=customer">Customers</a>
         </div>
 
-      </div>
-
-    </section>
-
-    <!-- HOW IT WORKS -->
-
-    <section class="how-section">
-
-      <div class="container">
-
-        <div class="center-heading">
-
-          <div class="eyebrow">The Zep Swipe approach</div>
-
-          <h2>Four steps. More possibilities.</h2>
-
-          <p>
-
-            A simpler way to discover resources, build connections
-
-            and access opportunities while you study.
-
-          </p>
-
+        <div class="footer-column">
+          <strong>COMPANY</strong>
+          <a href="about.html">About Zep Swipe</a>
+          <a href="contact.html">Contact</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms & Conditions</a>
         </div>
-
-        <div class="steps-grid">
-
-          <div class="step-card">
-
-            <div class="step-number">01 / DISCOVER</div>
-
-            <h3>Find what matters</h3>
-
-            <p>Explore opportunities, services and offers that match your needs.</p>
-
-          </div>
-
-          <div class="step-card">
-
-            <div class="step-number">02 / EARN</div>
-
-            <h3>Put skills to work</h3>
-
-            <p>Discover ways to showcase your skills and pursue earning opportunities.</p>
-
-          </div>
-
-          <div class="step-card">
-
-            <div class="step-number">03 / CONNECT</div>
-
-            <h3>Meet your network</h3>
-
-            <p>Connect with students, service providers and participating businesses.</p>
-
-          </div>
-
-          <div class="step-card">
-
-            <div class="step-number">04 / BUILD</div>
-
-            <h3>Move forward</h3>
-
-            <p>Use opportunities and connections to support your next step.</p>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </section>
-
-    <!-- AMBASSADOR SECTION -->
-
-    <section class="ambassador-section">
-
-      <div class="container">
-
-        <div class="ambassador-card">
-
-          <div class="ambassador-copy">
-
-            <div class="eyebrow">For campus ambassadors</div>
-
-            <h2>Help bring opportunities to your campus.</h2>
-
-            <p>
-
-              Help students discover Zep Swipe, introduce them to the
-
-              platform and support campus community growth.
-
-            </p>
-
-          </div>
-
-          <a class="button ambassador-button" href="auth.html?role=ambassador">
-
-            Join the Campus Team ↗
-
-          </a>
-
-        </div>
-
-      </div>
-
-    </section>
-
-  </main>
-
-  <!-- FOOTER -->
-
-  <footer class="footer">
-
-    <div class="container">
-
-      <div class="footer-top">
-
-        <div class="footer-brand">
-
-          <a class="brand" href="index.html">
-
-            <img
-
-              class="brand-logo"
-
-              src="https://payhip.com/cdn-cgi/image/format=auto,width=1500/https://pe56d.s3.amazonaws.com/o_1jrl9bj473pej4dqgtbqh12315.png"
-
-              alt="Zep Swipe logo"
-
-            >
-
-            <div class="brand-name">ZEP <span>SWIPE</span></div>
-
-          </a>
-
-          <p>
-
-            An Africa-first student opportunity ecosystem connecting
-
-            students, skills, services and businesses.
-
-          </p>
-
-        </div>
-
-        <nav class="footer-links" aria-label="Footer navigation">
-
-          <a href="index.html">Home</a>
-
-          <a href="opportunity.html">Opportunities</a>
-
-          <a href="marketplace.html">Services</a>
-
-          <a href="business-deals.html">Student Deals</a>
-
-          <a href="auth.html">Sign In</a>
-
-          <a href="mailto:support@zepswipe.com">Support</a>
-
-        </nav>
-
-      </div>
-
-      <div class="footer-bottom">
-
-        <span>© <span id="currentYear"></span> Zep Swipe. All rights reserved.</span>
-
-        <span>DISCOVER · EARN · CONNECT · BUILD</span>
 
       </div>
 
     </div>
 
-  </footer>
 
-  <!-- MOBILE BOTTOM NAVIGATION -->
+    <div class="footer-bottom">
 
-  <nav class="bottom-nav" aria-label="Quick navigation">
+      <span>
+        © <span id="currentYear"></span> Zep Swipe. All rights reserved.
+      </span>
 
-    <a class="active" href="index.html">
+      <span>
+        DISCOVER. EARN. CONNECT. BUILD.
+      </span>
 
-      <span aria-hidden="true">⌂</span>
+    </div>
 
-      <span>Home</span>
+  </div>
+</footer>
 
-    </a>
 
-    <a href="opportunity.html">
+<!-- JAVASCRIPT -->
 
-      <span aria-hidden="true">⌕</span>
+<script>
+/* MOBILE NAVIGATION */
 
-      <span>Explore</span>
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
 
-    </a>
+menuToggle.addEventListener("click", function() {
+  const isOpen = navLinks.classList.toggle("open");
 
-    <a href="marketplace.html">
+  document.body.classList.toggle("menu-open", isOpen);
 
-      <span aria-hidden="true">◇</span>
+  menuToggle.setAttribute("aria-expanded", isOpen);
 
-      <span>Services</span>
+  menuToggle.innerHTML = isOpen
+    ? '<i class="fa-solid fa-xmark"></i>'
+    : '<i class="fa-solid fa-bars"></i>';
+});
 
-    </a>
+/* CLOSE MOBILE MENU AFTER CLICK */
 
-    <a href="auth.html">
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", function() {
+    navLinks.classList.remove("open");
+    document.body.classList.remove("menu-open");
 
-      <span aria-hidden="true">♙</span>
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+  });
+});
 
-      <span>Account</span>
+/* CURRENT YEAR */
 
-    </a>
+document.getElementById("currentYear").textContent =
+  new Date().getFullYear();
 
-  </nav>
+/* NAVBAR SCROLL EFFECT */
 
-  <script>
+window.addEventListener("scroll", function() {
+  const navbar = document.querySelector(".navbar");
 
-    // Mobile menu
-
-    const menuToggle = document.getElementById("menuToggle");
-
-    const mobileMenu = document.getElementById("mobileMenu");
-
-    menuToggle.addEventListener("click", function () {
-
-      const isOpen = mobileMenu.classList.toggle("open");
-
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
-
-      menuToggle.setAttribute(
-
-        "aria-label",
-
-        isOpen ? "Close navigation menu" : "Open navigation menu"
-
-      );
-
-      menuToggle.textContent = isOpen ? "×" : "☰";
-
-    });
-
-    // Close mobile menu after selecting a link
-
-    mobileMenu.querySelectorAll("a").forEach(function (link) {
-
-      link.addEventListener("click", function () {
-
-        mobileMenu.classList.remove("open");
-
-        menuToggle.setAttribute("aria-expanded", "false");
-
-        menuToggle.setAttribute("aria-label", "Open navigation menu");
-
-        menuToggle.textContent = "☰";
-
-      });
-
-    });
-
-    // Automatically update copyright year
-
-    document.getElementById("currentYear").textContent =
-
-      new Date().getFullYear();
-
-  </script>
+  if (window.scrollY > 30) {
+    navbar.style.background = "rgba(8,8,8,.96)";
+  } else {
+    navbar.style.background = "rgba(8,8,8,.85)";
+  }
+});
+</script>
 
 </body>
-
 </html>
