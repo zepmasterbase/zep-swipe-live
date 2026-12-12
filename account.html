@@ -3,129 +3,237 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080908">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070707">
+<meta name="description" content="Your Zep Swipe account dashboard.">
 <title>My Account | Zep Swipe</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 :root{
-  --bg:#080908;--panel:#121512;--panel2:#191d18;
-  --line:#292e27;--lime:#b8ff3b;--white:#f7f8f6;
-  --muted:#969e93;--red:#ff7777;--green:#9be65a;
+  --bg:#070707;
+  --panel:#111310;
+  --panel2:#171a14;
+  --line:#292e26;
+  --lime:#b8ff3b;
+  --white:#f7f8f5;
+  --muted:#9da397;
+  --red:#ff7777;
+  --yellow:#f2d37b;
+  --green:#9de77c;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif;font-size:14px}
+html{background:var(--bg);scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--white);
+  font-family:'DM Sans',sans-serif;min-height:100vh;
+}
 button,input,select,textarea{font:inherit}
-button,a{cursor:pointer}
+button{cursor:pointer}
 a{color:inherit;text-decoration:none}
-button:disabled{opacity:.5;cursor:not-allowed}
-.topbar{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;background:#080908ed;backdrop-filter:blur(15px);z-index:20}
-.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:1px}
-.brand img{width:39px;height:39px;object-fit:contain}
-.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px;margin-top:3px}
-.top-actions{display:flex;align-items:center;gap:12px}
-.top-actions a,.top-actions button{background:transparent;color:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:12px}
-.avatar{width:36px;height:36px;border-radius:50%;background:var(--lime);color:#111;display:grid;place-items:center;font-weight:900}
-.layout{max-width:1380px;margin:auto;padding:30px 5%;display:grid;grid-template-columns:235px minmax(0,1fr);gap:28px}
-.sidebar{position:sticky;top:100px;height:fit-content}
-.userbox{padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:17px;margin-bottom:18px}
-.userbox .avatar{width:48px;height:48px;margin-bottom:12px}
-.userbox strong{display:block;font-size:14px;overflow-wrap:anywhere}
-.userbox small{color:var(--muted);font-size:11px}
-.role-label{display:inline-block;margin-top:12px;background:#252d1c;color:var(--lime);padding:6px 9px;border-radius:20px;font-size:10px;font-weight:800;text-transform:uppercase}
-.navlinks{display:grid;gap:5px}
-.navlinks button{background:transparent;color:#aeb5aa;border:0;text-align:left;padding:13px;border-radius:10px;font-size:12px;font-weight:600}
-.navlinks button.active,.navlinks button:hover{background:#20271a;color:var(--lime)}
-.main{min-width:0}
-.welcome{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:24px}
-.eyebrow{color:var(--lime);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
-h1{font-size:clamp(25px,4vw,38px);letter-spacing:-1.5px;margin:8px 0}
-h2{font-size:18px;margin:0}
-h3{font-size:14px;margin:0 0 8px}
-p{line-height:1.6}
-.muted{color:var(--muted)}
-.small{font-size:11px}
-.status{font-size:10px;font-weight:800;border-radius:20px;padding:7px 10px;background:#252b22;color:var(--lime);white-space:nowrap}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
-.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:19px;min-width:0}
-.card.lime{background:var(--lime);color:#111;border-color:var(--lime)}
-.card.lime .muted{color:#354128}
-.card h2{margin-bottom:12px}
-.metric{font-size:30px;font-weight:900;letter-spacing:-1px;margin:9px 0}
-.metric-label{font-size:11px;color:var(--muted)}
-.card.lime .metric-label{color:#354128}
-.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
-.card-head h2{margin:0}
-.action-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
-.action{display:flex;align-items:center;gap:12px;background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:14px;color:white;text-align:left;min-width:0}
-.action:hover{border-color:var(--lime)}
-.action .symbol{width:34px;height:34px;flex:none;border-radius:10px;background:#29321f;color:var(--lime);display:grid;place-items:center;font-size:17px}
-.action strong{display:block;font-size:12px}
-.action small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
-.btn{border:0;border-radius:11px;padding:13px 16px;background:var(--lime);color:#111;font-size:12px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.btn.secondary{background:#262c25;color:#fff;border:1px solid #3b4338}
-.btn.ghost{background:transparent;border:1px solid var(--line);color:#fff}
-.btn.danger{background:#402323;color:#ffaaaa}
-.btn.full{width:100%;margin-top:12px}
-.btn.smallbtn{padding:8px 11px;font-size:10px}
-.section{margin-top:22px}
-.section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
-.section-title h2{font-size:17px}
-.field{margin:13px 0}
-.field label{display:block;color:#b7beb3;font-size:11px;font-weight:700;margin-bottom:7px}
-.field input,.field select,.field textarea{
-  width:100%;padding:13px;border-radius:10px;border:1px solid #343b32;
-  background:#0b0e0b;color:#fff;outline:none
-}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--lime)}
-.field textarea{min-height:90px;resize:vertical}
-.notice{padding:13px;border:1px solid #4b4b2b;background:#272819;color:#e5e9c8;border-radius:12px;font-size:11px;line-height:1.6;margin:12px 0}
-.notice.error{border-color:#663535;background:#291919;color:#ffb0a8}
-.notice.success{border-color:#38532b;background:#182317;color:#c8f5a5}
 .hidden{display:none!important}
-.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.divider{height:1px;background:var(--line);margin:15px 0}
-.listrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
-.listrow:last-child{border-bottom:0}
-.listrow strong{display:block;font-size:12px}
-.listrow small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
-.good{color:var(--green)}.bad{color:var(--red)}
-.pill{border-radius:30px;padding:5px 9px;font-size:9px;font-weight:800;background:#252d1c;color:var(--lime)}
-.empty{padding:25px 10px;text-align:center;color:var(--muted);font-size:12px}
-.loading{padding:50px 15px;text-align:center;color:var(--muted)}
-.spinner{width:25px;height:25px;border:2px solid #333;border-top-color:var(--lime);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 12px}
-@keyframes spin{to{transform:rotate(360deg)}}
-.mobile-nav{display:none}
-.footer{text-align:center;color:#687064;font-size:10px;padding:30px 15px 100px;letter-spacing:1px}
-.modal{position:fixed;inset:0;background:#000c;z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
-.modal.open{display:flex}
-.modal-box{width:min(100%,480px);max-height:90vh;overflow:auto;background:#141814;border:1px solid #343b32;border-radius:20px;padding:22px}
-.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.close{background:#2a3029;color:#fff;border:0;border-radius:50%;width:34px;height:34px;font-size:20px}
-.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#eaffce;color:#111;padding:12px 17px;border-radius:12px;font-size:12px;font-weight:700;z-index:100;display:none;max-width:90%;text-align:center}
-@media(max-width:800px){
- .layout{display:block;padding:23px 16px 105px}
- .sidebar{display:none}
- .topbar{padding:0 16px;height:64px}
- .top-actions .desktop-link{display:none}
- .welcome{display:block}
- .welcome .status{display:inline-block;margin-top:10px}
- .grid.three{grid-template-columns:1fr 1fr}
- .mobile-nav{display:grid;position:fixed;bottom:0;left:0;right:0;z-index:30;background:#111511;border-top:1px solid var(--line);grid-template-columns:repeat(4,1fr);padding:8px 5px max(8px,env(safe-area-inset-bottom))}
- .mobile-nav button{background:transparent;border:0;color:#929a8e;font-size:10px;padding:6px 2px}
- .mobile-nav button span{display:block;font-size:19px;margin-bottom:4px}
- .mobile-nav button.active{color:var(--lime)}
- .footer{padding-bottom:105px}
+.topbar{
+  position:sticky;top:0;z-index:30;background:#090a09ee;
+  border-bottom:1px solid var(--line);backdrop-filter:blur(18px);
 }
-@media(max-width:480px){
- .grid,.grid.three{grid-template-columns:1fr}
- .action-grid{grid-template-columns:1fr 1fr}
- .card{padding:16px}
- .metric{font-size:27px}
+.topinner{
+  max-width:1250px;margin:auto;padding:13px 22px;
+  display:flex;align-items:center;justify-content:space-between;gap:15px;
+}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand img{width:42px;height:42px;object-fit:contain}
+.brand strong{font:700 20px 'Space Grotesk',sans-serif;letter-spacing:-.7px}
+.brand strong span{color:var(--lime)}
+.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.5px}
+.topactions{display:flex;align-items:center;gap:10px}
+.wrap{max-width:1250px;margin:auto;padding:28px 22px 80px}
+.welcome{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:20px;margin-bottom:22px;
+}
+.welcome h1{
+  font:700 clamp(26px,5vw,36px)/1.1 'Space Grotesk',sans-serif;
+  letter-spacing:-1.1px;margin:0 0 8px;
+}
+.welcome p{margin:0;color:var(--muted);font-size:13px}
+.profile{
+  display:flex;align-items:center;gap:14px;min-width:0;
+}
+.avatar{
+  width:64px;height:64px;border-radius:50%;background:#20291a;
+  border:2px solid #43552e;display:grid;place-items:center;
+  color:var(--lime);font-weight:800;font-size:20px;overflow:hidden;flex-shrink:0;
+}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.profileinfo{min-width:0}
+.profileinfo h2{font-size:17px;margin:0 0 5px;overflow-wrap:anywhere}
+.profileinfo p{margin:0;color:var(--muted);font-size:12px}
+.badge{
+  display:inline-flex;align-items:center;gap:5px;padding:6px 9px;
+  border:1px solid var(--line);border-radius:30px;
+  font-size:10px;font-weight:800;letter-spacing:.3px;
+}
+.badge.ok{color:var(--green);border-color:#36532b;background:#14200f}
+.badge.pending{color:var(--yellow);border-color:#66572d;background:#211c10}
+.badge.danger{color:var(--red);border-color:#633737;background:#211111}
+.badge.neutral{color:var(--muted)}
+.card{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:18px;padding:20px;margin-bottom:16px;
+}
+.cardhead{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:12px;margin-bottom:15px;
+}
+.cardhead h2,.card h2{font:700 18px 'Space Grotesk',sans-serif;margin:0}
+.cardhead p{color:var(--muted);font-size:12px;margin:5px 0 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.stat{
+  padding:17px;background:var(--panel2);border:1px solid var(--line);
+  border-radius:14px;min-width:0;
+}
+.stat small{display:block;color:var(--muted);font-size:11px;margin-bottom:8px}
+.stat strong{font:700 23px 'Space Grotesk',sans-serif;overflow-wrap:anywhere}
+.stat p{margin:5px 0 0;color:var(--muted);font-size:11px}
+.actions{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;
+}
+.action{
+  border:1px solid var(--line);background:var(--panel2);color:var(--white);
+  border-radius:13px;padding:15px;text-align:left;min-height:76px;
+  display:flex;align-items:center;gap:12px;
+}
+.action:hover{border-color:#617a40;background:#1b2116}
+.action .ico{
+  width:38px;height:38px;display:grid;place-items:center;
+  border-radius:11px;background:#26331b;color:var(--lime);
+  font-size:18px;flex-shrink:0;
+}
+.action strong{display:block;font-size:13px}
+.action small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.tabs{
+  display:flex;gap:7px;overflow-x:auto;padding:3px 0 12px;
+  margin-bottom:15px;scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  flex-shrink:0;background:#10110f;border:1px solid var(--line);
+  color:var(--muted);padding:10px 15px;border-radius:30px;
+  font-size:12px;font-weight:800;
+}
+.tab.active{background:var(--lime);color:#10140a;border-color:var(--lime)}
+.section{display:none}
+.section.active{display:block}
+label{display:block;font-size:12px;font-weight:700;margin:14px 0 7px}
+input,select,textarea{
+  display:block;width:100%;min-height:46px;background:#090a09;
+  border:1px solid #363b32;border-radius:10px;color:var(--white);
+  padding:11px 12px;outline:none;font-size:14px;
+}
+textarea{min-height:100px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--lime)}
+input[type=file]{padding:9px;font-size:12px}
+input[type=checkbox]{width:auto;min-height:auto;display:inline-block}
+.hint{font-size:11px;color:var(--muted);line-height:1.6;margin-top:7px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:43px;padding:11px 16px;border:0;border-radius:10px;
+  background:var(--lime);color:#10140a;font-size:12px;font-weight:800;
+}
+.btn:hover{background:#d6ff86}
+.btn:disabled{opacity:.55;cursor:wait}
+.btn.secondary{background:#20231d;color:var(--white);border:1px solid var(--line)}
+.btn.danger{background:#351919;color:#ffb2b2;border:1px solid #653838}
+.btn.full{width:100%;margin-top:15px}
+.btn.small{min-height:34px;padding:8px 11px;font-size:11px}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 13px}
+.formgrid .wide{grid-column:1/-1}
+.notice{
+  padding:13px 14px;border:1px solid #35452a;background:#141c10;
+  border-radius:12px;color:#dce9d1;font-size:12px;line-height:1.65;
+  margin:12px 0;
+}
+.notice.warning{border-color:#5b4e2a;background:#211c10;color:#f3dfaa}
+.notice.error{border-color:#633737;background:#211111;color:#ffd0d0}
+.notice.info{border-color:var(--line);background:#151713;color:var(--muted)}
+.list{display:grid;gap:10px}
+.item{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  gap:12px;padding:14px;border:1px solid var(--line);
+  background:#0d0e0c;border-radius:12px;
+}
+.item h3{font-size:13px;margin:0 0 5px}
+.item p{font-size:11px;color:var(--muted);margin:0;line-height:1.6}
+.item .right{text-align:right;flex-shrink:0}
+.empty{
+  padding:25px 15px;text-align:center;border:1px dashed #343a30;
+  border-radius:13px;color:var(--muted);font-size:12px;line-height:1.7;
+}
+.empty strong{display:block;color:var(--white);font-size:14px;margin-bottom:5px}
+.avatar-preview{
+  width:82px;height:82px;border-radius:50%;object-fit:cover;
+  border:1px solid var(--line);background:#20231d;
+}
+.logo-preview{
+  width:88px;height:88px;border-radius:15px;object-fit:contain;
+  border:1px solid var(--line);background:#20231d;padding:5px;
+}
+.footer{text-align:center;color:var(--muted);font-size:10px;letter-spacing:1px;padding:35px 0}
+.footer strong{display:block;color:var(--white);margin-bottom:8px}
+.loading{color:var(--muted);font-size:12px}
+.modal{
+  position:fixed;inset:0;background:#000b;z-index:60;
+  display:none;align-items:flex-end;justify-content:center;padding:15px;
+}
+.modal.open{display:flex}
+.modalbox{
+  width:min(560px,100%);max-height:90vh;overflow:auto;
+  background:#111310;border:1px solid var(--line);border-radius:20px;padding:20px;
+}
+.modalhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.modalhead h2{font:700 19px 'Space Grotesk',sans-serif;margin:0}
+.close{background:#22251f;color:white;border:0;border-radius:9px;padding:8px 12px}
+.messagebox{
+  height:330px;overflow:auto;background:#090a09;border:1px solid var(--line);
+  border-radius:12px;padding:12px;margin:12px 0;
+}
+.bubble{max-width:85%;padding:10px 12px;border-radius:12px;margin:8px 0;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.bubble.mine{margin-left:auto;background:#26351b;color:#efffdc}
+.bubble.theirs{background:#20221e}
+.bubble small{display:block;color:#a9b29f;font-size:9px;margin-top:5px}
+.bottomnav{display:none}
+@media(max-width:700px){
+  .topinner{padding:11px 14px}
+  .wrap{padding:21px 13px 95px}
+  .welcome{align-items:flex-start;flex-direction:column}
+  .grid3{grid-template-columns:1fr 1fr}
+  .card{padding:16px;border-radius:15px}
+  .actions{gap:8px}
+  .action{padding:12px;min-height:72px;gap:9px}
+  .action .ico{width:33px;height:33px}
+  .action strong{font-size:12px}
+  .action small{font-size:10px}
+  .stat{padding:14px}
+  .stat strong{font-size:20px}
+  .formgrid{grid-template-columns:1fr}
+  .formgrid .wide{grid-column:auto}
+  .bottomnav{
+    display:flex;position:fixed;bottom:0;left:0;right:0;z-index:35;
+    background:#0b0c0aee;border-top:1px solid var(--line);
+    padding:9px 5px calc(9px + env(safe-area-inset-bottom));
+    justify-content:space-around;backdrop-filter:blur(16px);
+  }
+  .bottomnav button{
+    background:none;border:0;color:var(--muted);font-size:10px;
+    display:grid;gap:4px;justify-items:center;min-width:52px;
+  }
+  .bottomnav button span{font-size:19px}
+  .bottomnav button.active{color:var(--lime)}
+  .topactions .btn{padding:9px 11px;min-height:36px}
 }
 </style>
 </head>
@@ -133,352 +241,550 @@ p{line-height:1.6}
 <body>
 
 <header class="topbar">
-  <a class="brand" href="index.html">
-    <img src="https://payhip.com/cdn-cgi/image/format=auto,width=1500/https://pe56d.s3.amazonaws.com/o_1jrl9bj473pej4dqgtbqh12315.png" alt="Zep Swipe">
-    <span>ZEP SWIPE<small>OPPORTUNITY MOVES.</small></span>
-  </a>
-  <div class="top-actions">
-    <a class="desktop-link" href="mobility.html">Mobility</a>
-    <a class="desktop-link" href="marketplace.html">Explore</a>
-    <button id="signOutTop" type="button">Sign out</button>
+  <div class="topinner">
+    <a class="brand" href="index.html">
+      <img src="https://payhip.com/cdn-cgi/image/format=auto,width=1500/https://pe56d.s3.amazonaws.com/o_1jrl9bj473pej4dqgtbqh12315.png" alt="Zep Swipe">
+      <div><strong>ZEP <span>SWIPE</span></strong><small>THE STUDENT ECONOMY</small></div>
+    </a>
+    <div class="topactions">
+      <a href="marketplace.html" class="btn secondary">Marketplace</a>
+      <button class="btn secondary" id="signOutBtn">Sign out</button>
+    </div>
   </div>
 </header>
 
-<div id="loading" class="loading">
-  <div class="spinner"></div>
-  Connecting to your Zep Swipe account...
-</div>
+<main class="wrap">
 
-<div id="app" class="layout hidden">
-  <aside class="sidebar">
-    <div class="userbox">
-      <div class="avatar" id="sideAvatar">ZS</div>
-      <strong id="sideName">Your account</strong>
-      <small id="sideEmail"></small>
-      <div class="role-label" id="sideRole">Account</div>
+  <section class="welcome">
+    <div>
+      <h1 id="greeting">Your account.</h1>
+      <p id="subtitle">Manage your Zep Swipe activity.</p>
     </div>
-    <nav class="navlinks">
-      <button class="active" data-view="overview">⌂ &nbsp; Overview</button>
-      <button data-view="profile">♙ &nbsp; My profile</button>
-      <button data-view="payments">▤ &nbsp; Payments</button>
-      <button data-view="verification">✓ &nbsp; Verification</button>
-      <button data-view="mobility">↗ &nbsp; Mobility</button>
-    </nav>
-  </aside>
-
-  <main class="main">
-    <div class="welcome">
-      <div>
-        <div class="eyebrow" id="roleEyebrow">YOUR ZEP ACCOUNT</div>
-        <h1 id="welcomeTitle">Welcome back.</h1>
-        <div class="muted" id="welcomeSubtitle">Your Zep Swipe account at a glance.</div>
+    <div class="profile">
+      <div class="avatar" id="headerAvatar">ZS</div>
+      <div class="profileinfo">
+        <h2 id="headerName">Loading account…</h2>
+        <p id="headerRole">Connecting to Zep Swipe</p>
+        <div id="headerStatus" style="margin-top:7px"></div>
       </div>
-      <span class="status" id="accountStatus">ACCOUNT ACTIVE</span>
+    </div>
+  </section>
+
+  <div id="globalMessage" class="notice info hidden" role="status"></div>
+
+  <!-- STUDENT DASHBOARD -->
+  <section id="studentDashboard" class="hidden">
+    <div class="grid3">
+      <div class="stat"><small>Available earnings</small><strong id="studentAvailable">—</strong><p>Ready for withdrawal</p></div>
+      <div class="stat"><small>Pending earnings</small><strong id="studentPending">—</strong><p>Awaiting approval</p></div>
+      <div class="stat"><small>Verification</small><strong id="studentVerifyStat">—</strong><p>Account status</p></div>
     </div>
 
-    <div id="pageMessage" class="hidden"></div>
+    <div class="card">
+      <div class="cardhead"><div><h2>Quick actions</h2><p>Your student workspace.</p></div></div>
+      <div class="actions">
+        <button class="action" data-section="services"><span class="ico">＋</span><span><strong>List a service</strong><small>Offer your skills</small></span></button>
+        <button class="action" data-section="jobs"><span class="ico">⌕</span><span><strong>Find jobs</strong><small>Browse customer jobs</small></span></button>
+        <button class="action" data-section="messages"><span class="ico">✉</span><span><strong>Messages</strong><small>Chat with customers</small></span></button>
+        <button class="action" data-section="wallet"><span class="ico">↗</span><span><strong>My wallet</strong><small>Earnings and payouts</small></span></button>
+      </div>
+    </div>
 
-    <!-- OVERVIEW -->
-    <section id="view-overview">
-      <div id="customerDashboard" class="hidden">
+    <div class="card">
+      <div class="cardhead"><div><h2>Student workspace</h2><p>Manage your services, work and account.</p></div></div>
+      <div class="tabs">
+        <button class="tab active" data-tab="overview">Overview</button>
+        <button class="tab" data-tab="profile">Profile</button>
+        <button class="tab" data-tab="verification">Verification</button>
+        <button class="tab" data-tab="services">My services</button>
+        <button class="tab" data-tab="jobs">Jobs</button>
+        <button class="tab" data-tab="messages">Messages</button>
+        <button class="tab" data-tab="wallet">Wallet</button>
+      </div>
+
+      <div class="section active" id="student-overview">
+        <div class="notice info" id="studentWelcomeNotice">Complete your profile and submit student verification to unlock service listings and job applications.</div>
         <div class="grid">
-          <div class="card lime">
-            <div class="metric-label">YOUR ACCOUNT</div>
-            <div class="metric">Customer</div>
-            <div class="metric-label">Explore Zep Swipe and manage your payments.</div>
-          </div>
-          <div class="card">
-            <div class="metric-label">PAYMENT METHOD</div>
-            <div class="metric" id="customerCardStatus">Not added</div>
-            <div class="metric-label" id="customerCardDetail">Add a card securely through Paystack.</div>
-          </div>
+          <div class="stat"><small>My services</small><strong id="studentServiceCount">—</strong></div>
+          <div class="stat"><small>My applications</small><strong id="studentApplicationCount">—</strong></div>
         </div>
-
-        <div class="section">
-          <div class="section-title"><h2>Your account tools</h2></div>
-          <div class="action-grid">
-            <a class="action" href="marketplace.html"><span class="symbol">⌕</span><span><strong>Explore marketplace</strong><small>Discover services and providers</small></span></a>
-            <a class="action" href="mobility.html"><span class="symbol">↗</span><span><strong>Mobility</strong><small>Vehicle and tracking enquiries</small></span></a>
-            <button class="action" onclick="openPaymentSetup()"><span class="symbol">▤</span><span><strong>Payment methods</strong><small>Secure card setup</small></span></button>
-            <button class="action" onclick="showView('profile')"><span class="symbol">♙</span><span><strong>My profile</strong><small>Update your details</small></span></button>
-          </div>
-        </div>
+        <div style="margin-top:15px" id="studentRecentServices"></div>
       </div>
 
-      <div id="studentDashboard" class="hidden">
-        <div class="grid three">
-          <div class="card lime">
-            <div class="metric-label">AVAILABLE BALANCE</div>
-            <div class="metric" id="walletAvailable">R 0.00</div>
-            <div class="metric-label">Available to withdraw</div>
+      <div class="section" id="student-profile">
+        <h2>My profile</h2>
+        <div class="formgrid">
+          <div class="wide">
+            <label>Profile photo</label>
+            <img id="studentPhotoPreview" class="avatar-preview" alt="Profile photo preview">
+            <input type="file" id="studentPhoto" accept="image/png,image/jpeg,image/webp">
+            <p class="hint">Use a clear photo. JPG, PNG or WebP, maximum 5 MB.</p>
           </div>
-          <div class="card">
-            <div class="metric-label">PENDING EARNINGS</div>
-            <div class="metric" id="walletPending">R 0.00</div>
-            <div class="metric-label">Not yet available to withdraw</div>
-          </div>
-          <div class="card">
-            <div class="metric-label">TOTAL EARNED</div>
-            <div class="metric" id="walletTotal">R 0.00</div>
-            <div class="metric-label">Available plus pending</div>
-          </div>
+          <div class="wide"><label>Full name</label><input id="studentName" maxlength="100"></div>
+          <div><label>Phone</label><input id="studentPhone" type="tel"></div>
+          <div><label>University / college</label><input id="studentUniversity"></div>
+          <div class="wide"><label>About me</label><textarea id="studentBio" maxlength="1000" placeholder="Introduce yourself and your skills."></textarea></div>
         </div>
-
-        <div class="section card">
-          <div class="section-title">
-            <h2>Student wallet</h2>
-            <button class="btn ghost smallbtn" onclick="refreshStudentWallet()">Refresh</button>
-          </div>
-          <p class="muted small">Your approved earnings are recorded in your wallet ledger.</p>
-          <div class="action-grid">
-            <button class="action" onclick="openWithdrawal()"><span class="symbol">↗</span><span><strong>Withdraw to bank</strong><small>Request a payout</small></span></button>
-            <button class="action" onclick="showView('payments')"><span class="symbol">▤</span><span><strong>Bank details</strong><small>Manage payout account</small></span></button>
-            <a class="action" href="mobility.html"><span class="symbol">⌖</span><span><strong>Mobility</strong><small>Explore mobility services</small></span></a>
-            <button class="action" onclick="showView('verification')"><span class="symbol">✓</span><span><strong>Student verification</strong><small>Check your status</small></span></button>
-          </div>
-        </div>
-
-        <div class="section card">
-          <div class="section-title"><h2>Recent wallet activity</h2></div>
-          <div id="walletTransactions"><div class="empty">Your wallet activity will appear here.</div></div>
-        </div>
+        <button class="btn" id="saveStudentProfile">Save profile</button>
       </div>
 
-      <div id="businessDashboard" class="hidden">
+      <div class="section" id="student-verification">
+        <h2>Student verification</h2>
+        <div id="studentVerificationStatus" class="notice info">Your verification status will appear here.</div>
+        <label>Student ID card / proof of current registration</label>
+        <input type="file" id="studentDocument" accept="image/jpeg,image/png,image/webp,application/pdf">
+        <p class="hint">Upload a current student card. If it does not show the current academic year, include proof of registration. Documents must be private and accessible only to authorised reviewers.</p>
+        <label><input type="checkbox" id="studentDocConsent"> I confirm this document is mine and may be reviewed for student verification.</label>
+        <button class="btn" id="submitStudentVerification">Submit for admin review</button>
+        <p class="hint">You can browse while pending. Listing services and applying for jobs are unlocked only after admin approval.</p>
+      </div>
+
+      <div class="section" id="student-services">
+        <h2>My services</h2>
+        <div id="studentServiceGate" class="notice warning hidden">Student verification approval is required before you can publish a service.</div>
+        <form id="studentServiceForm">
+          <div class="formgrid">
+            <div class="wide"><label>Service title</label><input id="serviceTitle" required maxlength="120" placeholder="e.g. Graphic design"></div>
+            <div><label>Category</label><select id="serviceCategory"><option>Design</option><option>Tutoring</option><option>Photography</option><option>Cleaning</option><option>Technology</option><option>Writing</option><option>Events</option><option>Other</option></select></div>
+            <div><label>Starting price (R)</label><input id="servicePrice" type="number" min="0" step="0.01"></div>
+            <div class="wide"><label>Description</label><textarea id="serviceDescription" required maxlength="2000"></textarea></div>
+          </div>
+          <button class="btn" type="submit">Submit service</button>
+        </form>
+        <div class="divider"></div>
+        <div id="studentServicesList" class="list"></div>
+      </div>
+
+      <div class="section" id="student-jobs">
+        <h2>Available jobs</h2>
+        <p class="hint">Browse customer-posted work and apply when your student verification is approved.</p>
+        <div id="availableJobs" class="list"><p class="loading">Loading jobs…</p></div>
+        <h2 style="margin-top:24px">My applications</h2>
+        <div id="myApplications" class="list"></div>
+      </div>
+
+      <div class="section" id="student-messages">
+        <h2>Messages</h2>
+        <div id="studentConversations" class="list"></div>
+      </div>
+
+      <div class="section" id="student-wallet">
+        <div class="cardhead"><div><h2>Student wallet</h2><p>Approved earnings are recorded in your wallet ledger.</p></div><button class="btn secondary small" id="refreshWallet">Refresh</button></div>
         <div class="grid">
-          <div class="card lime">
-            <div class="metric-label">BUSINESS HUB</div>
-            <div class="metric">R399<span style="font-size:13px"> / month</span></div>
-            <div class="metric-label">Monthly subscription · 30-day trial offer</div>
-          </div>
-          <div class="card">
-            <div class="metric-label">SUBSCRIPTION STATUS</div>
-            <div class="metric" id="businessSubStatus">Not active</div>
-            <div class="metric-label" id="businessNextBilling">Subscribe to activate Business Hub.</div>
-          </div>
+          <div class="stat"><small>Available</small><strong id="walletAvailable">R 0.00</strong></div>
+          <div class="stat"><small>Pending</small><strong id="walletPending">R 0.00</strong></div>
         </div>
-        <div class="section card">
-          <div class="section-title"><h2>Business Hub</h2><span class="pill" id="businessAccess">ACCESS PENDING</span></div>
-          <p class="muted small">Manage your business subscription and access approved business tools.</p>
-          <button class="btn full" id="subscribeBtn" onclick="startBusinessSubscription()">Start 30-day free trial</button>
-          <button class="btn secondary full" onclick="manageBusinessSubscription()">Manage subscription</button>
-          <div class="notice">Your Business Hub access is activated or renewed only after Paystack confirms the subscription through a verified backend webhook.</div>
-        </div>
-        <div class="section">
-          <div class="section-title"><h2>Business tools</h2></div>
-          <div class="action-grid">
-            <button class="action" onclick="showView('verification')"><span class="symbol">✓</span><span><strong>Business verification</strong><small>CIPC and company documents</small></span></button>
-            <a class="action" href="mobility.html"><span class="symbol">↗</span><span><strong>Mobility</strong><small>Business mobility enquiries</small></span></a>
-            <button class="action" onclick="showView('profile')"><span class="symbol">♙</span><span><strong>Business profile</strong><small>Update company details</small></span></button>
-            <button class="action" onclick="showView('payments')"><span class="symbol">▤</span><span><strong>Billing</strong><small>Subscription and invoices</small></span></button>
-          </div>
-        </div>
+        <div id="walletMessage" class="notice info">Wallet information will appear here.</div>
+        <h2 style="margin-top:20px">Bank details</h2>
+        <div class="notice info">Bank beneficiary setup must be completed by the secure wallet backend. Do not enter or store your full bank account details in this page until that backend is deployed.</div>
+        <button class="btn secondary" id="bankSetupBtn">Manage bank details</button>
+        <h2 style="margin-top:24px">Request withdrawal</h2>
+        <form id="withdrawForm">
+          <label>Amount (R)</label>
+          <input type="number" id="withdrawAmount" min="1" step="0.01" required placeholder="0.00">
+          <p class="hint">Withdrawals are subject to available cleared earnings, backend validation and admin approval.</p>
+          <button class="btn" type="submit">Request payout</button>
+        </form>
+        <h2 style="margin-top:24px">Recent wallet activity</h2>
+        <div id="walletActivity" class="list"><div class="empty">Wallet activity will appear when the wallet backend is connected.</div></div>
+        <h2 style="margin-top:24px">Withdrawal history</h2>
+        <div id="withdrawalHistory" class="list"><div class="empty">No withdrawal history available yet.</div></div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- PROFILE -->
-    <section id="view-profile" class="hidden">
-      <div class="card">
-        <div class="section-title"><h2>Profile details</h2><span class="pill">YOUR ACCOUNT</span></div>
-        <form id="profileForm">
-          <div class="field"><label>Full name</label><input id="fullName" required maxlength="100"></div>
-          <div class="field"><label>Email address</label><input id="emailAddress" disabled></div>
-          <div class="field"><label>Phone number</label><input id="phoneNumber" type="tel" maxlength="30"></div>
-          <div id="studentProfileFields" class="hidden">
-            <div class="field"><label>University / College</label><input id="university" maxlength="150"></div>
-            <div class="field"><label>Student number (optional)</label><input id="studentNumber" maxlength="80"></div>
+  <!-- CUSTOMER DASHBOARD -->
+  <section id="customerDashboard" class="hidden">
+    <div class="grid3">
+      <div class="stat"><small>My jobs</small><strong id="customerJobCount">—</strong></div>
+      <div class="stat"><small>Service enquiries</small><strong id="customerRequestCount">—</strong></div>
+      <div class="stat"><small>Payment method</small><strong id="customerPaymentStatus">Not set</strong></div>
+    </div>
+
+    <div class="card">
+      <div class="cardhead"><div><h2>Quick actions</h2><p>Find help or post work.</p></div></div>
+      <div class="actions">
+        <button class="action" data-section="postjob"><span class="ico">＋</span><span><strong>Post a job</strong><small>Find a student</small></span></button>
+        <button class="action" data-section="services"><span class="ico">⌕</span><span><strong>Find services</strong><small>Explore student skills</small></span></button>
+        <button class="action" data-section="messages"><span class="ico">✉</span><span><strong>Messages</strong><small>Chat with providers</small></span></button>
+        <button class="action" data-section="payments"><span class="ico">▤</span><span><strong>Payment method</strong><small>Secure card setup</small></span></button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="tabs">
+        <button class="tab active" data-tab="overview">Overview</button>
+        <button class="tab" data-tab="profile">Profile</button>
+        <button class="tab" data-tab="postjob">Post a job</button>
+        <button class="tab" data-tab="jobs">My jobs</button>
+        <button class="tab" data-tab="services">Find services</button>
+        <button class="tab" data-tab="messages">Messages</button>
+        <button class="tab" data-tab="payments">Payments</button>
+      </div>
+
+      <div class="section active" id="customer-overview">
+        <div class="notice info">Post a job to find student talent, or browse services offered by verified students.</div>
+        <div id="customerRecentJobs" class="list"></div>
+      </div>
+
+      <div class="section" id="customer-profile">
+        <h2>My profile</h2>
+        <label>Profile photo</label>
+        <img id="customerPhotoPreview" class="avatar-preview" alt="Profile photo">
+        <input type="file" id="customerPhoto" accept="image/png,image/jpeg,image/webp">
+        <label>Full name</label><input id="customerName" maxlength="100">
+        <label>Phone</label><input id="customerPhone" type="tel">
+        <button class="btn" id="saveCustomerProfile">Save profile</button>
+      </div>
+
+      <div class="section" id="customer-postjob">
+        <h2>Post a job</h2>
+        <div id="customerPaymentGate" class="notice warning">Add and verify a payment method before publishing a job. Adding a card does not itself charge you.</div>
+        <form id="customerJobForm">
+          <label>Job title</label><input id="jobTitle" required maxlength="120" placeholder="e.g. Need a photographer">
+          <div class="formgrid">
+            <div><label>Category</label><select id="jobCategory"><option>Design</option><option>Tutoring</option><option>Photography</option><option>Cleaning</option><option>Technology</option><option>Writing</option><option>Other</option></select></div>
+            <div><label>Budget (R)</label><input id="jobBudget" type="number" min="0" step="0.01"></div>
+            <div><label>Location</label><input id="jobLocation" placeholder="e.g. Auckland Park"></div>
+            <div><label>Deadline</label><input id="jobDeadline" type="date"></div>
           </div>
-          <div id="businessProfileFields" class="hidden">
-            <div class="field"><label>Business name</label><input id="businessName" maxlength="150"></div>
-          </div>
-          <div class="field"><label>About you / business</label><textarea id="bio" maxlength="1000"></textarea></div>
-          <button class="btn" type="submit">Save profile</button>
+          <label>Describe the work</label><textarea id="jobDescription" required maxlength="3000"></textarea>
+          <button class="btn" type="submit">Publish job</button>
         </form>
       </div>
-    </section>
 
-    <!-- PAYMENTS -->
-    <section id="view-payments" class="hidden">
-      <div id="customerPaymentPanel" class="card hidden">
-        <div class="section-title"><h2>Customer payment methods</h2><span class="pill">PAYSTACK</span></div>
-        <p class="muted small">Add a card through Paystack's secure checkout. Zep Swipe does not store your full card number or CVV.</p>
-        <div id="customerPaymentDetails" class="notice">No payment method loaded yet.</div>
-        <button class="btn full" onclick="openPaymentSetup()">Add / update card securely</button>
+      <div class="section" id="customer-jobs">
+        <h2>My jobs</h2>
+        <div id="customerJobsList" class="list"></div>
       </div>
 
-      <div id="studentPaymentPanel" class="card hidden">
-        <div class="section-title"><h2>Bank payout details</h2><span class="pill">STUDENT WALLET</span></div>
-        <p class="muted small">Register a bank beneficiary securely before requesting a withdrawal.</p>
-        <div id="bankDetailsStatus" class="notice">Bank details have not been loaded.</div>
-        <button class="btn full" onclick="openWithdrawal()">Add bank details / withdraw</button>
+      <div class="section" id="customer-services">
+        <h2>Discover student services</h2>
+        <div id="discoverServices" class="list"><p class="loading">Loading services…</p></div>
       </div>
 
-      <div id="businessPaymentPanel" class="card hidden">
-        <div class="section-title"><h2>Business billing</h2><span class="pill">MONTHLY</span></div>
-        <div class="listrow"><div><strong>Business Hub</strong><small>Monthly recurring subscription</small></div><strong>R399 / month</strong></div>
-        <div class="listrow"><div><strong>Subscription status</strong><small>Verified by Paystack backend</small></div><span id="billingStatus" class="pill">NOT ACTIVE</span></div>
-        <button class="btn full" onclick="startBusinessSubscription()">Subscribe / renew</button>
-        <button class="btn secondary full" onclick="manageBusinessSubscription()">Manage subscription</button>
+      <div class="section" id="customer-messages">
+        <h2>Messages</h2>
+        <div id="customerConversations" class="list"></div>
       </div>
 
-      <div class="card section">
-        <h2>Payment security</h2>
-        <p class="muted small">All payment initialization, card authorization, recurring billing and bank payouts must be performed by secure backend functions. Never share your password, CVV or full card details with anyone.</p>
+      <div class="section" id="customer-payments">
+        <h2>Payment methods</h2>
+        <div class="notice info">Paystack securely handles card authorisation. Zep Swipe does not collect or store your card number or CVV.</div>
+        <div id="paymentStatusBox" class="notice warning">No verified payment method is recorded.</div>
+        <button class="btn" id="addCardBtn">Add payment method securely</button>
+        <p class="hint">The Paystack card setup Edge Function must be deployed before this button can start card authorisation.</p>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- VERIFICATION -->
-    <section id="view-verification" class="hidden">
-      <div class="card">
-        <div class="section-title"><h2>Account verification</h2><span class="pill" id="verificationPill">CHECKING</span></div>
-        <div class="metric" id="verificationTitle">Verification status</div>
-        <p class="muted small" id="verificationDescription">Your verification status will appear here.</p>
-        <div id="studentVerificationInfo" class="hidden">
-          <div class="notice">Student-only features require your student status to be approved. Do not upload false or altered documents.</div>
-          <a class="btn full" href="mailto:support@zepswipe.com?subject=Student%20verification">Contact student verification</a>
-        </div>
-        <div id="businessVerificationInfo" class="hidden">
-          <div class="notice">Businesses must submit valid CIPC/company documents and await Zep approval before using restricted Business Hub features.</div>
-          <a class="btn full" href="mailto:support@zepswipe.com?subject=Business%20verification">Contact business verification</a>
-        </div>
-        <div id="customerVerificationInfo" class="hidden">
-          <div class="notice success">Customer accounts do not require student or business verification. Verify your email address to use your account.</div>
-        </div>
+  <!-- BUSINESS DASHBOARD -->
+  <section id="businessDashboard" class="hidden">
+    <div class="grid3">
+      <div class="stat"><small>My deals</small><strong id="businessDealCount">—</strong></div>
+      <div class="stat"><small>My services</small><strong id="businessServiceCount">—</strong></div>
+      <div class="stat"><small>Verification</small><strong id="businessVerifyStat">—</strong></div>
+    </div>
+
+    <div class="card">
+      <div class="cardhead"><div><h2>Business Hub</h2><p>Connect your business with the student market.</p></div></div>
+      <div class="actions">
+        <button class="action" data-section="deals"><span class="ico">％</span><span><strong>List a deal</strong><small>Publish an offer</small></span></button>
+        <button class="action" data-section="services"><span class="ico">▣</span><span><strong>List a service</strong><small>Promote your business</small></span></button>
+        <button class="action" data-section="messages"><span class="ico">✉</span><span><strong>Messages</strong><small>Customer enquiries</small></span></button>
+        <button class="action" data-section="subscription"><span class="ico">▤</span><span><strong>Subscription</strong><small>Manage Business Hub</small></span></button>
       </div>
-    </section>
+    </div>
 
-    <!-- MOBILITY -->
-    <section id="view-mobility" class="hidden">
-      <div class="card">
-        <div class="section-title"><h2>Zep Mobility</h2><span class="pill">AVAILABLE TO ALL ROLES</span></div>
-        <p class="muted">Explore vehicle tracking and vehicle enquiries through Zep Swipe Mobility.</p>
-        <a class="btn full" href="mobility.html">Open Mobility</a>
+    <div class="card">
+      <div class="tabs">
+        <button class="tab active" data-tab="overview">Overview</button>
+        <button class="tab" data-tab="profile">Profile</button>
+        <button class="tab" data-tab="verification">Verification</button>
+        <button class="tab" data-tab="deals">Deals</button>
+        <button class="tab" data-tab="services">Services</button>
+        <button class="tab" data-tab="messages">Messages</button>
+        <button class="tab" data-tab="subscription">Subscription</button>
       </div>
-    </section>
 
-  </main>
-</div>
+      <div class="section active" id="business-overview">
+        <div id="businessWelcomeNotice" class="notice info">Complete business verification to unlock publishing.</div>
+        <div id="businessRecentDeals" class="list"></div>
+      </div>
 
-<nav class="mobile-nav hidden" id="mobileNav">
-  <button class="active" data-view="overview"><span>⌂</span>Home</button>
-  <button data-view="profile"><span>♙</span>Profile</button>
-  <button data-view="payments"><span>▤</span>Payments</button>
-  <button data-view="verification"><span>✓</span>Verify</button>
+      <div class="section" id="business-profile">
+        <h2>Business profile</h2>
+        <label>Business logo</label>
+        <img id="businessLogoPreview" class="logo-preview" alt="Business logo">
+        <input type="file" id="businessLogo" accept="image/png,image/jpeg,image/webp">
+        <p class="hint">Square logo recommended. JPG, PNG or WebP, maximum 5 MB.</p>
+        <label>Business name</label><input id="businessName" maxlength="150">
+        <label>Business category</label><input id="businessCategory" maxlength="100">
+        <label>Business description</label><textarea id="businessDescription" maxlength="1500"></textarea>
+        <label>City</label><input id="businessCity">
+        <button class="btn" id="saveBusinessProfile">Save business profile</button>
+      </div>
+
+      <div class="section" id="business-verification">
+        <h2>Business verification</h2>
+        <div id="businessVerificationStatus" class="notice info">Your verification status will appear here.</div>
+        <label>CIPC registration document</label>
+        <input type="file" id="businessDocument" accept="application/pdf,image/jpeg,image/png">
+        <label>Registration number</label><input id="businessRegNumber" maxlength="80">
+        <label><input type="checkbox" id="businessDocConsent"> I confirm I am authorised to submit these business documents.</label>
+        <button class="btn" id="submitBusinessVerification">Submit for review</button>
+        <p class="hint">Business publishing remains locked until an administrator approves verification.</p>
+      </div>
+
+      <div class="section" id="business-deals">
+        <h2>Student deals</h2>
+        <div id="businessDealGate" class="notice warning hidden">Business verification approval is required before publishing deals.</div>
+        <form id="businessDealForm">
+          <label>Deal title</label><input id="dealTitle" required maxlength="120">
+          <label>Offer</label><input id="dealOffer" required maxlength="160" placeholder="e.g. 15% student discount">
+          <div class="formgrid">
+            <div><label>Category</label><input id="dealCategory"></div>
+            <div><label>Student price (R)</label><input id="dealStudentPrice" type="number" min="0" step="0.01"></div>
+            <div class="wide"><label>Expiry date</label><input id="dealExpiry" type="date"></div>
+          </div>
+          <label>Description and terms</label><textarea id="dealDescription"></textarea>
+          <button class="btn" type="submit">Submit deal for approval</button>
+        </form>
+        <div class="divider"></div>
+        <div id="businessDealsList" class="list"></div>
+      </div>
+
+      <div class="section" id="business-services">
+        <h2>Business services</h2>
+        <div class="notice info">Business services are submitted for review. Approved businesses can manage their listings here.</div>
+        <form id="businessServiceForm">
+          <label>Service title</label><input id="businessServiceTitle" required>
+          <label>Category</label><input id="businessServiceCategory">
+          <label>Description</label><textarea id="businessServiceDescription" required></textarea>
+          <label>Price (R)</label><input id="businessServicePrice" type="number" min="0" step="0.01">
+          <button class="btn" type="submit">Submit business service</button>
+        </form>
+        <div id="businessServicesList" class="list"></div>
+      </div>
+
+      <div class="section" id="business-messages">
+        <h2>Messages</h2>
+        <div id="businessConversations" class="list"></div>
+      </div>
+
+      <div class="section" id="business-subscription">
+        <h2>Business Hub subscription</h2>
+        <div class="stat"><small>Subscription plan</small><strong>R399 / month</strong><p>30-day free trial, subject to backend activation and billing terms.</p></div>
+        <div id="subscriptionStatus" class="notice info">Subscription status is not yet connected.</div>
+        <button class="btn" id="businessSubscribeBtn">Start / manage subscription</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROLE ERROR / ADMIN MESSAGE -->
+  <section id="roleError" class="card hidden">
+    <h2>Account setup needs attention</h2>
+    <div class="notice warning" id="roleErrorText"></div>
+    <p class="hint">Your account is signed in, but its saved database role does not match the role selected during registration. Please contact Zep Swipe support. Do not create another account.</p>
+  </section>
+
+  <div class="footer"><strong>DISCOVER. EARN. CONNECT. BUILD.</strong>© 2026 ZEP SWIPE</div>
+</main>
+
+<nav class="bottomnav">
+  <button class="active" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span>⌂</span>Home</button>
+  <button onclick="showDefaultTab('services')"><span>▦</span>Explore</button>
+  <button onclick="showDefaultTab('messages')"><span>✉</span>Messages</button>
+  <button onclick="showDefaultTab('profile')"><span>♙</span>Profile</button>
 </nav>
 
-<footer class="footer">DISCOVER. EARN. CONNECT. BUILD.<br><br>© <span id="year"></span> ZEP SWIPE</footer>
-
-<!-- PAYMENT / WITHDRAWAL MODAL -->
-<div class="modal" id="modal">
-  <div class="modal-box">
-    <div class="modal-head"><h2 id="modalTitle">Account action</h2><button class="close" onclick="closeModal()">×</button></div>
-    <div id="modalBody"></div>
+<div class="modal" id="chatModal">
+  <div class="modalbox">
+    <div class="modalhead"><h2 id="chatTitle">Conversation</h2><button class="close" id="closeChat">Close</button></div>
+    <div class="messagebox" id="chatMessages"></div>
+    <form id="chatForm">
+      <label>Message</label>
+      <textarea id="chatText" required maxlength="5000" placeholder="Write a message…"></textarea>
+      <button class="btn full" type="submit">Send message</button>
+    </form>
   </div>
 </div>
 
-<div class="toast" id="toast"></div>
-
 <script>
-/* ==========================================================
+'use strict';
+
+/* ---------------------------------------------------------
    ZEP SWIPE ACCOUNT
-   Supabase project used by the existing Zep wallet:
-   tieekcelcathtuluwcfc.supabase.co
+   Project confirmed by account owner:
+   qhwjtdsbkjfdgwevemiv.supabase.co
 
-   IMPORTANT:
-   - Paste the PUBLIC anon/publishable key used by auth.html.
-   - Never paste a service_role key or Paystack secret key here.
-   - Paystack and payout operations require the Edge Functions
-     listed in the integration notes after this file.
-========================================================== */
+   Replace the public key below with the SAME public anon /
+   publishable key used in auth.html.
+   Never put a service_role key in browser code.
+---------------------------------------------------------- */
 
-const SUPABASE_URL = "https://qhwjtdsbkjfdgwevemiv.supabase.co";
-const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFod2p0ZHNia2pmZGd3ZXZlbWl2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg1MTM2ODQsImV4cCI6MjEwNDA4OTY4NH0.BauF1Ef7dDUu3JRFSwl4WX3-8AYnIAcEC0nk58ryJTo";
+const SUPABASE_URL = 'https://qhwjtdsbkjfdgwevemiv.supabase.co';
+const SUPABASE_ANON_KEY = 'YOUR_AMON_KEY';
 
 const $ = id => document.getElementById(id);
-let db=null, user=null, profile=null, role="", wallet=null;
-let customerPaymentMethod=null;
-let bankBeneficiary=null;
+const esc = v => String(v ?? '').replace(/[&<>"']/g,c=>({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
+const money = n => 'R ' + Number(n || 0).toLocaleString('en-ZA',{
+  minimumFractionDigits:2,maximumFractionDigits:2
+});
+const dateText = d => d ? new Date(d).toLocaleDateString('en-ZA') : '—';
 
-const money = minor => "R " + (Number(minor||0)/100).toLocaleString("en-ZA",{minimumFractionDigits:2,maximumFractionDigits:2});
-const esc = value => String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const roleName = r => r==="provider"?"Student":r==="business"?"Business":"Customer";
+let db, session, profile = {}, role = '', verified = false;
+let activeTab = 'overview';
+let activeConversation = null;
+let activeRecipient = null;
+let walletReady = false;
+let paymentReady = false;
 
-function toast(message){
-  const el=$("toast");el.textContent=message;el.style.display="block";
-  clearTimeout(window._toastTimer);
-  window._toastTimer=setTimeout(()=>el.style.display="none",3500);
-}
-function showMessage(message,type="notice"){
-  const el=$("pageMessage");
-  el.className="notice "+(type==="error"?"error":type==="success"?"success":"");
-  el.textContent=message;el.classList.remove("hidden");
-}
-function hideMessage(){$("pageMessage").classList.add("hidden")}
-function showModal(title,html){
-  $("modalTitle").textContent=title;
-  $("modalBody").innerHTML=html;
-  $("modal").classList.add("open");
-}
-function closeModal(){$("modal").classList.remove("open")}
-window.closeModal=closeModal;
+const TABLES = {
+  profiles:'profiles',
+  services:'services',
+  deals:'deals',
+  jobs:'jobs',
+  requests:'service_requests',
+  messages:'messages'
+};
 
+function notice(id,text,type='info'){
+  const el=$(id);
+  if(!el)return;
+  el.textContent=text;
+  el.className='notice '+type;
+}
+function globalNotice(text,type='info'){
+  const el=$('globalMessage');
+  el.textContent=text;
+  el.className='notice '+type;
+}
+function initials(name){
+  return String(name||'ZS').trim().split(/\s+/).slice(0,2)
+    .map(x=>x[0]||'').join('').toUpperCase()||'ZS';
+}
+function statusBadge(status){
+  const s=String(status||'unverified').toLowerCase();
+  const cls=['approved','verified','active','success'].includes(s)?'ok':
+    ['pending','submitted','processing'].includes(s)?'pending':
+    ['rejected','failed','suspended'].includes(s)?'danger':'neutral';
+  return `<span class="badge ${cls}">${esc(s.replaceAll('_',' ').toUpperCase())}</span>`;
+}
+function setAvatar(container,url,name){
+  const el=$(container);
+  if(!el)return;
+  el.innerHTML='';
+  if(url){
+    const img=document.createElement('img');
+    img.src=url;img.alt='Profile image';
+    img.onerror=()=>{el.textContent=initials(name)};
+    el.appendChild(img);
+  }else el.textContent=initials(name);
+}
+function showSection(name){
+  activeTab=name;
+  const root = role==='provider'?'student':role;
+  const dashboard=$(root+'Dashboard');
+  if(!dashboard)return;
+  dashboard.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  dashboard.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===name));
+  const target=$(root+'-'+name);
+  if(target)target.classList.add('active');
+  if(name==='messages')loadConversations();
+  if(name==='services'&&role==='customer')loadDiscoverServices();
+  if(name==='jobs'&&role==='provider')loadJobs();
+  if(name==='wallet'&&role==='provider')loadWallet();
+}
+function showDefaultTab(name){
+  if(!role)return;
+  showSection(name);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function setBusy(button,busy,text){
+  if(!button)return;
+  button.disabled=busy;
+  if(busy){button.dataset.oldText=button.textContent;button.textContent=text||'Please wait…'}
+  else{button.textContent=button.dataset.oldText||button.textContent}
+}
+function requireClient(){
+  if(!db||!session)throw new Error('Please sign in again.');
+}
+async function invokeFunction(name,body){
+  requireClient();
+  const {data,error}=await db.functions.invoke(name,{body});
+  if(error)throw error;
+  if(data?.error)throw new Error(data.error);
+  return data||{};
+}
+async function safeQuery(promise,label){
+  const {data,error}=await promise;
+  if(error){
+    console.warn(label,error);
+    return {data:null,error};
+  }
+  return {data,error:null};
+}
+
+/* Map the auth.html role name to the database role name. */
 function normaliseRole(value){
-  const r=String(value||"").trim().toLowerCase();
-  if(["provider","student","student_provider"].includes(r))return "provider";
-  if(["business","merchant","business_owner"].includes(r))return "business";
-  if(r==="customer")return "customer";
-  return "";
+  const r=String(value||'').toLowerCase();
+  if(r==='student_provider'||r==='provider'||r==='student')return 'provider';
+  if(r==='customer')return 'customer';
+  if(r==='business')return 'business';
+  return '';
+}
+function roleLabel(){
+  return role==='provider'?'Student / Service Provider':
+    role==='business'?'Business':'Customer';
+}
+function isApproved(){
+  return profile.is_verified===true ||
+    ['approved','verified'].includes(String(profile.verification_status||'').toLowerCase());
+}
+function isAdmin(){
+  /* Admin access must be confirmed by a trusted backend.
+     Never grant admin based on editable browser metadata. */
+  return false;
 }
 
-function setVerification(){
-  const status=String(profile?.verification_status||"unverified").toLowerCase();
-  const verified=profile?.is_verified===true||status==="verified";
-  $("verificationPill").textContent=verified?"VERIFIED":status.toUpperCase().replaceAll("_"," ");
-  $("verificationTitle").textContent=verified?"You're verified":status==="pending"?"Verification pending":status==="rejected"?"Verification needs attention":"Verification required";
-  $("verificationDescription").textContent=profile?.verification_reason||(
-    verified?"Your account verification is approved.":
-    status==="pending"?"Your submitted information is awaiting review.":
-    status==="rejected"?"Please contact Zep Swipe to understand the next steps.":
-    role==="customer"?"Your customer account is ready after email verification.":
-    "Complete the verification process to unlock restricted account features."
-  );
-  $("studentVerificationInfo").classList.toggle("hidden",role!=="provider");
-  $("businessVerificationInfo").classList.toggle("hidden",role!=="business");
-  $("customerVerificationInfo").classList.toggle("hidden",role!=="customer");
-  $("accountStatus").textContent=verified?"VERIFIED":role==="customer"?"CUSTOMER ACCOUNT":status.toUpperCase().replaceAll("_"," ");
-}
+async function loadProfile(){
+  const {data,error}=await db.from('profiles')
+    .select('*').eq('id',session.user.id).maybeSingle();
+  if(error)throw new Error('Could not load your account profile: '+error.message);
+  if(!data)throw new Error('Your profile record is missing. Contact Zep Swipe support.');
+  profile=data;
+  const metadataRole=normaliseRole(session.user.user_metadata?.role);
+  const databaseRole=normaliseRole(profile.role);
 
-function renderRole(){
-  $("customerDashboard").classList.toggle("hidden",role!=="customer");
-  $("studentDashboard").classList.toggle("hidden",role!=="provider");
-  $("businessDashboard").classList.toggle("hidden",role!=="business");
+  if(!databaseRole){
+    $('roleError').classList.remove('hidden');
+    $('roleErrorText').textContent='Your saved account role is not recognised. Contact support.';
+    return false;
+  }
 
-  $("customerPaymentPanel").classList.toggle("hidden",role!=="customer");
-  $("studentPaymentPanel").classList.toggle("hidden",role!=="provider");
-  $("businessPaymentPanel").classList.toggle("hidden",role!=="business");
+  if(metadataRole && metadataRole!==databaseRole){
+    $('roleError').classList.remove('hidden');
+    $('roleErrorText').textContent=
+      'Your signup selected '+metadataRole+', but your database profile is '+databaseRole+
+      '. Please have support correct the role before using role-restricted features.';
+    return false;
+  }
 
-  $("studentProfileFields").classList.toggle("hidden",role!=="provider");
-  $("businessProfileFields").classList.toggle("hidden",role!=="business");
-
-  $("roleEyebrow").textContent=roleName(role).toUpperCase()+" ACCOUNT";
-  $("sideRole").textContent=roleName(role);
-  $("welcomeSubtitle").textContent=
-    role==="provider"?"Manage your student profile, earnings and bank withdrawals.":
-    role==="business"?"Manage your business profile and monthly Business Hub subscription.":
-    "Manage your profile, payment methods and Zep Swipe activity.";
-
-  setVerification();
+  role=databaseRole;
+  verified=isApproved();
+  return true;
 }
 
 async function init(){
-  $("year").textContent=new Date().getFullYear();
-
   if(!window.supabase){
-    $("loading").textContent="Supabase could not load. Refresh the page.";
+    globalNotice('Supabase could not load. Check your internet connection and refresh.','error');
     return;
   }
-  if(!SUPABASE_ANON_KEY||SUPABASE_ANON_KEY.includes("PASTE_YOUR")){
-    $("loading").innerHTML="<strong>Supabase setup required</strong><br><br>Paste the public anon/publishable key from your existing auth.html into SUPABASE_ANON_KEY in this file.";
+  if(!SUPABASE_ANON_KEY || SUPABASE_ANON_KEY==='YOUR_AMON_KEY'){
+    globalNotice('Add your real Supabase public anon/publishable key in account.html and auth.html.','warning');
     return;
   }
 
@@ -486,359 +792,624 @@ async function init(){
     auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
   });
 
-  try{
-    const {data,error}=await db.auth.getSession();
-    if(error)throw error;
-    user=data.session?.user||null;
-    if(!user){
-      location.replace("auth.html?redirect="+encodeURIComponent("account.html"));
-      return;
-    }
+  const {data,error}=await db.auth.getSession();
+  if(error)throw error;
+  session=data.session;
 
-    const {data:row,error:profileError}=await db.from("profiles")
-      .select("*").eq("id",user.id).maybeSingle();
-
-    if(profileError)throw profileError;
-    if(!row){
-      $("loading").innerHTML="Your account profile was not found. Please sign out and sign in again, or contact Zep Swipe support.";
-      return;
-    }
-
-    profile=row;
-    role=normaliseRole(profile.role||user.user_metadata?.role);
-    if(!role){
-      $("loading").innerHTML="Your account role could not be verified. Please contact Zep Swipe support. We will not assign a role automatically.";
-      return;
-    }
-
-    const name=profile.full_name||user.user_metadata?.full_name||"Welcome";
-    $("welcomeTitle").textContent="Welcome, "+name.split(" ")[0]+".";
-    $("sideName").textContent=name;
-    $("sideEmail").textContent=user.email||"";
-    $("emailAddress").value=user.email||"";
-    $("fullName").value=profile.full_name||"";
-    $("phoneNumber").value=profile.phone||"";
-    $("university").value=profile.university||"";
-    $("studentNumber").value=profile.university_id||"";
-    $("bio").value=profile.bio||"";
-    $("businessName").value=profile.business_name||profile.company_name||"";
-
-    const initials=name.trim().split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase()||"ZS";
-    $("sideAvatar").textContent=initials;
-    $("sideAvatar").textContent=initials;
-    $("app").classList.remove("hidden");
-    $("mobileNav").classList.remove("hidden");
-    $("loading").classList.add("hidden");
-
-    renderRole();
-    bindNavigation();
-    if(role==="provider")await refreshStudentWallet();
-    if(role==="customer")await loadCustomerPaymentMethod();
-    if(role==="business")await loadBusinessSubscription();
-  }catch(error){
-    console.error(error);
-    $("loading").innerHTML="We could not load your account. Check your Supabase profile permissions and refresh.<br><br><small>"+esc(error.message)+"</small>";
+  if(!session){
+    window.location.replace('auth.html?next=account.html');
+    return;
   }
 
-  db.auth.onAuthStateChange((event,session)=>{
-    if(event==="SIGNED_OUT"||!session)location.replace("auth.html");
+  const ok=await loadProfile();
+  if(!ok)return;
+
+  renderDashboard();
+  await loadRoleData();
+
+  db.auth.onAuthStateChange((_event,newSession)=>{
+    if(!newSession){window.location.replace('auth.html');return;}
+    session=newSession;
   });
 }
 
-function bindNavigation(){
-  document.querySelectorAll("[data-view]").forEach(button=>{
-    button.addEventListener("click",()=>showView(button.dataset.view));
+function renderDashboard(){
+  const name=profile.full_name||session.user.user_metadata?.full_name||'Zep Swipe Member';
+  $('headerName').textContent=name;
+  $('headerRole').textContent=roleLabel()+' · '+session.user.email;
+  $('greeting').textContent='Welcome back.';
+  $('subtitle').textContent='Your Zep Swipe workspace.';
+  setAvatar('headerAvatar',profile.avatar_url,name);
+  $('headerStatus').innerHTML=statusBadge(profile.verification_status||'unverified');
+
+  $(role==='provider'?'studentDashboard':role+'Dashboard').classList.remove('hidden');
+
+  if(role==='provider'){
+    $('studentName').value=profile.full_name||name;
+    $('studentPhone').value=profile.phone||'';
+    $('studentUniversity').value=profile.university||'';
+    $('studentBio').value=profile.bio||'';
+    $('studentVerifyStat').textContent=verified?'Approved':'Pending';
+    $('studentPhotoPreview').src=profile.avatar_url||'';
+    setAvatar('headerAvatar',profile.avatar_url,name);
+    notice('studentVerificationStatus',
+      'Verification status: '+(profile.verification_status||'unverified')+
+      '. Only an administrator can approve your student verification.',
+      verified?'info':'warning');
+    $('studentServiceGate').classList.toggle('hidden',verified);
+    $('studentServiceForm').querySelector('button[type=submit]').disabled=!verified;
+  }
+
+  if(role==='customer'){
+    $('customerName').value=profile.full_name||name;
+    $('customerPhone').value=profile.phone||'';
+    $('customerPhotoPreview').src=profile.avatar_url||'';
+  }
+
+  if(role==='business'){
+    $('businessName').value=profile.business_name||profile.company_name||profile.full_name||'';
+    $('businessCategory').value=profile.business_category||'';
+    $('businessDescription').value=profile.bio||'';
+    $('businessCity').value=profile.city||'';
+    $('businessLogoPreview').src=profile.avatar_url||'';
+    $('businessVerifyStat').textContent=verified?'Approved':'Pending';
+    $('businessDealGate').classList.toggle('hidden',verified);
+    $('businessDealForm').querySelector('button[type=submit]').disabled=!verified;
+    notice('businessVerificationStatus',
+      'Business verification status: '+(profile.verification_status||'unverified')+
+      '. CIPC verification requires administrator approval.',
+      verified?'info':'warning');
+  }
+}
+
+async function loadRoleData(){
+  if(role==='provider'){
+    await Promise.all([loadStudentServices(),loadStudentCounts()]);
+    await loadWallet();
+  }
+  if(role==='customer'){
+    await Promise.all([loadCustomerJobs(),loadCustomerRequests(),loadPaymentStatus()]);
+  }
+  if(role==='business'){
+    await Promise.all([loadBusinessDeals(),loadBusinessServices()]);
+  }
+}
+
+/* PROFILE AND IMAGE UPLOADS */
+async function uploadProfileImage(file,bucket='profile-media'){
+  if(!file)throw new Error('Choose an image first.');
+  if(file.size>5*1024*1024)throw new Error('Image must be 5 MB or smaller.');
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type))
+    throw new Error('Use JPG, PNG or WebP.');
+  const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';
+  const path=session.user.id+'/'+Date.now()+'.'+ext;
+  const {data,error}=await db.storage.from(bucket).upload(path,file,{
+    upsert:true,contentType:file.type
   });
-  $("profileForm").addEventListener("submit",saveProfile);
-  $("signOutTop").addEventListener("click",signOut);
+  if(error)throw error;
+  const {data:publicData}=db.storage.from(bucket).getPublicUrl(data.path);
+  if(!publicData?.publicUrl)throw new Error('Could not create image URL.');
+  return publicData.publicUrl;
 }
-function showView(view){
-  hideMessage();
-  ["overview","profile","payments","verification","mobility"].forEach(v=>{
-    const section=$("view-"+v);
-    if(section)section.classList.toggle("hidden",v!==view);
-  });
-  document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
-  window.scrollTo({top:0,behavior:"smooth"});
+async function saveProfile(fields){
+  const {error}=await db.from('profiles').update(fields).eq('id',session.user.id);
+  if(error)throw error;
+  await loadProfile();
+  renderDashboard();
 }
-window.showView=showView;
-
-async function saveProfile(event){
-  event.preventDefault();
-  const updates={
-    full_name:$("fullName").value.trim(),
-    phone:$("phoneNumber").value.trim(),
-    bio:$("bio").value.trim()
-  };
-  if(role==="provider"){
-    updates.university=$("university").value.trim();
-    updates.university_id=$("studentNumber").value.trim();
-  }
-  if(role==="business"){
-    // Business display name is stored in the profile only if this column exists.
-    updates.business_name=$("businessName").value.trim();
-  }
-
+async function saveStudentProfile(){
   try{
-    const {error}=await db.from("profiles").update(updates).eq("id",user.id);
-    if(error){
-      if(role==="business"&&/business_name/i.test(error.message)){
-        delete updates.business_name;
-        const retry=await db.from("profiles").update(updates).eq("id",user.id);
-        if(retry.error)throw retry.error;
-        toast("Profile saved. Business name needs a matching database column.");
-      }else throw error;
-    }else toast("Profile updated.");
-    profile={...profile,...updates};
-    $("sideName").textContent=updates.full_name||$("sideName").textContent;
-    $("welcomeTitle").textContent="Welcome, "+(updates.full_name||"").split(" ")[0]+".";
-  }catch(error){
-    showMessage("Profile could not be saved: "+error.message,"error");
-  }
-}
-
-async function callFunction(name,body={}){
-  if(!db)throw new Error("Account is not connected.");
-  const {data,error}=await db.functions.invoke(name,{body});
-  if(error)throw new Error(error.message||"Backend request failed.");
-  if(data?.error)throw new Error(data.error);
-  return data||{};
-}
-
-/* STUDENT WALLET — uses the existing wallet backend contract. */
-async function refreshStudentWallet(){
-  try{
-    const {data,error}=await db.rpc("my_wallet_summary");
-    if(error)throw error;
-    wallet=Array.isArray(data)?data[0]:data;
-    if(!wallet){
-      $("walletAvailable").textContent="Not set up";
-      $("walletPending").textContent="R 0.00";
-      $("walletTotal").textContent="R 0.00";
-      $("walletTransactions").innerHTML='<div class="empty">Your wallet has not yet been provisioned.</div>';
-      return;
-    }
-    const available=Number(wallet.available_minor||0);
-    const pending=Number(wallet.pending_minor||0);
-    $("walletAvailable").textContent=money(available);
-    $("walletPending").textContent=money(pending);
-    $("walletTotal").textContent=money(available+pending);
-
-    const {data:ledger,error:ledgerError}=await db.from("ledger_entries")
-      .select("transaction_id,amount_minor,created_at")
-      .eq("wallet_id",wallet.wallet_id)
-      .order("created_at",{ascending:false}).limit(12);
-    if(ledgerError)throw ledgerError;
-
-    const ids=[...new Set((ledger||[]).map(x=>x.transaction_id).filter(Boolean))];
-    let txRows=[];
-    if(ids.length){
-      const {data,error:txError}=await db.from("wallet_transactions")
-        .select("id,kind,status,description").in("id",ids);
-      if(txError)throw txError;
-      txRows=data||[];
-    }
-    const map=Object.fromEntries(txRows.map(t=>[t.id,t]));
-    const rows=(ledger||[]).map(x=>({...x,...(map[x.transaction_id]||{})}));
-    $("walletTransactions").innerHTML=rows.length?rows.map(t=>{
-      const amount=Number(t.amount_minor||0);
-      return `<div class="listrow">
-        <div><strong>${esc(t.description||t.kind||"Wallet activity")}</strong>
-        <small>${esc(t.status||"posted")} · ${new Date(t.created_at).toLocaleDateString("en-ZA")}</small></div>
-        <strong class="${amount>=0?"good":"bad"}">${amount>=0?"+":"−"}${money(Math.abs(amount))}</strong>
-      </div>`;
-    }).join(""):'<div class="empty">No wallet transactions yet.</div>';
-  }catch(error){
-    console.error("Wallet:",error);
-    $("walletTransactions").innerHTML='<div class="notice error">Wallet service is not available: '+esc(error.message)+'</div>';
-  }
-}
-window.refreshStudentWallet=refreshStudentWallet;
-
-/* CUSTOMER CARD SETUP.
-   Backend must initialize Paystack and return a hosted authorization_url.
-   It must store the verified authorization after Paystack confirmation.
-*/
-async function loadCustomerPaymentMethod(){
-  try{
-    const result=await callFunction("customer-payment-methods",{});
-    customerPaymentMethod=result.payment_method||null;
-    if(customerPaymentMethod){
-      const label=[customerPaymentMethod.brand,customerPaymentMethod.last4?"•••• "+customerPaymentMethod.last4:""].filter(Boolean).join(" ");
-      $("customerCardStatus").textContent=label||"Card saved";
-      $("customerCardDetail").textContent="Saved payment method";
-      $("customerPaymentDetails").textContent=label||"A saved payment method is available.";
-    }else{
-      $("customerCardStatus").textContent="Not added";
-      $("customerCardDetail").textContent="Add a card securely through Paystack.";
-      $("customerPaymentDetails").textContent="No saved card is linked to your account.";
-    }
-  }catch(error){
-    $("customerPaymentDetails").textContent="Card management backend is not connected yet.";
-    console.warn("Customer payment methods:",error.message);
-  }
-}
-async function openPaymentSetup(){
-  showModal("Add a payment card",`
-    <p class="muted small">You will continue to Paystack's secure payment page. Zep Swipe does not ask for your card number or CVV here.</p>
-    <div class="notice">A small verification transaction or authorization may be required by the payment provider. Any charge and refund rules must be disclosed by the backend before checkout.</div>
-    <button class="btn full" id="cardSetupButton" onclick="beginCardSetup()">Continue securely with Paystack</button>
-    <div id="cardSetupError" class="notice error hidden"></div>
-  `);
-}
-window.openPaymentSetup=openPaymentSetup;
-async function beginCardSetup(){
-  const button=$("cardSetupButton");button.disabled=true;button.textContent="Connecting to Paystack...";
-  try{
-    const result=await callFunction("customer-card-setup",{callback_url:location.origin+location.pathname+"?payment=card"});
-    if(!result.authorization_url)throw new Error("The backend did not return a Paystack checkout URL.");
-    location.href=result.authorization_url;
-  }catch(error){
-    $("cardSetupError").textContent=error.message;
-    $("cardSetupError").classList.remove("hidden");
-    button.disabled=false;button.textContent="Try again";
-  }
-}
-window.beginCardSetup=beginCardSetup;
-
-/* BUSINESS MONTHLY SUBSCRIPTION.
-   The backend owns plan code, trial rules, amount and Paystack customer data.
-*/
-async function loadBusinessSubscription(){
-  try{
-    const result=await callFunction("business-subscription-status",{});
-    const sub=result.subscription||{};
-    const active=["active","trialing"].includes(String(sub.status||"").toLowerCase());
-    $("businessSubStatus").textContent=active?(sub.status==="trialing"?"Trial active":"Active"):"Not active";
-    $("businessNextBilling").textContent=sub.next_payment_date?
-      "Next billing: "+new Date(sub.next_payment_date).toLocaleDateString("en-ZA"):
-      active?"Your Business Hub subscription is active.":"Subscribe to activate Business Hub.";
-    $("businessAccess").textContent=active?"ACCESS ACTIVE":"ACCESS PENDING";
-    $("billingStatus").textContent=String(sub.status||"not active").toUpperCase();
-    $("subscribeBtn").textContent=active?"Subscription active":"Start 30-day free trial";
-    $("subscribeBtn").disabled=active;
-  }catch(error){
-    $("businessSubStatus").textContent="Not connected";
-    $("businessNextBilling").textContent="Subscription status is awaiting backend connection.";
-    $("businessAccess").textContent="SETUP REQUIRED";
-    $("billingStatus").textContent="NOT CONNECTED";
-    console.warn("Business subscription:",error.message);
-  }
-}
-async function startBusinessSubscription(){
-  const button=$("subscribeBtn");
-  if(button){button.disabled=true;button.textContent="Preparing checkout...";}
-  try{
-    const result=await callFunction("business-subscription-checkout",{
-      plan:"business_monthly",
-      amount:39900,
-      currency:"ZAR",
-      callback_url:location.origin+location.pathname+"?payment=subscription"
+    const file=$('studentPhoto').files[0];
+    let avatar_url=profile.avatar_url||null;
+    if(file)avatar_url=await uploadProfileImage(file);
+    await saveProfile({
+      full_name:$('studentName').value.trim(),
+      phone:$('studentPhone').value.trim(),
+      university:$('studentUniversity').value.trim(),
+      bio:$('studentBio').value.trim(),
+      avatar_url
     });
-    if(!result.authorization_url)throw new Error("The backend did not return a Paystack checkout URL.");
-    location.href=result.authorization_url;
-  }catch(error){
-    showMessage("Subscription checkout is not ready: "+error.message,"error");
-    if(button){button.disabled=false;button.textContent="Try again";}
+    globalNotice('Student profile updated.','info');
+  }catch(e){globalNotice(e.message,'error')}
+}
+async function saveCustomerProfile(){
+  try{
+    let avatar_url=profile.avatar_url||null;
+    const file=$('customerPhoto').files[0];
+    if(file)avatar_url=await uploadProfileImage(file);
+    await saveProfile({
+      full_name:$('customerName').value.trim(),
+      phone:$('customerPhone').value.trim(),
+      avatar_url
+    });
+    globalNotice('Customer profile updated.','info');
+  }catch(e){globalNotice(e.message,'error')}
+}
+async function saveBusinessProfile(){
+  try{
+    let avatar_url=profile.avatar_url||null;
+    const file=$('businessLogo').files[0];
+    if(file)avatar_url=await uploadProfileImage(file);
+    await saveProfile({
+      business_name:$('businessName').value.trim(),
+      company_name:$('businessName').value.trim(),
+      business_category:$('businessCategory').value.trim(),
+      bio:$('businessDescription').value.trim(),
+      city:$('businessCity').value.trim(),
+      avatar_url
+    });
+    globalNotice('Business profile updated.','info');
+  }catch(e){globalNotice(e.message,'error')}
+}
+
+/* PRIVATE VERIFICATION SUBMISSIONS
+   These require deployed Edge Functions and private storage policies.
+   The frontend never sets is_verified or approval status. */
+async function submitVerification(kind,file,consent,extra={}){
+  if(!file)throw new Error('Choose a document to upload.');
+  if(!consent)throw new Error('Please confirm the declaration.');
+  if(file.size>10*1024*1024)throw new Error('Document must be 10 MB or smaller.');
+  const allowed=['application/pdf','image/jpeg','image/png','image/webp'];
+  if(!allowed.includes(file.type))throw new Error('Upload a PDF, JPG, PNG or WebP document.');
+  const result=await invokeFunction('submit-verification',{
+    verification_type:kind,
+    file_name:file.name,
+    content_type:file.type,
+    file_size:file.size,
+    extra
+  });
+  if(!result.upload_url||!result.document_path)
+    throw new Error('Verification backend did not return a secure upload URL. No document was submitted.');
+  const upload=await fetch(result.upload_url,{
+    method:'PUT',headers:{'Content-Type':file.type},body:file
+  });
+  if(!upload.ok)throw new Error('Secure document upload failed.');
+  const confirm=await invokeFunction('confirm-verification-upload',{
+    verification_id:result.verification_id,
+    document_path:result.document_path
+  });
+  globalNotice(confirm.message||'Verification submitted for admin review.','info');
+  await loadProfile();renderDashboard();
+}
+async function submitStudentVerification(){
+  try{
+    await submitVerification('student',$('studentDocument').files[0],$('studentDocConsent').checked,{
+      university:profile.university||''
+    });
+  }catch(e){globalNotice(e.message,'error')}
+}
+async function submitBusinessVerification(){
+  try{
+    await submitVerification('business',$('businessDocument').files[0],$('businessDocConsent').checked,{
+      registration_number:$('businessRegNumber').value.trim()
+    });
+  }catch(e){globalNotice(e.message,'error')}
+}
+
+/* STUDENT SERVICES */
+async function loadStudentServices(){
+  const {data,error}=await safeQuery(
+    db.from('services').select('*').eq('provider_id',session.user.id).order('created_at',{ascending:false}),
+    'student services'
+  );
+  $('studentServicesList').innerHTML=error?
+    '<div class="empty">Services could not be loaded. Check services table and access policies.</div>':
+    (data||[]).map(s=>`
+      <div class="item"><div><h3>${esc(s.title||s.service_name)}</h3><p>${esc(s.category||'Service')} · ${money(s.price||s.amount)}</p></div>
+      <div class="right">${statusBadge(s.status)}</div></div>`).join('')||
+    '<div class="empty"><strong>No services yet</strong>Your submitted services will appear here.</div>';
+  $('studentServiceCount').textContent=(data||[]).length;
+  $('studentRecentServices').innerHTML=(data||[]).slice(0,3).map(s=>
+    `<div class="item"><div><h3>${esc(s.title||s.service_name)}</h3><p>${esc(s.category||'Service')}</p></div>${statusBadge(s.status)}</div>`
+  ).join('')||'';
+}
+async function createStudentService(e){
+  e.preventDefault();
+  if(!verified){globalNotice('Admin-approved student verification is required before listing services.','warning');return}
+  try{
+    const {error}=await db.from('services').insert({
+      provider_id:session.user.id,
+      title:$('serviceTitle').value.trim(),
+      service_name:$('serviceTitle').value.trim(),
+      category:$('serviceCategory').value,
+      description:$('serviceDescription').value.trim(),
+      price:Number($('servicePrice').value||0),
+      status:'pending'
+    });
+    if(error)throw error;
+    $('studentServiceForm').reset();
+    globalNotice('Service submitted. It will appear as pending until approved or activated by the authorised workflow.','info');
+    await loadStudentServices();
+  }catch(e){globalNotice(e.message,'error')}
+}
+async function loadStudentCounts(){
+  const {count}=await db.from('service_requests').select('id',{count:'exact',head:true})
+    .eq('provider_id',session.user.id);
+  $('studentApplicationCount').textContent=count??'—';
+}
+
+/* JOBS */
+async function loadJobs(){
+  const {data,error}=await safeQuery(
+    db.from('jobs').select('*').eq('status','active').order('created_at',{ascending:false}).limit(50),
+    'available jobs'
+  );
+  $('availableJobs').innerHTML=error?
+    '<div class="empty">Jobs are unavailable. Check the jobs table and public read policy.</div>':
+    (data||[]).map(j=>`
+      <div class="item"><div><h3>${esc(j.title||j.name)}</h3><p>${esc(j.category||'Job')} · ${esc(j.location||'Location not specified')}<br>${esc(j.description||'')}</p></div>
+      <div class="right"><button class="btn small" onclick="applyForJob('${j.id}')">Apply</button></div></div>`).join('')||
+    '<div class="empty"><strong>No jobs available</strong>Check again later for new customer listings.</div>';
+  const own=await safeQuery(
+    db.from('service_requests').select('*').eq('provider_id',session.user.id).order('created_at',{ascending:false}),
+    'student applications'
+  );
+  $('myApplications').innerHTML=(own.data||[]).map(r=>
+    `<div class="item"><div><h3>${esc(r.service_name||r.service_title||'Service enquiry')}</h3><p>${esc(r.description||r.message||'')}</p></div>${statusBadge(r.status)}</div>`
+  ).join('')||'<div class="empty">Your applications and service enquiries will appear here.</div>';
+}
+async function applyForJob(jobId){
+  if(!verified){globalNotice('Student verification approval is required before applying for jobs.','warning');return}
+  /* The supplied core schema does not define a job_applications table.
+     Do not write applications into service_requests as a substitute. */
+  try{
+    const result=await invokeFunction('job-application-submit',{job_id:jobId});
+    globalNotice(result.message||'Application submitted.','info');
+  }catch(e){globalNotice('Job application backend is not deployed yet. No application was submitted. '+e.message,'warning')}
+}
+
+/* CUSTOMER JOBS */
+async function loadCustomerJobs(){
+  const {data,error}=await safeQuery(
+    db.from('jobs').select('*').eq('created_by',session.user.id).order('created_at',{ascending:false}),
+    'customer jobs'
+  );
+  $('customerJobsList').innerHTML=error?
+    '<div class="empty">Your jobs could not be loaded. Check the jobs table and policies.</div>':
+    (data||[]).map(j=>`
+      <div class="item"><div><h3>${esc(j.title||j.name)}</h3><p>${esc(j.category||'Job')} · ${esc(j.location||'')}<br>${esc(j.description||'')}</p></div>${statusBadge(j.status)}</div>`
+    ).join('')||'<div class="empty"><strong>No jobs posted</strong>Your jobs will appear here.</div>';
+  $('customerJobCount').textContent=(data||[]).length;
+  $('customerRecentJobs').innerHTML=(data||[]).slice(0,3).map(j=>
+    `<div class="item"><div><h3>${esc(j.title||j.name)}</h3><p>${dateText(j.created_at)}</p></div>${statusBadge(j.status)}</div>`
+  ).join('')||'';
+}
+async function loadCustomerRequests(){
+  const {count,error}=await db.from('service_requests').select('id',{count:'exact',head:true})
+    .eq('customer_id',session.user.id);
+  $('customerRequestCount').textContent=error?'—':count??0;
+}
+async function createCustomerJob(e){
+  e.preventDefault();
+  if(!paymentReady){showSection('payments');globalNotice('Verify a payment method before publishing your first job.','warning');return}
+  try{
+    const {error}=await db.from('jobs').insert({
+      created_by:session.user.id,
+      title:$('jobTitle').value.trim(),
+      name:$('jobTitle').value.trim(),
+      category:$('jobCategory').value,
+      description:$('jobDescription').value.trim(),
+      location:$('jobLocation').value.trim(),
+      status:'pending'
+    });
+    if(error)throw error;
+    $('customerJobForm').reset();
+    globalNotice('Your job has been submitted. It will be published after the required backend checks.','info');
+    await loadCustomerJobs();
+  }catch(e){globalNotice('Job could not be published: '+e.message,'error')}
+}
+
+/* DISCOVER SERVICES */
+async function loadDiscoverServices(){
+  const {data,error}=await safeQuery(
+    db.from('services').select('id,provider_id,title,service_name,category,description,price,amount,status')
+      .eq('status','active').order('created_at',{ascending:false}).limit(50),
+    'discover services'
+  );
+  $('discoverServices').innerHTML=error?
+    '<div class="empty">Services are temporarily unavailable.</div>':
+    (data||[]).map(s=>`
+      <div class="item"><div><h3>${esc(s.title||s.service_name)}</h3><p>${esc(s.category||'Service')} · ${money(s.price||s.amount)}<br>${esc(s.description||'')}</p></div>
+      <div class="right"><button class="btn small" onclick="startServiceEnquiry('${s.id}','${s.provider_id}')">Enquire</button></div></div>`
+    ).join('')||'<div class="empty"><strong>No active services yet</strong>Check back soon.</div>';
+}
+async function startServiceEnquiry(serviceId,providerId){
+  const text=prompt('Tell the student what you need:');
+  if(!text||!text.trim())return;
+  try{
+    const {data:service,error:serviceError}=await db.from('services')
+      .select('title,service_name,price').eq('id',serviceId).single();
+    if(serviceError)throw serviceError;
+    const {error}=await db.from('service_requests').insert({
+      customer_id:session.user.id,
+      user_id:session.user.id,
+      provider_id:providerId,
+      service_id:serviceId,
+      customer_name:profile.full_name||session.user.email,
+      customer_email:session.user.email,
+      service_name:service.title||service.service_name,
+      service_title:service.title||service.service_name,
+      amount:Number(service.price||0),
+      description:text.trim(),
+      message:text.trim(),
+      status:'pending',
+      payment_method:'direct_with_provider'
+    });
+    if(error)throw error;
+    globalNotice('Your enquiry has been sent. You can continue the conversation in Messages once the provider replies.','info');
+    await loadCustomerRequests();
+  }catch(e){globalNotice(e.message,'error')}
+}
+
+/* BUSINESS DEALS AND SERVICES */
+async function loadBusinessDeals(){
+  const {data,error}=await safeQuery(
+    db.from('deals').select('*').eq('business_id',session.user.id).order('created_at',{ascending:false}),
+    'business deals'
+  );
+  $('businessDealsList').innerHTML=error?
+    '<div class="empty">Deals could not be loaded.</div>':
+    (data||[]).map(d=>`<div class="item"><div><h3>${esc(d.title)}</h3><p>${esc(d.offer||d.description||'')}</p></div>${statusBadge(d.status)}</div>`).join('')||
+    '<div class="empty"><strong>No deals listed</strong>Your deals will appear here.</div>';
+  $('businessDealCount').textContent=(data||[]).length;
+  $('businessRecentDeals').innerHTML=(data||[]).slice(0,3).map(d=>
+    `<div class="item"><div><h3>${esc(d.title)}</h3><p>${esc(d.offer||'')}</p></div>${statusBadge(d.status)}</div>`
+  ).join('')||'';
+}
+async function createBusinessDeal(e){
+  e.preventDefault();
+  if(!verified){globalNotice('Business verification approval is required before publishing deals.','warning');return}
+  try{
+    const {error}=await db.from('deals').insert({
+      business_id:session.user.id,
+      title:$('dealTitle').value.trim(),
+      offer:$('dealOffer').value.trim(),
+      category:$('dealCategory').value.trim(),
+      description:$('dealDescription').value.trim(),
+      student_price:Number($('dealStudentPrice').value||0),
+      expiry_date:$('dealExpiry').value||null,
+      status:'pending'
+    });
+    if(error)throw error;
+    $('businessDealForm').reset();
+    globalNotice('Deal submitted for review.','info');
+    await loadBusinessDeals();
+  }catch(e){globalNotice(e.message,'error')}
+}
+async function loadBusinessServices(){
+  const {data,error}=await safeQuery(
+    db.from('services').select('*').eq('provider_id',session.user.id).order('created_at',{ascending:false}),
+    'business services'
+  );
+  $('businessServicesList').innerHTML=error?
+    '<div class="empty">Business services could not be loaded.</div>':
+    (data||[]).map(s=>`<div class="item"><div><h3>${esc(s.title||s.service_name)}</h3><p>${esc(s.description||'')}</p></div>${statusBadge(s.status)}</div>`).join('')||
+    '<div class="empty">No business services yet.</div>';
+  $('businessServiceCount').textContent=(data||[]).length;
+}
+async function createBusinessService(e){
+  e.preventDefault();
+  if(!verified){globalNotice('Business verification approval is required before listing services.','warning');return}
+  try{
+    const {error}=await db.from('services').insert({
+      provider_id:session.user.id,
+      title:$('businessServiceTitle').value.trim(),
+      service_name:$('businessServiceTitle').value.trim(),
+      category:$('businessServiceCategory').value.trim(),
+      description:$('businessServiceDescription').value.trim(),
+      price:Number($('businessServicePrice').value||0),
+      status:'pending'
+    });
+    if(error)throw error;
+    $('businessServiceForm').reset();
+    globalNotice('Business service submitted.','info');
+    await loadBusinessServices();
+  }catch(e){globalNotice(e.message,'error')}
+}
+
+/* MESSAGES
+   Uses the existing messages(sender_id,recipient_id,body,read) table.
+   Conversations are grouped by participant. */
+async function loadConversations(){
+  const target=role==='provider'?'studentConversations':
+    role==='business'?'businessConversations':'customerConversations';
+  const {data,error}=await safeQuery(
+    db.from('messages').select('*').or(
+      `sender_id.eq.${session.user.id},recipient_id.eq.${session.user.id}`
+    ).order('created_at',{ascending:false}).limit(100),
+    'messages'
+  );
+  if(error){$(target).innerHTML='<div class="empty">Messages are not available. Check messages table, RLS and Realtime configuration.</div>';return}
+  const grouped=new Map();
+  (data||[]).forEach(m=>{
+    const other=m.sender_id===session.user.id?m.recipient_id:m.sender_id;
+    if(!grouped.has(other))grouped.set(other,m);
+  });
+  $(target).innerHTML=[...grouped.entries()].map(([other,m])=>`
+    <button class="item" style="width:100%;text-align:left;color:inherit" onclick="openChat('${other}')">
+      <div><h3>Conversation</h3><p>${esc(m.body)}</p></div>
+      <div class="right"><small>${dateText(m.created_at)}</small></div>
+    </button>`).join('')||'<div class="empty"><strong>No messages yet</strong>Conversations will appear here when someone contacts you.</div>';
+}
+async function openChat(otherId){
+  activeRecipient=otherId;
+  $('chatTitle').textContent='Conversation';
+  $('chatModal').classList.add('open');
+  await loadChatMessages();
+}
+async function loadChatMessages(){
+  if(!activeRecipient)return;
+  const {data,error}=await safeQuery(
+    db.from('messages').select('*').or(
+      `and(sender_id.eq.${session.user.id},recipient_id.eq.${activeRecipient}),and(sender_id.eq.${activeRecipient},recipient_id.eq.${session.user.id})`
+    ).order('created_at',{ascending:true}).limit(100),
+    'chat messages'
+  );
+  if(error){$('chatMessages').textContent='Messages could not be loaded.';return}
+  $('chatMessages').innerHTML=(data||[]).map(m=>`
+    <div class="bubble ${m.sender_id===session.user.id?'mine':'theirs'}">
+      ${esc(m.body)}<small>${dateText(m.created_at)}</small>
+    </div>`).join('')||'<div class="empty">Start the conversation.</div>';
+  $('chatMessages').scrollTop=$('chatMessages').scrollHeight;
+}
+async function sendChat(e){
+  e.preventDefault();
+  const body=$('chatText').value.trim();
+  if(!body||!activeRecipient)return;
+  try{
+    const {error}=await db.from('messages').insert({
+      sender_id:session.user.id,
+      recipient_id:activeRecipient,
+      body
+    });
+    if(error)throw error;
+    $('chatText').value='';
+    await loadChatMessages();
+  }catch(e){globalNotice('Message could not be sent: '+e.message,'error')}
+}
+
+/* CUSTOMER PAYMENT METHOD
+   Requires a secure Paystack card-setup Edge Function.
+   Never collect PAN or CVV in this dashboard. */
+async function loadPaymentStatus(){
+  try{
+    const result=await invokeFunction('customer-payment-methods',{action:'status'});
+    paymentReady=result.verified===true;
+    $('customerPaymentStatus').textContent=paymentReady?'Verified':'Not set';
+    notice('paymentStatusBox',paymentReady?'A payment method is verified.':'No verified payment method is recorded.',paymentReady?'info':'warning');
+    $('customerPaymentGate').classList.toggle('hidden',paymentReady);
+  }catch(e){
+    paymentReady=false;
+    $('customerPaymentStatus').textContent='Not set';
+    notice('paymentStatusBox','Payment verification service is not connected yet. Add a card securely when the Paystack backend is deployed.','warning');
+    $('customerPaymentGate').classList.remove('hidden');
   }
 }
-async function manageBusinessSubscription(){
+async function addCard(){
   try{
-    const result=await callFunction("business-subscription-manage",{});
-    if(result.url)location.href=result.url;
-    else if(result.message)toast(result.message);
-    else toast("Contact support to manage your subscription.");
-  }catch(error){showMessage("Subscription management: "+error.message,"error");}
+    const result=await invokeFunction('customer-card-setup',{return_url:location.origin+'/account.html'});
+    if(!result.authorization_url)throw new Error('Paystack backend did not return a secure authorisation URL.');
+    location.href=result.authorization_url;
+  }catch(e){globalNotice('Card setup is not available yet: '+e.message,'warning')}
 }
-window.startBusinessSubscription=startBusinessSubscription;
-window.manageBusinessSubscription=manageBusinessSubscription;
 
-/* STUDENT BANK PAYOUT.
-   Beneficiary setup must resolve and store the bank account on the server.
-   The withdrawal endpoint must verify balance, limits and beneficiary.
-*/
-function openWithdrawal(){
-  const available=Number(wallet?.available_minor||0);
-  showModal("Withdraw to your bank",`
-    <div class="notice">Available balance: <strong>${money(available)}</strong><br>Pending earnings cannot be withdrawn.</div>
-    <form id="withdrawForm">
-      <div class="field"><label>Withdrawal amount (ZAR)</label><input id="withdrawAmount" type="number" min="1" step="0.01" max="${(available/100).toFixed(2)}" required placeholder="e.g. 250"></div>
-      <div class="field"><label>Bank</label>
-        <select id="bankCode" required>
-          <option value="">Choose your bank</option>
-          <option value="632005">Absa</option>
-          <option value="470010">Capitec</option>
-          <option value="250655">FNB</option>
-          <option value="580105">Nedbank</option>
-          <option value="051001">Standard Bank</option>
-          <option value="198765">TymeBank</option>
-          <option value="678910">Discovery Bank</option>
-          <option value="other">Other / confirm with support</option>
-        </select>
-      </div>
-      <div class="field"><label>Account holder name</label><input id="bankHolder" required maxlength="100"></div>
-      <div class="field"><label>Bank account number</label><input id="bankAccount" inputmode="numeric" autocomplete="off" required maxlength="20"></div>
-      <div class="field"><label>Account type</label><select id="bankType"><option value="current">Current</option><option value="savings">Savings</option><option value="transmission">Transmission</option></select></div>
-      <div class="notice">Your bank details will be sent to the secure Zep payout backend for beneficiary verification. They must not be stored in browser storage.</div>
-      <button class="btn full" id="withdrawSubmit" type="submit">Submit withdrawal request</button>
-      <div id="withdrawError" class="notice error hidden"></div>
-    </form>
-  `);
-  $("withdrawForm").addEventListener("submit",submitWithdrawal);
-}
-window.openWithdrawal=openWithdrawal;
-
-async function submitWithdrawal(event){
-  event.preventDefault();
-  const amount=Number($("withdrawAmount").value);
-  const available=Number(wallet?.available_minor||0);
-  const errorBox=$("withdrawError");
-  errorBox.classList.add("hidden");
-
-  if(!Number.isFinite(amount)||amount<=0){errorBox.textContent="Enter a valid withdrawal amount.";errorBox.classList.remove("hidden");return;}
-  if(Math.round(amount*100)>available){errorBox.textContent="Your withdrawal exceeds your available balance.";errorBox.classList.remove("hidden");return;}
-
-  const button=$("withdrawSubmit");
-  button.disabled=true;button.textContent="Verifying bank details...";
+/* STUDENT WALLET
+   Do not call my_wallet_summary here: the existing saved wallet code
+   calls it with no parameters, but the live project returned a schema
+   cache error. Wallet data is loaded only through a deployed secure
+   wallet summary function. */
+async function loadWallet(){
+  $('walletMessage').textContent='Connecting to the secure wallet service…';
   try{
-    const bank={
-      bank_code:$("bankCode").value,
-      account_holder:$("bankHolder").value.trim(),
-      account_number:$("bankAccount").value.trim(),
-      account_type:$("bankType").value
-    };
-    if(bank.bank_code==="other")throw new Error("Please contact Zep Swipe to confirm support for this bank.");
-
-    const beneficiary=await callFunction("wallet-beneficiary-setup",bank);
-    if(!beneficiary.provider_account_token)throw new Error("Bank beneficiary verification did not return a secure payout token.");
-
-    button.textContent="Submitting withdrawal...";
-    const result=await callFunction("wallet-withdrawal-request",{
+    const result=await invokeFunction('wallet-summary',{});
+    const available=Number(result.available_minor||0);
+    const pending=Number(result.pending_minor||0);
+    $('walletAvailable').textContent=money(available/100);
+    $('walletPending').textContent=money(pending/100);
+    $('studentAvailable').textContent=money(available/100);
+    $('studentPending').textContent=money(pending/100);
+    $('walletMessage').textContent='Wallet connected. Withdrawal requests are subject to backend approval.';
+    $('walletActivity').innerHTML=(result.transactions||[]).map(t=>
+      `<div class="item"><div><h3>${esc(t.description||t.type||'Wallet transaction')}</h3><p>${dateText(t.created_at)}</p></div><strong>${money(Number(t.amount_minor||0)/100)}</strong></div>`
+    ).join('')||'<div class="empty">No wallet activity yet.</div>';
+    $('withdrawalHistory').innerHTML=(result.withdrawals||[]).map(w=>
+      `<div class="item"><div><h3>${money(w.amount)}</h3><p>${dateText(w.created_at)}</p></div>${statusBadge(w.status)}</div>`
+    ).join('')||'<div class="empty">No withdrawal requests yet.</div>';
+    walletReady=true;
+  }catch(e){
+    walletReady=false;
+    $('walletAvailable').textContent='—';
+    $('walletPending').textContent='—';
+    $('studentAvailable').textContent='—';
+    $('studentPending').textContent='—';
+    $('walletMessage').textContent='Wallet service is temporarily unavailable. Your earnings have not been changed. Please try again later.';
+    $('walletActivity').innerHTML='<div class="empty">Wallet activity is unavailable.</div>';
+    console.warn('Wallet backend:',e);
+  }
+}
+async function requestWithdrawal(e){
+  e.preventDefault();
+  if(!walletReady){globalNotice('The secure wallet backend is not available. No withdrawal was submitted.','warning');return}
+  const amount=Number($('withdrawAmount').value);
+  if(!Number.isFinite(amount)||amount<=0){globalNotice('Enter a valid withdrawal amount.','warning');return}
+  try{
+    const result=await invokeFunction('wallet-withdrawal-request',{
       amount,
-      bank_name:bank.bank_code,
-      account_holder:bank.account_holder,
-      provider_account_token:beneficiary.provider_account_token,
       idempotency_key:crypto.randomUUID()
     });
-    closeModal();
-    toast(result.message||"Withdrawal request submitted.");
-    await refreshStudentWallet();
-  }catch(error){
-    errorBox.textContent=error.message||"Withdrawal could not be submitted.";
-    errorBox.classList.remove("hidden");
-    button.disabled=false;button.textContent="Try again";
-  }
+    globalNotice(result.message||'Withdrawal request submitted for review. This is not yet a bank payout.','info');
+    $('withdrawForm').reset();
+    await loadWallet();
+  }catch(e){globalNotice('Withdrawal request failed: '+e.message,'error')}
+}
+async function manageBank(){
+  try{
+    const result=await invokeFunction('wallet-beneficiary-setup',{action:'manage'});
+    if(result.url)location.href=result.url;
+    else globalNotice(result.message||'Bank details service is not connected yet.','warning');
+  }catch(e){globalNotice('Bank setup is not available yet: '+e.message,'warning')}
 }
 
-/* SIGN OUT */
-async function signOut(){
-  if(!db)return;
-  await db.auth.signOut();
-  location.replace("auth.html");
+/* BUSINESS SUBSCRIPTION */
+async function manageSubscription(){
+  try{
+    const result=await invokeFunction('business-subscription-checkout',{});
+    if(result.authorization_url)location.href=result.authorization_url;
+    else globalNotice(result.message||'Subscription service did not return a checkout URL.','warning');
+  }catch(e){globalNotice('Business subscription backend is not connected yet: '+e.message,'warning')}
 }
-$("signOutTop").addEventListener("click",signOut);
 
-window.addEventListener("load",init);
+/* IMAGE PREVIEWS */
+function previewFile(input,preview){
+  $(input).addEventListener('change',()=>{
+    const file=$(input).files[0];
+    if(!file)return;
+    if(file.size>5*1024*1024){globalNotice('Image must be 5 MB or smaller.','warning');$(input).value='';return}
+    $(preview).src=URL.createObjectURL(file);
+  });
+}
+
+/* EVENT WIRING */
+document.querySelectorAll('[data-tab]').forEach(btn=>{
+  btn.addEventListener('click',()=>showSection(btn.dataset.tab));
+});
+document.querySelectorAll('[data-section]').forEach(btn=>{
+  btn.addEventListener('click',()=>showSection(btn.dataset.section));
+});
+
+$('signOutBtn').addEventListener('click',async()=>{
+  if(db)await db.auth.signOut();
+  window.location.replace('auth.html');
+});
+$('saveStudentProfile').addEventListener('click',saveStudentProfile);
+$('saveCustomerProfile').addEventListener('click',saveCustomerProfile);
+$('saveBusinessProfile').addEventListener('click',saveBusinessProfile);
+$('submitStudentVerification').addEventListener('click',submitStudentVerification);
+$('submitBusinessVerification').addEventListener('click',submitBusinessVerification);
+$('studentServiceForm').addEventListener('submit',createStudentService);
+$('customerJobForm').addEventListener('submit',createCustomerJob);
+$('businessDealForm').addEventListener('submit',createBusinessDeal);
+$('businessServiceForm').addEventListener('submit',createBusinessService);
+$('chatForm').addEventListener('submit',sendChat);
+$('closeChat').addEventListener('click',()=>{$('chatModal').classList.remove('open');activeRecipient=null});
+$('addCardBtn').addEventListener('click',addCard);
+$('withdrawForm').addEventListener('submit',requestWithdrawal);
+$('refreshWallet').addEventListener('click',loadWallet);
+$('bankSetupBtn').addEventListener('click',manageBank);
+$('businessSubscribeBtn').addEventListener('click',manageSubscription);
+
+previewFile('studentPhoto','studentPhotoPreview');
+previewFile('customerPhoto','customerPhotoPreview');
+previewFile('businessLogo','businessLogoPreview');
+
+window.addEventListener('focus',()=>{
+  if(db&&session&&role==='provider')loadWallet();
+});
+
+init().catch(error=>{
+  console.error('Zep account initialisation:',error);
+  globalNotice(error.message||'Could not load your account. Please refresh.','error');
+});
 </script>
 </body>
 </html>
