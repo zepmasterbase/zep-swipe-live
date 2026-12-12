@@ -5,9 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070707">
-
+<meta name="description" content="Discover exclusive student deals, discounts and offers from participating businesses on Zep Swipe.">
 <title>Discover Deals | Zep Swipe</title>
-<meta name="description" content="Discover deals, offers and participating businesses on Zep Swipe.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,1063 +16,1000 @@
 
 <style>
 :root {
-  --bg:#070707;
-  --panel:#111311;
-  --panel2:#181b17;
-  --lime:#b8ff3b;
-  --white:#ffffff;
-  --muted:#999e96;
-  --border:rgba(255,255,255,.09);
-  --danger:#ff6969;
-  --radius:18px;
+  --bg: #070707;
+  --surface: #101110;
+  --surface-2: #171917;
+  --surface-3: #202320;
+  --lime: #b8ff3b;
+  --lime-dark: #91d925;
+  --text: #f5f7f2;
+  --muted: #969b93;
+  --border: rgba(255,255,255,.09);
+  --danger: #ff6565;
+  --radius: 20px;
+  --max: 1240px;
 }
 
-* {
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
+* { box-sizing: border-box; }
 
-html {
-  scroll-behavior:smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
-  background:var(--bg);
-  color:var(--white);
-  font-family:'DM Sans',sans-serif;
-  min-height:100vh;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
 }
 
-button,input {
-  font:inherit;
-}
-
-button {
-  cursor:pointer;
-}
-
-a {
-  text-decoration:none;
-  color:inherit;
-}
+button, input, select { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; text-decoration: none; }
 
 .container {
-  width:min(1200px,92%);
-  margin:auto;
+  width: min(var(--max), calc(100% - 48px));
+  margin: 0 auto;
 }
 
-/* HEADER */
+/* NAVIGATION */
 
-.header {
-  position:sticky;
-  top:0;
-  z-index:50;
-  background:rgba(7,7,7,.94);
-  backdrop-filter:blur(18px);
-  border-bottom:1px solid var(--border);
+.nav {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(7,7,7,.94);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(18px);
 }
 
-.header-inner {
-  height:76px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(var(--max), calc(100% - 48px));
+  margin: auto;
+  gap: 24px;
 }
 
 .brand {
-  display:flex;
-  align-items:center;
-  gap:11px;
-  font-family:'Space Grotesk',sans-serif;
-  font-weight:800;
-  letter-spacing:1.5px;
-  font-size:19px;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
 }
 
-.brand-mark {
-  width:37px;
-  height:37px;
-  display:grid;
-  place-items:center;
-  background:var(--lime);
-  color:#070707;
-  border-radius:11px;
-  font-size:23px;
-  font-weight:800;
+.brand img {
+  width: 145px;
+  max-height: 48px;
+  object-fit: contain;
+  display: block;
 }
 
-.desktop-nav {
-  display:flex;
-  align-items:center;
-  gap:25px;
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  color: #c3c7c0;
+  font-size: 13px;
+  font-weight: 600;
 }
 
-.desktop-nav a {
-  font-size:13px;
-  color:#c7c7c7;
-  transition:.2s;
+.nav-links a:hover,
+.nav-links a.active { color: var(--lime); }
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
-.desktop-nav a:hover,
-.desktop-nav a.active {
-  color:var(--lime);
-}
-
-.header-actions {
-  display:flex;
-  align-items:center;
-  gap:10px;
+.account-link {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
 }
 
 .btn {
-  border:0;
-  border-radius:11px;
-  padding:12px 17px;
-  font-size:13px;
-  font-weight:800;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:7px;
-  transition:.2s;
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 20px;
+  font-weight: 800;
+  font-size: 13px;
+  cursor: pointer;
+  transition: .2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }
 
 .btn-primary {
-  background:var(--lime);
-  color:#080808;
+  background: var(--lime);
+  color: #10130b;
 }
 
 .btn-primary:hover {
-  background:#d0ff80;
-  transform:translateY(-1px);
+  background: #ceff76;
+  transform: translateY(-1px);
 }
 
-.btn-dark {
-  background:#20231e;
-  color:#fff;
-  border:1px solid var(--border);
+.btn-secondary {
+  background: var(--surface-3);
+  color: var(--text);
+  border: 1px solid var(--border);
 }
 
-.btn-dark:hover {
-  border-color:var(--lime);
-}
+.btn-secondary:hover { border-color: var(--lime); }
 
-.btn:disabled {
-  opacity:.5;
-  cursor:not-allowed;
+.menu-toggle {
+  display: none;
+  background: transparent;
+  color: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  width: 42px;
+  height: 42px;
+  font-size: 21px;
+  cursor: pointer;
 }
 
 /* HERO */
 
 .hero {
-  padding:65px 0 35px;
+  min-height: 430px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.94) 0%, rgba(0,0,0,.78) 46%, rgba(0,0,0,.38) 100%),
+    linear-gradient(0deg, rgba(7,7,7,.8), transparent 60%),
+    url("assets/images/hero-campus.jpeg") center 48% / cover no-repeat;
 }
 
 .hero-content {
-  max-width:750px;
+  width: min(var(--max), calc(100% - 48px));
+  margin: 0 auto;
+  padding: 75px 0 82px;
+  position: relative;
+  z-index: 2;
 }
 
 .eyebrow {
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  color:var(--lime);
-  font-size:11px;
-  font-weight:800;
-  text-transform:uppercase;
-  letter-spacing:2px;
-  margin-bottom:18px;
-}
-
-.eyebrow:before {
-  content:"";
-  width:23px;
-  height:2px;
-  background:var(--lime);
+  color: var(--lime);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
 }
 
 .hero h1 {
-  font-family:'Space Grotesk',sans-serif;
-  font-size:clamp(38px,6vw,68px);
-  line-height:1.04;
-  letter-spacing:-2.8px;
-  margin-bottom:18px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(42px, 6vw, 76px);
+  line-height: .99;
+  letter-spacing: -3.5px;
+  max-width: 720px;
+  margin: 0 0 20px;
 }
 
-.hero h1 span {
-  color:var(--lime);
-}
+.hero h1 span { color: var(--lime); }
 
 .hero p {
-  color:var(--muted);
-  font-size:16px;
-  line-height:1.7;
-  max-width:560px;
+  color: #c4c7c0;
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 520px;
+  margin: 0 0 30px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 /* SEARCH */
 
-.search-area {
-  margin:25px 0 22px;
+.search-wrap {
+  position: relative;
+  z-index: 5;
+  margin-top: -30px;
 }
 
-.search-box {
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:15px;
-  display:flex;
-  align-items:center;
-  gap:12px;
-  padding:0 17px;
-  height:58px;
-  transition:.2s;
-}
-
-.search-box:focus-within {
-  border-color:var(--lime);
+.search-panel {
+  background: #111310;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 18px 55px rgba(0,0,0,.3);
 }
 
 .search-icon {
-  color:var(--lime);
-  font-size:21px;
+  color: var(--lime);
+  font-size: 21px;
+  padding-left: 8px;
 }
 
-.search-box input {
-  background:none;
-  border:0;
-  outline:0;
-  color:white;
-  width:100%;
-  font-size:14px;
+.search-panel input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  color: white;
+  border: 0;
+  outline: none;
+  font-size: 14px;
+  padding: 10px 4px;
 }
 
-.search-box input::placeholder {
-  color:#777;
-}
+.search-panel input::placeholder { color: #777d74; }
 
-/* CATEGORY FILTERS */
+/* MAIN CONTENT */
 
-.category-list {
-  display:flex;
-  align-items:center;
-  gap:9px;
-  overflow-x:auto;
-  padding:4px 0 14px;
-  scrollbar-width:none;
-}
-
-.category-list::-webkit-scrollbar {
-  display:none;
-}
-
-.category {
-  white-space:nowrap;
-  background:var(--panel);
-  color:#bfc2bb;
-  border:1px solid var(--border);
-  padding:10px 17px;
-  border-radius:30px;
-  font-size:12px;
-  font-weight:700;
-  transition:.2s;
-}
-
-.category.active,
-.category:hover {
-  background:var(--lime);
-  color:#080808;
-  border-color:var(--lime);
-}
-
-/* SECTION */
-
-.section {
-  padding:24px 0 50px;
+.main {
+  padding: 64px 0 100px;
 }
 
 .section-heading {
-  display:flex;
-  justify-content:space-between;
-  align-items:end;
-  gap:15px;
-  margin-bottom:20px;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 25px;
 }
 
 .section-heading h2 {
-  font-family:'Space Grotesk',sans-serif;
-  font-size:25px;
-  letter-spacing:-.7px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 30px;
+  letter-spacing: -1px;
+  margin: 0 0 7px;
 }
 
 .section-heading p {
-  font-size:12px;
-  color:var(--muted);
-  margin-top:5px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
 }
 
-.results-count {
-  font-size:12px;
-  color:var(--muted);
-  white-space:nowrap;
+.category-list {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 3px 0 20px;
+  scrollbar-width: none;
 }
 
-/* DEAL GRID */
+.category-list::-webkit-scrollbar { display: none; }
 
-.deal-grid {
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:19px;
+.category-btn {
+  white-space: nowrap;
+  padding: 11px 17px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: #c3c8bf;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.category-btn:hover,
+.category-btn.active {
+  background: var(--lime);
+  color: #10130b;
+  border-color: var(--lime);
+}
+
+/* DEAL CARDS */
+
+.deals-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
 }
 
 .deal-card {
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:var(--radius);
-  overflow:hidden;
-  transition:.25s;
-  min-width:0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform .22s, border-color .22s;
+  min-width: 0;
+  cursor: pointer;
 }
 
 .deal-card:hover {
-  transform:translateY(-4px);
-  border-color:rgba(184,255,59,.5);
+  transform: translateY(-5px);
+  border-color: rgba(184,255,59,.45);
 }
 
 .deal-image {
-  width:100%;
-  aspect-ratio:16/10;
-  background:#20231e;
-  position:relative;
-  overflow:hidden;
+  height: 205px;
+  position: relative;
+  overflow: hidden;
+  background: #20251c;
 }
 
 .deal-image img {
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .35s;
 }
 
-.image-placeholder {
-  width:100%;
-  height:100%;
-  display:grid;
-  place-items:center;
-  color:var(--lime);
-  font-size:35px;
-  font-weight:800;
-  background:linear-gradient(135deg,#20251c,#101210);
+.deal-card:hover .deal-image img { transform: scale(1.045); }
+
+.deal-image-placeholder {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: var(--lime);
+  font-size: 42px;
+  background: linear-gradient(135deg, #20281a, #101310);
 }
 
-.deal-content {
-  padding:17px;
+.deal-tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: var(--lime);
+  color: #10130b;
+  padding: 7px 11px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: .4px;
 }
 
-.deal-topline {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-  margin-bottom:11px;
-}
+.deal-content { padding: 19px; }
 
 .deal-category {
-  color:var(--lime);
-  font-size:10px;
-  text-transform:uppercase;
-  letter-spacing:1px;
-  font-weight:800;
+  color: var(--lime);
+  text-transform: uppercase;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  margin-bottom: 9px;
 }
 
-.deal-status {
-  color:#b8ff3b;
-  font-size:10px;
-  font-weight:700;
-}
-
-.deal-card h3 {
-  font-family:'Space Grotesk',sans-serif;
-  font-size:19px;
-  line-height:1.25;
-  margin-bottom:7px;
-}
-
-.business-name {
-  color:var(--muted);
-  font-size:11px;
-  margin-bottom:12px;
+.deal-content h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 19px;
+  line-height: 1.25;
+  margin: 0 0 9px;
+  letter-spacing: -.4px;
 }
 
 .deal-description {
-  color:#a9ada5;
-  font-size:12px;
-  line-height:1.65;
-  margin-bottom:15px;
-  display:-webkit-box;
-  -webkit-line-clamp:2;
-  -webkit-box-orient:vertical;
-  overflow:hidden;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  min-height: 40px;
+  margin: 0 0 15px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
+
+.business-name {
+  font-size: 11px;
+  color: #c2c8bd;
+  margin-bottom: 16px;
+}
+
+.deal-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--border);
+  padding-top: 15px;
+}
+
+.price-area { min-width: 0; }
 
 .deal-price {
-  display:flex;
-  align-items:center;
-  gap:9px;
-  margin-bottom:15px;
+  color: var(--lime);
+  font-size: 18px;
+  font-weight: 900;
 }
 
-.price-current {
-  color:var(--lime);
-  font-weight:800;
-  font-size:17px;
+.deal-original {
+  color: #777d74;
+  font-size: 11px;
+  text-decoration: line-through;
+  margin-left: 5px;
 }
 
-.price-old {
-  color:#777;
-  font-size:12px;
-  text-decoration:line-through;
-}
-
-.deal-footer {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  border-top:1px solid var(--border);
-  padding-top:14px;
-}
-
-.expiry {
-  color:#858a80;
-  font-size:10px;
-}
-
-.view-deal {
-  background:var(--lime);
-  color:#070707;
-  border:0;
-  border-radius:9px;
-  padding:10px 13px;
-  font-size:11px;
-  font-weight:800;
+.deal-cta {
+  color: var(--lime);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
 }
 
 /* STATES */
 
 .state-box {
-  grid-column:1/-1;
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:var(--radius);
-  padding:50px 20px;
-  text-align:center;
-}
-
-.state-icon {
-  font-size:34px;
-  margin-bottom:14px;
+  grid-column: 1 / -1;
+  padding: 55px 20px;
+  text-align: center;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  color: var(--muted);
 }
 
 .state-box h3 {
-  font-family:'Space Grotesk',sans-serif;
-  font-size:21px;
-  margin-bottom:8px;
+  color: var(--text);
+  font-family: 'Space Grotesk', sans-serif;
+  margin: 0 0 8px;
 }
 
 .state-box p {
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.6;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
 }
 
-.state-box button {
-  margin-top:18px;
+.spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid #333;
+  border-top-color: var(--lime);
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+  margin: 0 auto 15px;
 }
 
-/* BUSINESS CTA */
+@keyframes spin { to { transform: rotate(360deg); } }
 
-.business-banner {
-  margin:10px 0 65px;
-  padding:35px;
-  border-radius:22px;
-  background:linear-gradient(120deg,#1a2114,#111311);
-  border:1px solid rgba(184,255,59,.2);
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:25px;
+/* PARTNER CTA */
+
+.partner-banner {
+  margin-top: 80px;
+  border: 1px solid rgba(184,255,59,.2);
+  border-radius: 26px;
+  padding: 40px;
+  background:
+    radial-gradient(circle at 90% 20%, rgba(184,255,59,.12), transparent 35%),
+    #111410;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
 }
 
-.business-banner h2 {
-  font-family:'Space Grotesk',sans-serif;
-  font-size:27px;
-  margin-bottom:8px;
+.partner-banner h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 28px;
+  margin: 0 0 10px;
 }
 
-.business-banner h2 span {
-  color:var(--lime);
-}
-
-.business-banner p {
-  color:#a8ada2;
-  font-size:13px;
-  line-height:1.6;
-  max-width:520px;
-}
-
-/* MODAL */
-
-.modal {
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:100;
-  background:rgba(0,0,0,.82);
-  backdrop-filter:blur(8px);
-  padding:20px;
-  overflow-y:auto;
-  align-items:center;
-  justify-content:center;
-}
-
-.modal.open {
-  display:flex;
-}
-
-.modal-card {
-  width:min(560px,100%);
-  background:#111311;
-  border:1px solid var(--border);
-  border-radius:20px;
-  overflow:hidden;
-  position:relative;
-  margin:auto;
-}
-
-.modal-image {
-  width:100%;
-  aspect-ratio:16/9;
-  object-fit:cover;
-  background:#20231e;
-  display:block;
-}
-
-.modal-body {
-  padding:25px;
-}
-
-.modal-body h2 {
-  font-family:'Space Grotesk',sans-serif;
-  font-size:27px;
-  margin:9px 0;
-}
-
-.modal-body p {
-  color:#aeb2aa;
-  font-size:13px;
-  line-height:1.7;
-  white-space:pre-wrap;
-  margin:12px 0;
-}
-
-.modal-close {
-  position:absolute;
-  right:13px;
-  top:13px;
-  width:37px;
-  height:37px;
-  border:0;
-  border-radius:50%;
-  background:#070707;
-  color:white;
-  font-size:22px;
-  z-index:2;
-}
-
-.modal-label {
-  color:var(--lime);
-  font-size:10px;
-  font-weight:800;
-  text-transform:uppercase;
-  letter-spacing:1px;
-}
-
-.modal-terms {
-  border-top:1px solid var(--border);
-  padding-top:14px;
-  margin-top:15px;
+.partner-banner p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0;
+  max-width: 550px;
 }
 
 /* FOOTER */
 
 .footer {
-  border-top:1px solid var(--border);
-  padding:30px 0 100px;
-  color:#777;
-  font-size:11px;
+  border-top: 1px solid var(--border);
+  padding: 35px 0;
+  color: var(--muted);
+  font-size: 12px;
 }
 
 .footer-inner {
-  display:flex;
-  justify-content:space-between;
-  gap:20px;
-  flex-wrap:wrap;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
 }
 
 .footer-links {
-  display:flex;
-  gap:18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
 }
 
-.footer-links a:hover {
-  color:var(--lime);
+.footer-links a:hover { color: var(--lime); }
+
+/* MODAL */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0,0,0,.82);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-backdrop.show { display: flex; }
+
+.modal {
+  background: #111310;
+  border: 1px solid var(--border);
+  border-radius: 23px;
+  width: min(560px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+.modal-image {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  display: block;
+  background: #20251c;
+}
+
+.modal-body { padding: 25px; }
+
+.modal-close {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  border: 0;
+  background: rgba(0,0,0,.7);
+  color: white;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  cursor: pointer;
+  font-size: 20px;
+}
+
+.modal-category {
+  color: var(--lime);
+  font-size: 10px;
+  text-transform: uppercase;
+  font-weight: 900;
+  letter-spacing: 1.4px;
+  margin-bottom: 9px;
+}
+
+.modal h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 27px;
+  margin: 0 0 10px;
+}
+
+.modal-description {
+  color: #b5bbb1;
+  line-height: 1.7;
+  font-size: 13px;
+}
+
+.modal-price {
+  color: var(--lime);
+  font-weight: 900;
+  font-size: 23px;
+  margin: 18px 0;
+}
+
+.modal-info {
+  background: #1a1d18;
+  border-radius: 13px;
+  padding: 15px;
+  margin: 15px 0;
+}
+
+.modal-info h4 {
+  font-size: 12px;
+  margin: 0 0 7px;
+  color: var(--lime);
+}
+
+.modal-info p {
+  font-size: 12px;
+  color: #b7bdb3;
+  line-height: 1.65;
+  margin: 0;
+  white-space: pre-line;
+}
+
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
 }
 
 /* MOBILE NAV */
 
-.mobile-nav {
-  display:none;
+.mobile-bottom {
+  display: none;
 }
 
 /* RESPONSIVE */
 
-@media(max-width:900px) {
-  .deal-grid {
-    grid-template-columns:repeat(2,minmax(0,1fr));
-  }
-
-  .desktop-nav {
-    gap:15px;
-  }
+@media (max-width: 900px) {
+  .deals-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nav-links { gap: 17px; }
 }
 
-@media(max-width:650px) {
-  .container {
-    width:91%;
+@media (max-width: 680px) {
+  .container,
+  .nav-inner,
+  .hero-content {
+    width: min(100% - 32px, var(--max));
   }
 
-  .header-inner {
-    height:65px;
+  .nav { height: 66px; }
+
+  .brand img { width: 120px; max-height: 42px; }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 65px;
+    left: 0;
+    right: 0;
+    padding: 18px 22px 22px;
+    background: #101110;
+    border-bottom: 1px solid var(--border);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
   }
 
-  .desktop-nav {
-    display:none;
+  .nav-links.open { display: flex; }
+
+  .nav-links a {
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
   }
 
-  .brand {
-    font-size:17px;
-  }
+  .nav-actions .account-link { display: none; }
+  .nav-actions .btn { padding: 10px 14px; font-size: 11px; }
+  .menu-toggle { display: block; }
 
-  .header-actions .btn {
-    padding:10px 12px;
-    font-size:11px;
-  }
+  .hero { min-height: 420px; background-position: 58% center; }
 
-  .hero {
-    padding:43px 0 23px;
-  }
+  .hero-content { padding: 65px 0 75px; }
 
   .hero h1 {
-    font-size:43px;
-    letter-spacing:-2px;
+    font-size: clamp(43px, 12vw, 62px);
+    letter-spacing: -2.5px;
   }
 
-  .hero p {
-    font-size:13px;
-  }
+  .hero p { font-size: 14px; max-width: 390px; }
 
-  .search-box {
-    height:53px;
-  }
+  .search-wrap { margin-top: -25px; }
 
-  .section {
-    padding:17px 0 35px;
-  }
+  .search-panel { padding: 9px 11px; gap: 7px; }
+  .search-panel input { font-size: 12px; }
+  .search-panel .btn { padding: 11px 14px; font-size: 11px; }
 
-  .section-heading h2 {
-    font-size:21px;
-  }
+  .main { padding: 48px 0 75px; }
 
-  .deal-grid {
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:11px;
-  }
+  .section-heading h2 { font-size: 25px; }
+  .section-heading p { font-size: 12px; }
+
+  .deals-grid { grid-template-columns: 1fr; gap: 16px; }
 
   .deal-card {
-    border-radius:14px;
+    display: grid;
+    grid-template-columns: 118px minmax(0, 1fr);
+    min-height: 145px;
   }
 
-  .deal-content {
-    padding:11px;
+  .deal-image { height: 100%; min-height: 145px; }
+
+  .deal-tag {
+    top: 8px;
+    left: 8px;
+    font-size: 8px;
+    padding: 6px 8px;
   }
 
-  .deal-card h3 {
-    font-size:14px;
-  }
+  .deal-content { padding: 13px; }
 
-  .business-name {
-    font-size:10px;
-  }
+  .deal-category { font-size: 9px; margin-bottom: 6px; }
+
+  .deal-content h3 { font-size: 15px; margin-bottom: 6px; }
 
   .deal-description {
-    font-size:11px;
+    font-size: 10px;
+    min-height: 30px;
+    margin-bottom: 7px;
   }
 
-  .price-current {
-    font-size:14px;
+  .business-name { font-size: 9px; margin-bottom: 8px; }
+
+  .deal-bottom { padding-top: 9px; gap: 5px; }
+
+  .deal-price { font-size: 15px; }
+  .deal-original { font-size: 9px; margin-left: 2px; }
+  .deal-cta { font-size: 10px; }
+
+  .partner-banner {
+    margin-top: 55px;
+    padding: 25px;
+    align-items: flex-start;
+    flex-direction: column;
   }
 
-  .deal-footer {
-    align-items:flex-start;
-    flex-direction:column;
+  .partner-banner h2 { font-size: 23px; }
+
+  .footer { padding-bottom: 95px; }
+  .footer-inner { flex-direction: column; align-items: flex-start; }
+
+  .mobile-bottom {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 60;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 11px 8px calc(11px + env(safe-area-inset-bottom));
+    background: rgba(13,14,12,.97);
+    border-top: 1px solid var(--border);
+    backdrop-filter: blur(18px);
   }
 
-  .view-deal {
-    width:100%;
+  .mobile-bottom a {
+    color: #969b93;
+    font-size: 10px;
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-width: 55px;
   }
 
-  .business-banner {
-    padding:24px;
-    margin-bottom:35px;
-    flex-direction:column;
-    align-items:flex-start;
-  }
+  .mobile-bottom a span { font-size: 18px; }
+  .mobile-bottom a.active { color: var(--lime); }
 
-  .business-banner h2 {
-    font-size:23px;
-  }
-
-  .footer {
-    padding-bottom:105px;
-  }
-
-  .footer-inner {
-    flex-direction:column;
-  }
-
-  .mobile-nav {
-    display:flex;
-    position:fixed;
-    z-index:60;
-    bottom:0;
-    left:0;
-    width:100%;
-    background:rgba(12,14,11,.97);
-    border-top:1px solid var(--border);
-    padding:11px 5px calc(11px + env(safe-area-inset-bottom));
-    justify-content:space-around;
-    backdrop-filter:blur(15px);
-  }
-
-  .mobile-nav a {
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    gap:4px;
-    color:#858a80;
-    font-size:9px;
-    min-width:55px;
-  }
-
-  .mobile-nav a.active {
-    color:var(--lime);
-  }
-
-  .mobile-nav .nav-icon {
-    font-size:19px;
-  }
-
-  .modal {
-    padding:10px;
-    align-items:flex-end;
-  }
-
-  .modal-card {
-    border-radius:19px 19px 12px 12px;
-  }
+  .modal-backdrop { padding: 10px; }
+  .modal-image { height: 190px; }
+  .modal-body { padding: 19px; }
 }
 
-@media(max-width:360px) {
-  .deal-grid {
-    grid-template-columns:1fr;
-  }
-
-  .deal-footer {
-    flex-direction:row;
-    align-items:center;
-  }
-
-  .view-deal {
-    width:auto;
-  }
+@media (max-width: 360px) {
+  .deal-card { grid-template-columns: 100px minmax(0, 1fr); }
+  .deal-content { padding: 10px; }
+  .deal-content h3 { font-size: 13px; }
+  .deal-description { font-size: 9px; }
 }
 </style>
 </head>
 
 <body>
 
-<header class="header">
-  <div class="container header-inner">
+<!-- NAVIGATION -->
+<header class="nav">
+  <div class="nav-inner">
 
-    <a href="index.html" class="brand">
-      <div class="brand-mark">Z</div>
-      <span>ZEP SWIPE</span>
+    <a href="index.html" class="brand" aria-label="Zep Swipe home">
+      <img src="assets/images/zep-logo.jpeg" alt="Zep Swipe">
     </a>
 
-    <nav class="desktop-nav">
+    <nav class="nav-links" id="navLinks">
       <a href="index.html">Home</a>
-      <a href="deals.html" class="active">Deals</a>
+      <a href="deals.html" class="active">Discover Deals</a>
       <a href="mobility.html">Mobility</a>
-      <a href="account.html" id="desktopAccount">Account</a>
+      <a href="account.html" id="dashboardNav">My Dashboard</a>
     </nav>
 
-    <div class="header-actions">
-      <a href="auth.html" class="btn btn-dark" id="loginButton">Sign in</a>
-      <a href="account.html" class="btn btn-primary" id="accountButton" style="display:none">My account</a>
+    <div class="nav-actions">
+      <a href="account.html" class="account-link" id="accountLink">My Account</a>
+      <a href="auth.html" class="btn btn-primary" id="authButton">Join Zep Swipe</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
     </div>
 
   </div>
 </header>
 
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">DISCOVER. EARN. CONNECT. BUILD.</div>
 
-<main>
+    <h1>Good deals.<br><span>Better discoveries.</span></h1>
 
-  <section class="hero">
-    <div class="container">
+    <p>
+      Discover offers from participating businesses and explore
+      opportunities designed to bring students and businesses closer.
+    </p>
 
-      <div class="hero-content">
-
-        <div class="eyebrow">The Zep Swipe marketplace</div>
-
-        <h1>
-          Discover more.<br>
-          <span>Spend smarter.</span>
-        </h1>
-
-        <p>
-          Explore offers from participating businesses.
-          Discover something new, find value and connect
-          with businesses through Zep Swipe.
-        </p>
-
-      </div>
-
-      <div class="search-area">
-        <div class="search-box">
-          <span class="search-icon">⌕</span>
-          <input
-            type="search"
-            id="searchInput"
-            placeholder="Search deals, businesses and offers..."
-            autocomplete="off"
-          >
-        </div>
-      </div>
-
-      <div class="category-list" id="categoryList">
-        <button class="category active" data-category="all">All deals</button>
-        <button class="category" data-category="food">Food</button>
-        <button class="category" data-category="fashion">Fashion</button>
-        <button class="category" data-category="technology">Technology</button>
-        <button class="category" data-category="lifestyle">Lifestyle</button>
-        <button class="category" data-category="entertainment">Entertainment</button>
-        <button class="category" data-category="services">Services</button>
-        <button class="category" data-category="other">Other</button>
-      </div>
-
+    <div class="hero-actions">
+      <a href="#discover" class="btn btn-primary">Explore deals <span>↗</span></a>
+      <a href="account.html" class="btn btn-secondary" id="heroAccountButton">Get started</a>
     </div>
-  </section>
+  </div>
+</section>
 
+<!-- SEARCH -->
+<div class="container search-wrap">
+  <div class="search-panel">
+    <span class="search-icon">⌕</span>
+    <input
+      type="search"
+      id="searchInput"
+      placeholder="Search deals, brands or categories..."
+      aria-label="Search deals"
+    >
+    <button class="btn btn-primary" id="searchButton">Search</button>
+  </div>
+</div>
 
-  <section class="section">
-    <div class="container">
+<!-- MAIN -->
+<main class="container main" id="discover">
 
-      <div class="section-heading">
-        <div>
-          <h2>Explore deals</h2>
-          <p>Offers published by participating businesses.</p>
-        </div>
-
-        <span class="results-count" id="resultsCount">Loading...</span>
-      </div>
-
-      <div class="deal-grid" id="dealGrid">
-
-        <div class="state-box">
-          <div class="state-icon">◌</div>
-          <h3>Discovering deals...</h3>
-          <p>Loading available offers from Zep Swipe.</p>
-        </div>
-
-      </div>
-
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">THE MARKETPLACE</div>
+      <h2>Discover what's available.</h2>
+      <p>Explore deals from participating businesses.</p>
     </div>
-  </section>
+  </div>
 
+  <div class="category-list" id="categoryList">
+    <button class="category-btn active" data-category="all">All deals</button>
+    <button class="category-btn" data-category="food">Food & Dining</button>
+    <button class="category-btn" data-category="fashion">Fashion</button>
+    <button class="category-btn" data-category="technology">Technology</button>
+    <button class="category-btn" data-category="lifestyle">Lifestyle</button>
+    <button class="category-btn" data-category="services">Services</button>
+    <button class="category-btn" data-category="entertainment">Entertainment</button>
+    <button class="category-btn" data-category="other">Other</button>
+  </div>
 
-  <section class="container">
-    <div class="business-banner" id="businessBanner">
-
-      <div>
-        <h2>Own a business? <span>Get discovered.</span></h2>
-        <p>
-          Connect with the Zep Swipe community.
-          Create your business profile and submit offers
-          for review through the Business Hub.
-        </p>
-      </div>
-
-      <a href="account.html" class="btn btn-primary" id="businessCta">
-        Explore Business Hub →
-      </a>
-
+  <div class="deals-grid" id="dealsGrid">
+    <div class="state-box">
+      <div class="spinner"></div>
+      <h3>Discovering deals</h3>
+      <p>Loading available offers...</p>
     </div>
+  </div>
+
+  <!-- BUSINESS CTA -->
+  <section class="partner-banner" id="businessBanner">
+    <div>
+      <div class="eyebrow">FOR BUSINESSES</div>
+      <h2>Put your business in front of students.</h2>
+      <p>
+        Join Zep Swipe, create your business presence and publish offers
+        for students to discover. Deals are subject to verification and approval.
+      </p>
+    </div>
+    <a href="account.html" class="btn btn-primary" id="businessCta">
+      Explore Business Hub ↗
+    </a>
   </section>
 
 </main>
 
-
+<!-- FOOTER -->
 <footer class="footer">
   <div class="container footer-inner">
-
-    <div>
-      <strong style="color:white">ZEP SWIPE</strong>
-      <p style="margin-top:7px">DISCOVER. EARN. CONNECT. BUILD.</p>
-      <p style="margin-top:7px">© <span id="year"></span> Zukma Network (Pty) Ltd.</p>
-    </div>
-
+    <div>© <span id="year"></span> Zep Swipe. All rights reserved.</div>
     <div class="footer-links">
       <a href="index.html">Home</a>
+      <a href="deals.html">Deals</a>
       <a href="mobility.html">Mobility</a>
       <a href="account.html">Account</a>
-      <a href="auth.html">Sign in</a>
     </div>
-
   </div>
 </footer>
 
-
-<!-- MOBILE NAV -->
-
-<nav class="mobile-nav">
-
+<!-- MOBILE BOTTOM NAV -->
+<nav class="mobile-bottom" aria-label="Mobile navigation">
   <a href="index.html">
-    <span class="nav-icon">⌂</span>
-    <span>Home</span>
+    <span>⌂</span>Home
   </a>
-
   <a href="deals.html" class="active">
-    <span class="nav-icon">◇</span>
-    <span>Deals</span>
+    <span>◇</span>Deals
   </a>
-
   <a href="mobility.html">
-    <span class="nav-icon">↗</span>
-    <span>Mobility</span>
+    <span>↗</span>Mobility
   </a>
-
   <a href="account.html">
-    <span class="nav-icon">◎</span>
-    <span>Account</span>
+    <span>◎</span>Account
   </a>
-
 </nav>
 
-
 <!-- DEAL DETAILS MODAL -->
-
-<div class="modal" id="dealModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-
-  <div class="modal-card">
-
+<div class="modal-backdrop" id="dealModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
     <button class="modal-close" id="modalClose" aria-label="Close">×</button>
-
-    <img id="modalImage" class="modal-image" src="" alt="Deal image" style="display:none">
-
+    <img class="modal-image" id="modalImage" src="" alt="">
     <div class="modal-body">
-
-      <div class="modal-label" id="modalCategory">DEAL</div>
-
-      <h2 id="modalTitle">Deal title</h2>
-
+      <div class="modal-category" id="modalCategory"></div>
+      <h2 id="modalTitle"></h2>
       <div class="business-name" id="modalBusiness"></div>
+      <p class="modal-description" id="modalDescription"></p>
+      <div class="modal-price" id="modalPrice"></div>
 
-      <div class="deal-price" id="modalPrice"></div>
-
-      <p id="modalDescription"></p>
-
-      <div class="modal-terms">
-        <div class="modal-label">Terms and conditions</div>
-        <p id="modalTerms">Please check the terms with the business.</p>
+      <div class="modal-info">
+        <h4>How to redeem</h4>
+        <p id="modalRedemption"></p>
       </div>
 
-      <div class="modal-terms">
-        <div class="modal-label">How to redeem</div>
-        <p id="modalRedemption">Contact the participating business for redemption instructions.</p>
+      <div class="modal-info">
+        <h4>Terms and conditions</h4>
+        <p id="modalTerms"></p>
       </div>
 
-      <p id="modalExpiry" style="font-size:11px"></p>
-
-      <a href="auth.html" class="btn btn-primary" id="modalAction" style="width:100%;margin-top:12px">
-        Sign in to continue
-      </a>
-
+      <div class="modal-actions">
+        <a href="auth.html" class="btn btn-primary" id="modalAction">Join Zep Swipe to explore</a>
+        <button class="btn btn-secondary" id="modalDone">Close</button>
+      </div>
     </div>
   </div>
-
 </div>
 
-
 <script>
-/* =====================================================
-   ZEP SWIPE DEALS DASHBOARD
-   Supabase connection and role-based navigation
-===================================================== */
+/* ==========================================================
+   ZEP SWIPE CONFIGURATION
 
-
-/* 1. SUPABASE CONFIGURATION */
+   Use your Supabase project's PUBLIC anon/publishable key.
+   Never put a service-role key in browser-side code.
+========================================================== */
 
 const SUPABASE_URL = "https://qhwjtdsbkjfdgwevemiv.supabase.co";
+const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
 
-const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFod2p0ZHNia2pmZGd3ZXZlbWl2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg1MTM2ODQsImV4cCI6MjEwNDA4OTY4NH0.BauF1Ef7dDUu3JRFSwl4WX3-8AYnIAcEC0nk58ryJTo";
+const supabaseReady =
+  SUPABASE_URL.startsWith("https://") &&
+  SUPABASE_ANON_KEY !== "YOUR_SUPABASE_ANON_KEY" &&
+  SUPABASE_ANON_KEY.trim().length > 20;
 
-const supabase = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_ANON_KEY
-);
+let supabaseClient = null;
 
+if (supabaseReady && window.supabase) {
+  supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+  );
+}
 
-/* 2. ELEMENTS */
-
-const dealGrid = document.getElementById("dealGrid");
-const searchInput = document.getElementById("searchInput");
-const categoryList = document.getElementById("categoryList");
-const resultsCount = document.getElementById("resultsCount");
-
-const loginButton = document.getElementById("loginButton");
-const accountButton = document.getElementById("accountButton");
-
-const businessCta = document.getElementById("businessCta");
-const businessBanner = document.getElementById("businessBanner");
-
-const dealModal = document.getElementById("dealModal");
-const modalClose = document.getElementById("modalClose");
-
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-
-
-/* 3. APPLICATION STATE */
+/* ==========================================================
+   STATE
+========================================================== */
 
 let allDeals = [];
 let activeCategory = "all";
-let currentRole = "visitor";
 let currentUser = null;
+let currentRole = "guest";
+let profileData = null;
 
+/* ==========================================================
+   ELEMENTS
+========================================================== */
 
-/* 4. SAFE HTML OUTPUT */
+const dealsGrid = document.getElementById("dealsGrid");
+const searchInput = document.getElementById("searchInput");
+const categoryList = document.getElementById("categoryList");
+const dealModal = document.getElementById("dealModal");
+
+/* ==========================================================
+   HELPERS
+========================================================== */
 
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -1085,585 +1021,496 @@ function escapeHTML(value) {
   })[char]);
 }
 
-function formatDate(dateValue) {
-  if (!dateValue) return "Limited availability";
-
-  const date = new Date(dateValue);
-
-  if (Number.isNaN(date.getTime())) {
-    return "Limited availability";
-  }
-
-  return "Until " + date.toLocaleDateString("en-ZA", {
-    day:"numeric",
-    month:"short",
-    year:"numeric"
-  });
+function safeImageURL(value) {
+  if (!value) return "";
+  try {
+    const url = new URL(value, window.location.origin);
+    if (url.protocol === "https:" || url.protocol === "http:") {
+      return url.href;
+    }
+  } catch (error) {}
+  return "";
 }
 
 function formatPrice(value) {
-  if (value === null || value === undefined || value === "") {
-    return "";
-  }
-
+  if (value === null || value === undefined || value === "") return "";
   const number = Number(value);
-
-  if (!Number.isFinite(number)) return "";
-
+  if (!Number.isFinite(number)) return escapeHTML(value);
   return "R" + number.toLocaleString("en-ZA", {
-    minimumFractionDigits:2,
-    maximumFractionDigits:2
+    maximumFractionDigits: 2
   });
 }
 
-
-/* 5. ROLE-BASED NAVIGATION */
-
-async function loadUserRole() {
-
-  try {
-
-    const { data: sessionData, error: sessionError } =
-      await supabase.auth.getSession();
-
-    if (sessionError) throw sessionError;
-
-    currentUser = sessionData.session?.user || null;
-
-    if (!currentUser) {
-      currentRole = "visitor";
-      updateNavigation();
-      return;
-    }
-
-    loginButton.style.display = "none";
-    accountButton.style.display = "inline-flex";
-
-    /*
-      This implementation expects a profiles table
-      with id matching auth.users.id and a role column.
-
-      If your existing profile table uses a different
-      structure, adjust this lookup to match it.
-    */
-
-    const { data: profile, error } = await supabase
-      .from("profiles")
-      .select("role")
-      .eq("id", currentUser.id)
-      .maybeSingle();
-
-    if (error) {
-      console.warn("Profile role could not be loaded:", error.message);
-      currentRole = "member";
-    } else {
-      currentRole = String(profile?.role || "member")
-        .toLowerCase()
-        .trim();
-    }
-
-    updateNavigation();
-
-  } catch (error) {
-
-    console.error("Account lookup failed:", error.message);
-
-    currentRole = "visitor";
-    currentUser = null;
-
-    updateNavigation();
-
-  }
-
+function normaliseRole(role) {
+  return String(role || "")
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, "_");
 }
 
+function isBusinessRole() {
+  return ["business", "business_provider"].includes(currentRole);
+}
 
-function updateNavigation() {
+function isStudentRole() {
+  return ["student", "student_provider", "student-provider"].includes(currentRole);
+}
 
-  const businessRoles = [
-    "business",
-    "business_provider"
-  ];
+function isCustomerRole() {
+  return currentRole === "customer";
+}
 
-  const studentRoles = [
-    "student",
-    "student_provider",
-    "student-provider"
-  ];
+function isAdminRole() {
+  return ["admin", "founder", "super_admin"].includes(currentRole);
+}
 
-  const customerRoles = [
-    "customer"
-  ];
+function setState(title, message, loading = false) {
+  dealsGrid.innerHTML = `
+    <div class="state-box">
+      ${loading ? '<div class="spinner"></div>' : ""}
+      <h3>${escapeHTML(title)}</h3>
+      <p>${escapeHTML(message)}</p>
+    </div>
+  `;
+}
 
-  const adminRoles = [
-    "admin",
-    "founder"
-  ];
+function getCategory(deal) {
+  return String(deal.category || "other").trim().toLowerCase();
+}
 
-  if (currentRole === "visitor") {
+function getBusinessName(deal) {
+  return deal.business_name ||
+         deal.company_name ||
+         "Participating business";
+}
 
-    loginButton.style.display = "inline-flex";
-    accountButton.style.display = "none";
+function getDiscountLabel(deal) {
+  if (deal.discount !== null && deal.discount !== undefined && deal.discount !== "") {
+    const discount = String(deal.discount).trim();
+    return discount.includes("%") ? discount : discount + "% OFF";
+  }
 
-    businessCta.textContent = "Create an account →";
+  const original = Number(deal.original_price);
+  const current = Number(deal.deal_price);
+
+  if (original > 0 && current >= 0 && current < original) {
+    return Math.round((1 - current / original) * 100) + "% OFF";
+  }
+
+  return "SPECIAL OFFER";
+}
+
+function dealIsExpired(deal) {
+  if (!deal.expires_at) return false;
+  const expiry = new Date(deal.expires_at);
+  return !Number.isNaN(expiry.getTime()) && expiry < new Date();
+}
+
+function dealHasStarted(deal) {
+  if (!deal.starts_at) return true;
+  const start = new Date(deal.starts_at);
+  return Number.isNaN(start.getTime()) || start <= new Date();
+}
+
+/* ==========================================================
+   ROLE-AWARE NAVIGATION
+========================================================== */
+
+function updateRoleNavigation() {
+  const authButton = document.getElementById("authButton");
+  const accountLink = document.getElementById("accountLink");
+  const dashboardNav = document.getElementById("dashboardNav");
+  const heroAccountButton = document.getElementById("heroAccountButton");
+  const businessCta = document.getElementById("businessCta");
+  const businessBanner = document.getElementById("businessBanner");
+
+  if (!currentUser) {
+    authButton.textContent = "Join Zep Swipe";
+    authButton.href = "auth.html";
+    accountLink.textContent = "My Account";
+    accountLink.href = "auth.html";
+    dashboardNav.textContent = "Sign in";
+    dashboardNav.href = "auth.html";
+    heroAccountButton.textContent = "Get started";
+    heroAccountButton.href = "auth.html";
+    businessCta.textContent = "Join as a business ↗";
     businessCta.href = "auth.html";
-
     return;
   }
 
-  loginButton.style.display = "none";
-  accountButton.style.display = "inline-flex";
+  authButton.textContent = "My Dashboard";
+  authButton.href = "account.html";
+  accountLink.textContent = "My Dashboard";
+  accountLink.href = "account.html";
+  dashboardNav.textContent = "My Dashboard";
+  dashboardNav.href = "account.html";
+  heroAccountButton.textContent = "Open dashboard";
+  heroAccountButton.href = "account.html";
 
-  if (businessRoles.includes(currentRole)) {
-
-    businessCta.textContent = "Manage your business →";
+  if (isBusinessRole()) {
+    businessCta.textContent = "Manage your business ↗";
     businessCta.href = "account.html";
-
-  } else if (studentRoles.includes(currentRole)) {
-
-    businessCta.textContent = "Explore your account →";
+    businessBanner.querySelector("h2").textContent =
+      "Grow your business with Zep Swipe.";
+    businessBanner.querySelector("p").textContent =
+      "Manage your business presence and submit deals for review through your dashboard.";
+  } else if (isStudentRole()) {
+    businessCta.textContent = "Explore your dashboard ↗";
     businessCta.href = "account.html";
-
-  } else if (customerRoles.includes(currentRole)) {
-
-    businessCta.textContent = "Visit your account →";
+    businessBanner.querySelector("h2").textContent =
+      "Discover more through Zep Swipe.";
+    businessBanner.querySelector("p").textContent =
+      "Explore participating business offers and manage your student marketplace activity.";
+  } else if (isCustomerRole()) {
+    businessCta.textContent = "Open your dashboard ↗";
     businessCta.href = "account.html";
-
-  } else if (adminRoles.includes(currentRole)) {
-
-    businessCta.textContent = "Open Founder Dashboard →";
-    businessCta.href = "founder.html";
-
-  } else {
-
-    businessCta.textContent = "Visit your account →";
+    businessBanner.querySelector("h2").textContent =
+      "Discover businesses and offers.";
+    businessBanner.querySelector("p").textContent =
+      "Explore participating businesses and manage your marketplace activity.";
+  } else if (isAdminRole()) {
+    businessCta.textContent = "Open admin dashboard ↗";
     businessCta.href = "account.html";
-
+    businessBanner.querySelector("h2").textContent =
+      "Manage the Zep Swipe marketplace.";
+    businessBanner.querySelector("p").textContent =
+      "Review marketplace activity and manage your platform through your dashboard.";
   }
-
 }
 
+/* ==========================================================
+   LOAD USER AND PROFILE
+========================================================== */
 
-/* 6. LOAD PUBLISHED DEALS */
-
-async function loadDeals() {
-
-  dealGrid.innerHTML = `
-    <div class="state-box">
-      <div class="state-icon">◌</div>
-      <h3>Loading deals...</h3>
-      <p>Finding available offers.</p>
-    </div>
-  `;
-
-  resultsCount.textContent = "Loading...";
+async function loadUser() {
+  if (!supabaseClient) {
+    updateRoleNavigation();
+    return;
+  }
 
   try {
-
-    const { data, error } = await supabase
-      .from("published_deals")
-      .select("*")
-      .order("approved_at", { ascending:false });
+    const { data, error } = await supabaseClient.auth.getUser();
 
     if (error) throw error;
 
-    allDeals = data || [];
+    currentUser = data?.user || null;
 
-    renderDeals();
+    if (currentUser) {
+      const { data: profile, error: profileError } = await supabaseClient
+        .from("profiles")
+        .select("role")
+        .eq("id", currentUser.id)
+        .maybeSingle();
 
+      if (!profileError && profile) {
+        profileData = profile;
+        currentRole = normaliseRole(profile.role);
+      }
+    }
+
+    updateRoleNavigation();
   } catch (error) {
-
-    console.error("Deals loading error:", error);
-
-    resultsCount.textContent = "Unavailable";
-
-    dealGrid.innerHTML = `
-      <div class="state-box">
-        <div class="state-icon">!</div>
-        <h3>Deals could not load</h3>
-        <p>
-          Please try again. If the problem continues,
-          check your Supabase configuration and
-          published_deals database view.
-        </p>
-        <button class="btn btn-primary" onclick="loadDeals()">
-          Try again
-        </button>
-      </div>
-    `;
-
+    console.error("User/profile loading error:", error);
+    updateRoleNavigation();
   }
-
 }
 
+/* ==========================================================
+   LOAD PUBLISHED DEALS
 
-/* 7. DEAL CATEGORY NORMALISATION */
+   The published_deals view should expose approved deals from
+   verified businesses. This page does not approve deals.
+========================================================== */
 
-function normaliseCategory(category) {
-
-  const value = String(category || "other")
-    .toLowerCase()
-    .trim();
-
-  const allowed = [
-    "food",
-    "fashion",
-    "technology",
-    "lifestyle",
-    "entertainment",
-    "services"
-  ];
-
-  return allowed.includes(value) ? value : "other";
-
-}
-
-
-/* 8. SEARCH AND FILTER */
-
-function renderDeals() {
-
-  const search = searchInput.value
-    .toLowerCase()
-    .trim();
-
-  const filtered = allDeals.filter(deal => {
-
-    const category = normaliseCategory(deal.category);
-
-    const matchesCategory =
-      activeCategory === "all" ||
-      category === activeCategory;
-
-    const searchable = [
-      deal.title,
-      deal.description,
-      deal.category,
-      deal.business_name,
-      deal.business_id
-    ].join(" ").toLowerCase();
-
-    const matchesSearch =
-      !search || searchable.includes(search);
-
-    return matchesCategory && matchesSearch;
-
-  });
-
-  resultsCount.textContent =
-    filtered.length + (filtered.length === 1 ? " deal" : " deals");
-
-  if (!filtered.length) {
-
-    dealGrid.innerHTML = `
-      <div class="state-box">
-        <div class="state-icon">◇</div>
-        <h3>No deals found</h3>
-        <p>
-          There are no published offers matching your search.
-          Check back as more businesses join Zep Swipe.
-        </p>
-        <button class="btn btn-dark" onclick="resetFilters()">
-          Clear filters
-        </button>
-      </div>
-    `;
-
+async function loadDeals() {
+  if (!supabaseClient) {
+    setState(
+      "Connect your marketplace",
+      "Add your Supabase public anon/publishable key in this file to load published deals."
+    );
     return;
   }
 
-  dealGrid.innerHTML = filtered.map(deal => {
+  setState("Discovering deals", "Loading approved offers...", true);
 
-    const category = normaliseCategory(deal.category);
+  try {
+    const { data, error } = await supabaseClient
+      .from("published_deals")
+      .select("*")
+      .order("created_at", { ascending: false });
 
-    const title = escapeHTML(deal.title || "Untitled deal");
+    if (error) throw error;
 
-    const description = escapeHTML(
-      deal.description || "Discover this offer from a participating business."
+    const now = new Date();
+
+    allDeals = (data || []).filter(deal => {
+      return !dealIsExpired(deal) && dealHasStarted(deal);
+    });
+
+    if (!allDeals.length) {
+      setState(
+        "No deals available yet",
+        "New offers from participating businesses will appear here once approved."
+      );
+      return;
+    }
+
+    renderDeals();
+  } catch (error) {
+    console.error("Deals loading error:", error);
+    setState(
+      "Deals could not load",
+      "Please refresh the page. If the problem continues, check your published_deals view and Supabase permissions."
     );
+  }
+}
 
-    const businessName = escapeHTML(
-      deal.business_name || "Verified Zep Swipe business"
+/* ==========================================================
+   RENDER DEALS
+========================================================== */
+
+function renderDeals() {
+  const searchTerm = searchInput.value.trim().toLowerCase();
+
+  const filtered = allDeals.filter(deal => {
+    const category = getCategory(deal);
+
+    const categoryMatch =
+      activeCategory === "all" ||
+      category === activeCategory ||
+      (activeCategory === "other" &&
+        !["food", "fashion", "technology", "lifestyle", "services", "entertainment"].includes(category));
+
+    const searchText = [
+      deal.title,
+      deal.description,
+      deal.category,
+      getBusinessName(deal)
+    ].join(" ").toLowerCase();
+
+    const searchMatch = !searchTerm || searchText.includes(searchTerm);
+
+    return categoryMatch && searchMatch;
+  });
+
+  if (!filtered.length) {
+    setState(
+      "No matching deals found",
+      "Try another search or select a different category."
     );
+    return;
+  }
 
-    const image = String(deal.image_url || "");
-
-    const safeImage = /^https?:\/\//i.test(image)
-      ? escapeHTML(image)
-      : "";
-
-    const discount = escapeHTML(deal.discount || "");
+  dealsGrid.innerHTML = filtered.map(deal => {
+    const image = safeImageURL(deal.image_url);
+    const imageHTML = image
+      ? `<img src="${escapeHTML(image)}" alt="${escapeHTML(deal.title)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+         <div class="deal-image-placeholder" style="display:none">◇</div>`
+      : `<div class="deal-image-placeholder">◇</div>`;
 
     const price = formatPrice(deal.deal_price);
-    const oldPrice = formatPrice(deal.original_price);
-
-    const priceHTML = price
-      ? `
-        <div class="deal-price">
-          <span class="price-current">${escapeHTML(price)}</span>
-          ${oldPrice ? `<span class="price-old">${escapeHTML(oldPrice)}</span>` : ""}
-        </div>
-      `
-      : discount
-        ? `<div class="deal-price"><span class="price-current">${discount}</span></div>`
-        : "";
-
-    const imageHTML = safeImage
-      ? `<img src="${safeImage}" alt="${title}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
-         <div class="image-placeholder" style="display:none">Z</div>`
-      : `<div class="image-placeholder">Z</div>`;
+    const original = formatPrice(deal.original_price);
+    const category = escapeHTML(deal.category || "Special offer");
+    const business = escapeHTML(getBusinessName(deal));
+    const title = escapeHTML(deal.title || "Special offer");
+    const description = escapeHTML(deal.description || "Discover this offer from a participating business.");
+    const discount = escapeHTML(getDiscountLabel(deal));
 
     return `
-      <article class="deal-card">
-
+      <article class="deal-card" data-id="${escapeHTML(deal.id)}" tabindex="0" role="button" aria-label="View ${title}">
         <div class="deal-image">
           ${imageHTML}
+          <span class="deal-tag">${discount}</span>
         </div>
-
         <div class="deal-content">
-
-          <div class="deal-topline">
-            <span class="deal-category">${escapeHTML(category)}</span>
-            <span class="deal-status">● Approved</span>
-          </div>
-
+          <div class="deal-category">${category}</div>
           <h3>${title}</h3>
-
-          <div class="business-name">${businessName}</div>
-
           <p class="deal-description">${description}</p>
-
-          ${priceHTML}
-
-          <div class="deal-footer">
-            <span class="expiry">${escapeHTML(formatDate(deal.expires_at))}</span>
-
-            <button
-              class="view-deal"
-              onclick="openDeal('${escapeHTML(deal.id)}')"
-            >
-              View deal →
-            </button>
+          <div class="business-name">By ${business}</div>
+          <div class="deal-bottom">
+            <div class="price-area">
+              ${price ? `<span class="deal-price">${price}</span>` : ""}
+              ${original ? `<span class="deal-original">${original}</span>` : ""}
+            </div>
+            <span class="deal-cta">View deal ↗</span>
           </div>
-
         </div>
-
       </article>
     `;
-
   }).join("");
 
+  dealsGrid.querySelectorAll(".deal-card").forEach(card => {
+    const open = () => openDeal(card.dataset.id);
+    card.addEventListener("click", open);
+    card.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        open();
+      }
+    });
+  });
 }
 
+/* ==========================================================
+   OPEN DEAL DETAILS
+========================================================== */
 
-/* 9. CATEGORY BUTTONS */
-
-categoryList.addEventListener("click", event => {
-
-  const button = event.target.closest("[data-category]");
-
-  if (!button) return;
-
-  activeCategory = button.dataset.category;
-
-  document.querySelectorAll(".category").forEach(item => {
-    item.classList.toggle("active", item === button);
-  });
-
-  renderDeals();
-
-});
-
-
-/* 10. SEARCH INPUT */
-
-searchInput.addEventListener("input", renderDeals);
-
-
-function resetFilters() {
-
-  searchInput.value = "";
-
-  activeCategory = "all";
-
-  document.querySelectorAll(".category").forEach(button => {
-    button.classList.toggle(
-      "active",
-      button.dataset.category === "all"
-    );
-  });
-
-  renderDeals();
-
-}
-
-
-/* 11. OPEN DEAL DETAILS */
-
-function openDeal(dealId) {
-
-  const deal = allDeals.find(item => item.id === dealId);
-
+function openDeal(id) {
+  const deal = allDeals.find(item => String(item.id) === String(id));
   if (!deal) return;
 
+  const image = safeImageURL(deal.image_url);
+
+  const modalImage = document.getElementById("modalImage");
+  modalImage.src = image || "";
+  modalImage.style.display = image ? "block" : "none";
+  modalImage.alt = deal.title || "Deal image";
+
   document.getElementById("modalCategory").textContent =
-    normaliseCategory(deal.category).toUpperCase();
+    deal.category || "Special offer";
 
   document.getElementById("modalTitle").textContent =
-    deal.title || "Deal";
+    deal.title || "Special offer";
 
   document.getElementById("modalBusiness").textContent =
-    deal.business_name || "Verified Zep Swipe business";
+    "By " + getBusinessName(deal);
 
   document.getElementById("modalDescription").textContent =
-    deal.description || "Contact the business for more information.";
+    deal.description || "Discover this offer from a participating business.";
 
-  document.getElementById("modalTerms").textContent =
-    deal.terms || "Please confirm any conditions with the participating business.";
+  const price = formatPrice(deal.deal_price);
+  const original = formatPrice(deal.original_price);
+
+  document.getElementById("modalPrice").textContent =
+    [price, original ? "Regular price: " + original : ""]
+      .filter(Boolean).join("  ·  ");
 
   document.getElementById("modalRedemption").textContent =
     deal.redemption_instructions ||
     "Contact the participating business for redemption instructions.";
 
-  document.getElementById("modalExpiry").textContent =
-    deal.expires_at ? formatDate(deal.expires_at) : "";
-
-  const modalPrice = document.getElementById("modalPrice");
-
-  const currentPrice = formatPrice(deal.deal_price);
-  const originalPrice = formatPrice(deal.original_price);
-
-  modalPrice.innerHTML = "";
-
-  if (currentPrice) {
-
-    modalPrice.innerHTML = `
-      <span class="price-current">${escapeHTML(currentPrice)}</span>
-      ${originalPrice ? `<span class="price-old">${escapeHTML(originalPrice)}</span>` : ""}
-    `;
-
-  } else if (deal.discount) {
-
-    modalPrice.textContent = deal.discount;
-
-  }
-
-  const modalImage = document.getElementById("modalImage");
-
-  if (deal.image_url && /^https?:\/\//i.test(deal.image_url)) {
-
-    modalImage.src = deal.image_url;
-    modalImage.alt = deal.title || "Deal image";
-    modalImage.style.display = "block";
-
-  } else {
-
-    modalImage.removeAttribute("src");
-    modalImage.style.display = "none";
-
-  }
+  document.getElementById("modalTerms").textContent =
+    deal.terms || "Please confirm offer availability and conditions with the business.";
 
   const modalAction = document.getElementById("modalAction");
 
   if (currentUser) {
-
-    modalAction.textContent = "View my account";
+    modalAction.textContent = "Go to my dashboard";
     modalAction.href = "account.html";
-
   } else {
-
-    modalAction.textContent = "Sign in to continue";
+    modalAction.textContent = "Join Zep Swipe to explore";
     modalAction.href = "auth.html";
-
   }
 
-  dealModal.classList.add("open");
+  dealModal.classList.add("show");
   document.body.style.overflow = "hidden";
-
 }
 
-
-function closeDeal() {
-
-  dealModal.classList.remove("open");
+function closeModal() {
+  dealModal.classList.remove("show");
   document.body.style.overflow = "";
-
 }
 
-modalClose.addEventListener("click", closeDeal);
+/* ==========================================================
+   CATEGORY FILTERS AND SEARCH
+========================================================== */
+
+categoryList.addEventListener("click", event => {
+  const button = event.target.closest(".category-btn");
+  if (!button) return;
+
+  categoryList.querySelectorAll(".category-btn").forEach(item => {
+    item.classList.remove("active");
+  });
+
+  button.classList.add("active");
+  activeCategory = button.dataset.category;
+  renderDeals();
+});
+
+searchInput.addEventListener("input", renderDeals);
+
+document.getElementById("searchButton").addEventListener("click", renderDeals);
+
+document.getElementById("modalClose").addEventListener("click", closeModal);
+document.getElementById("modalDone").addEventListener("click", closeModal);
 
 dealModal.addEventListener("click", event => {
-
-  if (event.target === dealModal) {
-    closeDeal();
-  }
-
+  if (event.target === dealModal) closeModal();
 });
 
 document.addEventListener("keydown", event => {
-
-  if (event.key === "Escape") {
-    closeDeal();
-  }
-
+  if (event.key === "Escape") closeModal();
 });
 
+/* ==========================================================
+   MOBILE MENU
+========================================================== */
 
-/* 12. REALTIME DEAL UPDATES */
+document.getElementById("menuToggle").addEventListener("click", () => {
+  document.getElementById("navLinks").classList.toggle("open");
+});
 
-function subscribeToDealUpdates() {
+/* ==========================================================
+   SUPABASE REALTIME
 
-  supabase
-    .channel("zep-public-deals")
+   Optional: enable Realtime for the deals table in Supabase.
+   Initial page loading does not depend on Realtime.
+========================================================== */
+
+function subscribeToDeals() {
+  if (!supabaseClient) return;
+
+  supabaseClient
+    .channel("zep-published-deals")
     .on(
       "postgres_changes",
       {
-        event:"*",
-        schema:"public",
-        table:"deals"
+        event: "*",
+        schema: "public",
+        table: "deals"
       },
-      () => {
-        loadDeals();
-      }
+      () => loadDeals()
     )
     .subscribe();
-
 }
 
+/* ==========================================================
+   START
+========================================================== */
 
-/* 13. AUTHENTICATION CHANGES */
+async function initialisePage() {
+  document.getElementById("year").textContent = new Date().getFullYear();
 
-supabase.auth.onAuthStateChange((event, session) => {
-
-  if (event === "SIGNED_IN" || event === "SIGNED_OUT") {
-
-    setTimeout(async () => {
-
-      currentUser = session?.user || null;
-
-      await loadUserRole();
-
-    }, 0);
-
-  }
-
-});
-
-
-/* 14. START APPLICATION */
-
-async function startDealsDashboard() {
-
-  await loadUserRole();
-
+  await loadUser();
   await loadDeals();
+  subscribeToDeals();
 
-  subscribeToDealUpdates();
+  if (supabaseClient) {
+    supabaseClient.auth.onAuthStateChange(async (event, session) => {
+      currentUser = session?.user || null;
+      currentRole = "guest";
+      profileData = null;
 
+      if (currentUser) {
+        const { data: profile } = await supabaseClient
+          .from("profiles")
+          .select("role")
+          .eq("id", currentUser.id)
+          .maybeSingle();
+
+        if (profile) {
+          profileData = profile;
+          currentRole = normaliseRole(profile.role);
+        }
+      }
+
+      updateRoleNavigation();
+    });
+  }
 }
 
-startDealsDashboard();
-
+initialisePage();
 </script>
 
 </body>
