@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -93,7 +94,6 @@ img{max-width:100%}
 .task-copy{flex:1;min-width:0}
 .task-copy b{font-size:12px;display:block}
 .task-copy span{font-size:10px;color:var(--muted)}
-.task-arrow{color:var(--lime);font-size:18px}
 .progress-track{height:7px;background:#2a3025;border-radius:20px;overflow:hidden}
 .progress-fill{height:100%;background:var(--lime);border-radius:20px}
 .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
@@ -152,8 +152,7 @@ footer{text-align:center;color:#697263;font-size:11px;padding:25px 0}
  .welcome-right{gap:7px;flex-direction:column-reverse;align-items:flex-end}
  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
  .stat{padding:13px}.stat strong{font-size:21px}
- .grid2{grid-template-columns:1fr 1fr}
- .grid3{grid-template-columns:1fr 1fr}
+ .grid2,.grid3{grid-template-columns:1fr 1fr}
  .panel{padding:16px}
  .form-grid{grid-template-columns:1fr}
  .field.full{grid-column:auto}
@@ -218,7 +217,7 @@ footer{text-align:center;color:#697263;font-size:11px;padding:25px 0}
     <button class="navbtn business-only" data-section="growth"><span class="navicon">↗</span> Business Growth</button>
     <div class="side-label">ACCOUNT</div>
     <button class="navbtn" data-section="profile"><span class="navicon">◉</span> My Profile</button>
-    <button class="navbtn" data-section="verification"><span class="navicon">✓</span> Verification</button>
+    <button class="navbtn document-verification-only" data-section="verification"><span class="navicon">✓</span> Verification</button>
     <button class="navbtn" data-section="mobility"><span class="navicon">➜</span> Mobility Rewards</button>
     <div class="sidebar-bottom"><p class="small">DISCOVER. EARN. CONNECT. BUILD.</p></div>
    </aside>
@@ -331,7 +330,7 @@ footer{text-align:center;color:#697263;font-size:11px;padding:25px 0}
      <div class="panel">
       <h2>Customer card verification</h2>
       <p class="muted">Verify your payment card before posting a job on Zep Swipe.</p>
-      <div class="notice warning">A R1 card preauthorisation is a temporary authorisation hold, not a R1 job-posting fee. Paystack must have preauthorisation enabled for your South African account. The backend must confirm the authorisation and release the hold before this dashboard shows verified.</div>
+      <div class="notice warning">The R1 authorisation is intended as a temporary card authorisation, not a job-posting fee. It must only be used if Paystack confirms that your merchant account supports the required authorisation and release process.</div>
       <div id="cardVerificationStatus" class="notice">Checking card verification...</div>
       <button class="btn" type="button" id="verifyCardBtn">Verify card with R1 authorisation</button>
       <p class="small">Zep Swipe does not collect or store your card number or CVV. Card details are entered only on Paystack's secure checkout page.</p>
@@ -352,7 +351,7 @@ footer{text-align:center;color:#697263;font-size:11px;padding:25px 0}
         <div class="field"><label>Deadline</label><input id="jobDeadline" type="date"></div>
         <div class="field"><label>Work type</label><select id="jobWorkType"><option value="once-off">Once-off</option><option value="part-time">Part-time</option><option value="temporary">Temporary</option><option value="remote">Remote</option><option value="ongoing">Ongoing</option></select></div>
        </div>
-       <div class="notice warning">Job posting is only enabled after the backend confirms your R1 card authorisation has been completed and released.</div>
+       <div class="notice warning">Job posting is only enabled after the backend confirms your card authorisation has been completed and released.</div>
        <button class="btn" id="postJobBtn" disabled>Verify card to post job</button>
       </form>
       <div id="jobMessage"></div>
@@ -437,7 +436,8 @@ footer{text-align:center;color:#697263;font-size:11px;padding:25px 0}
      </div>
     </section>
 
-    <section class="section" id="section-verification">
+    <!-- DOCUMENT VERIFICATION IS ONLY FOR STUDENTS AND BUSINESSES -->
+    <section class="section document-verification-only" id="section-verification">
      <div class="panel">
       <h2>Account verification</h2>
       <p class="muted">Build trust by verifying your student or business account.</p>
@@ -498,14 +498,14 @@ footer{text-align:center;color:#697263;font-size:11px;padding:25px 0}
    ZEP SWIPE ACCOUNT DASHBOARD
 
    SECURITY:
-   - Supabase public anon/publishable key ONLY in this file.
-   - Never put service_role or Paystack secret keys here.
-   - Paystack card and service payment operations run server-side.
-   - Database policies/triggers must enforce card verification.
+   - Use your Supabase public anon/publishable key only.
+   - Never put the service_role key or Paystack secret key here.
+   - Card and payment operations must run server-side.
+   - Database policies must independently enforce permissions.
 ========================================================== */
 
 const SUPABASE_URL = "https://qhwjtdsbkjfdgwevemiv.supabase.co";
-const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFod2p0ZHNia2pmZGd3ZXZlbWl2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg1MTM2ODQsImV4cCI6MjEwNDA4OTY4NH0.BauF1Ef7dDUu3JRFSwl4WX3-8AYnIAcEC0nk58ryJTo";
+const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
 
 const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 
@@ -520,7 +520,6 @@ let latestVerification = null;
 let customerCardVerified = false;
 let customerCardStatus = "unknown";
 
-/* Helpers */
 function esc(v){
  return String(v ?? "").replace(/[&<>"']/g,c=>({
   "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
@@ -553,12 +552,14 @@ function isVerified(){
 }
 function verificationLabel(){
  if(role==="admin")return "Admin";
+ if(role==="customer")return customerCardVerified?"Card verified":"Card not verified";
  if(isVerified())return "Verified";
  const s=String(profile.verification_status||latestVerification?.status||"").toLowerCase();
  if(s==="rejected")return "Rejected";
  if(s==="pending")return "Pending";
  return "Not verified";
 }
+
 function openSection(name){
  const target=$("section-"+name);
  if(!target || target.classList.contains("hidden"))return;
@@ -585,6 +586,12 @@ function showRoleElements(){
  document.querySelectorAll(".student-only").forEach(e=>e.classList.toggle("hidden",role!=="student"));
  document.querySelectorAll(".customer-only").forEach(e=>e.classList.toggle("hidden",role!=="customer"));
  document.querySelectorAll(".business-only").forEach(e=>e.classList.toggle("hidden",role!=="business"));
+
+ // Customers use payment-card verification, not document verification.
+ document.querySelectorAll(".document-verification-only").forEach(e=>{
+  e.classList.toggle("hidden",!["student","business"].includes(role));
+ });
+
  document.querySelectorAll(".student-option").forEach(e=>e.hidden=role!=="student");
  document.querySelectorAll(".business-option").forEach(e=>e.hidden=role!=="business");
 }
@@ -592,12 +599,12 @@ function showRoleElements(){
 /* ==========================================================
    CUSTOMER R1 CARD AUTHORISATION
 
-   Expected Edge Function:
+   Required Supabase Edge Function:
    customer-card-verification
 
-   Request:
+   Supported requests:
    { action: "initialize" }
-   { action: "status", reference: "..." }
+   { action: "status" }
 
    Initialize response:
    { authorization_url: "https://checkout.paystack.com/..." }
@@ -605,10 +612,19 @@ function showRoleElements(){
    Status response:
    { verified: true, status: "verified" }
 
-   The Edge Function must authenticate the caller, create a
-   Paystack ZAR 100 preauthorisation, verify the Paystack
-   result server-side, release the hold, and persist the
-   verified status. Never trust browser-supplied status.
+   The Edge Function must:
+   - Authenticate the current user.
+   - Use the authenticated user's email and ID.
+   - Create the correct Paystack transaction/authorisation.
+   - Verify the Paystack result server-side.
+   - Confirm the hold has been released/voided where supported.
+   - Save the verified status server-side.
+   - Never accept a browser-supplied verified=true value.
+
+   IMPORTANT:
+   A normal successful Paystack charge is not proof that a
+   preauthorisation hold was released. Confirm the exact supported
+   Paystack flow for your merchant account before enabling this.
 ========================================================== */
 
 function renderCardVerification(){
@@ -620,7 +636,7 @@ function renderCardVerification(){
 
  if(customerCardVerified){
   box.className="notice success";
-  box.textContent="Your card verification is complete. The R1 authorisation has been processed by the payment backend. You can post a job.";
+  box.textContent="Your card verification is complete. The payment backend has confirmed the required authorisation process. You can post a job.";
   gate.className="notice success";
   gate.textContent="Card verification complete. You can post your job.";
   button.textContent="Card verified";
@@ -630,12 +646,14 @@ function renderCardVerification(){
  }else{
   box.className="notice warning";
   box.textContent=customerCardStatus==="pending"
-   ?"Your card verification is pending. Complete the Paystack process and refresh this status."
-   :"Your card has not been verified. Complete the R1 Paystack authorisation before posting a job.";
+   ?"Your card verification is pending. Complete the Paystack process and check your status again."
+   :customerCardStatus==="unavailable"
+   ?"Card verification is temporarily unavailable. Please try again later."
+   :"Your card has not been verified. Complete the required Paystack card authorisation before posting a job.";
   gate.className="notice warning";
-  gate.textContent="You must complete R1 card verification before you can post a job.";
+  gate.textContent="You must complete card verification before you can post a job.";
   button.textContent="Verify card with R1 authorisation";
-  button.disabled=false;
+  button.disabled=customerCardStatus==="checking";
   postButton.disabled=true;
   postButton.textContent="Verify card to post job";
  }
@@ -660,7 +678,7 @@ async function refreshCardVerification(){
   customerCardVerified=false;
   customerCardStatus="unavailable";
   renderCardVerification();
-  notify("cardVerificationStatus","Card verification status could not be confirmed: "+e.message,"error");
+  notify("cardVerificationStatus","Card verification status could not be confirmed. "+e.message,"error");
  }
 }
 
@@ -688,8 +706,6 @@ $("verifyCardBtn").addEventListener("click",async()=>{
  }
 });
 
-/* If Paystack returns a reference in the URL, ask the backend
-   to verify it. The browser never confirms payment itself. */
 async function checkCardReturn(){
  if(role!=="customer")return;
  const params=new URLSearchParams(window.location.search);
@@ -707,15 +723,14 @@ async function checkCardReturn(){
   renderCardVerification();
 
   if(customerCardVerified){
-   notify("cardVerificationStatus","Your card has been verified. You can now post a job.","success");
+   notify("cardVerificationStatus","Your card verification has been confirmed by the payment backend. You can now post a job.","success");
   }else{
-   notify("cardVerificationStatus","Paystack returned you to Zep Swipe, but the backend has not confirmed completed card verification yet. Please check again shortly.","warning");
+   notify("cardVerificationStatus","Paystack returned you to Zep Swipe, but verification has not yet been confirmed by the backend.","warning");
   }
  }catch(e){
   notify("cardVerificationStatus","Could not confirm the Paystack result: "+e.message,"error");
  }
 
- /* Remove payment reference from the address bar. */
  window.history.replaceState({},document.title,window.location.pathname);
 }
 
@@ -759,16 +774,6 @@ function renderProfile(){
  renderVerificationGuidance();
 }
 
-/*
- * Publication rules:
- * - Users may submit service/deal drafts while unverified.
- * - Every new service/deal is inserted as pending.
- * - Only administrator-approved listings should be public.
- * - Students must be verified before applying for jobs.
- *
- * is_verified must be changed by a trusted administrator process,
- * never by this browser page.
- */
 function renderVerificationGuidance(){
  const verified=isVerified();
 
@@ -928,6 +933,7 @@ $("uploadAvatarBtn").addEventListener("click",async()=>{
 $("serviceForm").addEventListener("submit",async e=>{
  e.preventDefault();
  try{
+  if(role!=="student")throw new Error("Only student accounts can list services.");
   const file=$("serviceImage").files[0];
   let image=null;
   if(file){
@@ -972,13 +978,13 @@ async function loadServices(){
   </div>`).join("");
 }
 
-/* Customer job posts: server status is checked again before insert.
-   A database trigger/RLS policy must independently enforce this. */
+/* Customer job posts */
 $("jobForm").addEventListener("submit",async e=>{
  e.preventDefault();
  try{
   if(role!=="customer")throw new Error("Only customer accounts can post jobs.");
 
+  // Recheck with the backend immediately before job submission.
   const {data:cardData,error:cardError}=await db.functions.invoke("customer-card-verification",{
    body:{action:"status"}
   });
@@ -989,19 +995,21 @@ $("jobForm").addEventListener("submit",async e=>{
   renderCardVerification();
 
   if(!customerCardVerified){
-   throw new Error("Your R1 card verification has not been confirmed. Complete card verification before posting.");
+   throw new Error("Your card verification has not been confirmed. Complete card verification before posting.");
   }
 
   const budget=Number($("jobBudget").value);
   if(!Number.isFinite(budget)||budget<=0)throw new Error("Enter a valid job budget.");
 
   const row={
-   created_by:user.id,customer_id:user.id,
+   created_by:user.id,
+   customer_id:user.id,
    title:$("jobTitle").value.trim(),
    description:$("jobDescription").value.trim(),
    category:$("jobCategory").value,
    location:$("jobLocation").value.trim(),
-   budget,compensation:budget,
+   budget,
+   compensation:budget,
    budget_type:$("jobBudgetType").value,
    compensation_type:$("jobBudgetType").value,
    deadline:$("jobDeadline").value||null,
@@ -1034,6 +1042,7 @@ async function loadCustomerJobs(){
    <div id="applications-${j.id}"></div>
   </div>`).join("");
 }
+
 async function viewApplications(jobId){
  const box=$("applications-"+jobId);
  if(!box)return;
@@ -1087,6 +1096,7 @@ async function loadJobs(){
   </div>`).join("");
 }
 async function applyForJob(jobId){
+ if(role!=="student"){alert("Only student accounts can apply for jobs.");return;}
  const {data:current,error:profileError}=await db.from("profiles").select("is_verified").eq("id",user.id).single();
  if(profileError){alert("Could not confirm your verification status. Please try again.");return;}
  if(current?.is_verified!==true){
@@ -1123,6 +1133,7 @@ async function loadApplications(){
 $("dealForm").addEventListener("submit",async e=>{
  e.preventDefault();
  try{
+  if(role!=="business")throw new Error("Only business accounts can publish deals.");
   const businessId=await requireBusinessId();
   const type=$("dealType").value;
   const coupon=$("couponCode").value.trim()||null;
@@ -1158,7 +1169,7 @@ $("dealForm").addEventListener("submit",async e=>{
   notify("dealMessage","Your deal has been submitted as pending. It will not be publicly listed until the required account and deal approvals are complete.","success");
   await loadDeals();
   await loadOverviewData();
- }catch(e){notify("dealMessage","Could not submit your deal: "+e.message+". Check the business profile, table columns and storage policies.","error");}
+ }catch(e){notify("dealMessage","Could not submit deal: "+e.message+". Check the business profile, table columns and storage policies.","error");}
 });
 
 async function loadDeals(){
@@ -1206,8 +1217,10 @@ $("subscribeBtn").addEventListener("click",()=>{
  notify("subscriptionMessage","Subscription checkout must be connected to your secure Paystack backend. This page does not collect card details.","warning");
 });
 
-/* Verification */
+/* Document verification: students and businesses only */
 async function loadVerification(){
+ if(!["student","business"].includes(role))return;
+
  const box=$("verificationStatus");
  const {data,error}=await db.from("account_verifications").select("*")
   .eq("user_id",user.id).order("created_at",{ascending:false}).limit(1);
@@ -1245,6 +1258,10 @@ async function loadVerification(){
 $("verificationForm").addEventListener("submit",async e=>{
  e.preventDefault();
  try{
+  if(!["student","business"].includes(role)){
+   throw new Error("Document verification is only available to student and business accounts.");
+  }
+
   if(isVerified()){
    notify("verificationMessage","Your account is already verified.","success");
    return;
@@ -1254,6 +1271,9 @@ $("verificationForm").addEventListener("submit",async e=>{
   const type=$("verificationType").value;
   if(!file||!type)throw new Error("Choose a document and document type.");
   if(file.size>10*1024*1024)throw new Error("Your document must be smaller than 10 MB.");
+
+  if(role==="student"&&type!=="student_id")throw new Error("Students must submit a student ID document.");
+  if(role==="business"&&!["business_registration","business_document"].includes(type))throw new Error("Businesses must submit a business document.");
 
   const allowed=["image/jpeg","image/png","image/webp","application/pdf"];
   if(!allowed.includes(file.type))throw new Error("Upload a JPG, PNG, WEBP or PDF document.");
@@ -1340,17 +1360,10 @@ window.loadDiscoveryServices=loadDiscoveryServices;
    Expected response:
    { authorization_url: "https://checkout.paystack.com/..." }
 
-   Backend responsibilities:
-   - Authenticate the customer.
-   - Fetch the service and authoritative price from Supabase.
-   - Confirm service is approved/published.
-   - Confirm customer is not paying for their own service.
-   - Create the Paystack transaction.
-   - Configure the split so Zep Swipe receives 10% and the
-     student's Paystack subaccount receives 90%.
-   - Verify the transaction with Paystack.
-   - Record the successful payment from a verified webhook.
-   - Never accept a browser-supplied amount or commission.
+   The backend must fetch the real service price, confirm the
+   listing is published, prevent self-purchase, create the
+   transaction and verify payment through Paystack/webhooks.
+   Never accept a browser-supplied amount or commission.
 ========================================================== */
 
 async function payForStudentService(serviceId){
@@ -1423,7 +1436,7 @@ async function loadOverviewData(){
 
 /* Initialise */
 async function initialise(){
- if(!SUPABASE_ANON_KEY || /YOUR_|PASTE_|AMON_KEY/i.test(SUPABASE_ANON_KEY)){
+ if(!SUPABASE_ANON_KEY || /YOUR_|PASTE_/i.test(SUPABASE_ANON_KEY)){
   $("loading").innerHTML='<div class="notice warning">Add your Supabase public anon/publishable key in the configuration before using this dashboard.</div>';
   return;
  }
@@ -1459,7 +1472,9 @@ async function initialise(){
   await checkCardReturn();
  }
 
- await loadVerification();
+ if(["student","business"].includes(role)){
+  await loadVerification();
+ }
 
  if(role==="student"){
   await Promise.all([loadServices(),loadApplications()]);
