@@ -1,1566 +1,1873 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#070707">
-<title>Founder Operations Centre | Zep Swipe</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080a08">
+  <title>Founder HQ | Zep Swipe</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-<style>
-:root{
-  --bg:#070707;
-  --sidebar:#0c0e0b;
-  --panel:#111410;
-  --panel2:#171a14;
-  --line:#292e25;
-  --lime:#b8ff3b;
-  --text:#f4f6f1;
-  --muted:#92998d;
-  --red:#ff7569;
-  --yellow:#f5c76b;
-  --green:#75d99b;
-}
-*{box-sizing:border-box}
-body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:"DM Sans",sans-serif;font-size:14px;
-}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-.hidden{display:none!important}
-a{color:inherit;text-decoration:none}
-.layout{min-height:100vh;display:flex}
+  <style>
+    :root {
+      --bg: #080a08;
+      --panel: #111511;
+      --panel2: #171d17;
+      --border: #252d25;
+      --text: #f5f7f4;
+      --muted: #929d92;
+      --lime: #b8ff3b;
+      --danger: #ff6868;
+      --warning: #f4c66a;
+      --success: #77df9a;
+      --radius: 17px;
+    }
 
-/* SIDEBAR */
-.sidebar{
-  width:255px;flex-shrink:0;background:var(--sidebar);
-  border-right:1px solid var(--line);padding:24px 15px;
-  position:fixed;inset:0 auto 0 0;overflow-y:auto;z-index:30;
-}
-.brand{
-  font:700 22px "Space Grotesk",sans-serif;
-  letter-spacing:-1px;padding:0 12px 25px;
-}
-.brand span{color:var(--lime)}
-.brand small{
-  display:block;color:var(--muted);font:600 9px "DM Sans",sans-serif;
-  letter-spacing:2px;margin-top:5px;
-}
-.nav-label{
-  color:#687060;font-size:9px;font-weight:700;
-  letter-spacing:1.5px;padding:18px 12px 8px;
-}
-.nav-btn{
-  width:100%;border:0;background:transparent;color:#aeb5a7;
-  padding:12px;border-radius:10px;text-align:left;
-  display:flex;align-items:center;gap:12px;font-size:12px;
-  margin:2px 0;transition:.2s;
-}
-.nav-btn i{width:17px;text-align:center}
-.nav-btn:hover,.nav-btn.active{
-  color:var(--lime);background:#b8ff3b12;
-}
-.nav-btn .count{
-  margin-left:auto;background:#272d20;color:var(--lime);
-  padding:3px 7px;border-radius:20px;font-size:10px;
-}
-.sidebar-bottom{
-  border-top:1px solid var(--line);margin-top:25px;padding:18px 10px;
-}
-.admin-label{font-size:11px;color:var(--muted);line-height:1.8}
-.admin-label strong{color:var(--text);display:block;overflow-wrap:anywhere}
+    * { box-sizing: border-box; }
 
-/* MAIN */
-.main{margin-left:255px;width:calc(100% - 255px);min-width:0}
-.topbar{
-  height:72px;border-bottom:1px solid var(--line);
-  display:flex;align-items:center;justify-content:space-between;
-  padding:0 34px;background:#090a08ed;position:sticky;top:0;z-index:20;
-  gap:15px;
-}
-.top-title{font:600 16px "Space Grotesk",sans-serif}
-.top-right{display:flex;align-items:center;gap:12px}
-.live{font-size:10px;color:var(--green);display:flex;gap:7px;align-items:center}
-.live:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green)}
-.icon-btn{
-  border:1px solid var(--line);background:var(--panel);
-  color:var(--text);border-radius:9px;padding:10px 12px;
-}
-.menu-btn{display:none}
-.content{padding:30px 34px 60px;max-width:1600px;margin:auto}
-.page{display:none}
-.page.active{display:block}
-.page-heading{
-  display:flex;justify-content:space-between;align-items:flex-start;
-  gap:20px;margin-bottom:25px;
-}
-.eyebrow{
-  color:var(--lime);font-size:9px;font-weight:700;
-  letter-spacing:1.7px;text-transform:uppercase;
-}
-h1,h2,h3{font-family:"Space Grotesk",sans-serif}
-h1{font-size:29px;letter-spacing:-1px;margin:8px 0}
-h2{font-size:19px;margin:0}
-h3{font-size:14px;margin:0}
-.subtitle{color:var(--muted);font-size:12px;line-height:1.7;margin:7px 0 0}
-.muted{color:var(--muted)}
-.small{font-size:11px}
-.btn{
-  border:0;background:var(--lime);color:#11150b;font-weight:700;
-  border-radius:9px;padding:11px 15px;font-size:11px;
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-}
-.btn:hover{filter:brightness(1.08)}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.btn.secondary{
-  background:transparent;border:1px solid #424a37;color:var(--lime);
-}
-.btn.danger{background:#3b1d1a;color:#ffaaa0;border:1px solid #67352e}
-.btn.neutral{background:#252a21;color:#dce2d5}
-.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
-.grid{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;
-}
-.stat{
-  background:linear-gradient(145deg,#151812,#0e100d);
-  border:1px solid var(--line);border-radius:14px;padding:18px;
-  min-width:0;
-}
-.stat-top{display:flex;justify-content:space-between;align-items:center}
-.stat-icon{
-  width:34px;height:34px;border-radius:10px;
-  display:grid;place-items:center;background:#b8ff3b12;color:var(--lime);
-}
-.stat-label{font-size:10px;color:var(--muted);margin-top:14px}
-.stat-value{
-  font:700 27px "Space Grotesk",sans-serif;margin-top:4px;
-  overflow-wrap:anywhere;
-}
-.stat-note{font-size:9px;color:#7d8577;margin-top:5px}
-.panel{
-  background:var(--panel);border:1px solid var(--line);
-  border-radius:14px;padding:20px;min-width:0;
-}
-.panel-head{
-  display:flex;justify-content:space-between;align-items:center;
-  gap:12px;margin-bottom:17px;
-}
-.two-col{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-top:15px}
-.activity-list{display:grid;gap:0}
-.activity-row{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:15px;padding:13px 0;border-bottom:1px solid #252a22;
-}
-.activity-row:last-child{border:0}
-.activity-name{font-size:11px;font-weight:600}
-.activity-meta{font-size:10px;color:var(--muted);margin-top:4px}
-.activity-number{font:600 17px "Space Grotesk",sans-serif}
-.pill{
-  display:inline-flex;align-items:center;border-radius:30px;
-  padding:5px 9px;font-size:9px;font-weight:700;
-  background:#252a21;color:#cbd2c4;text-transform:capitalize;
-}
-.pill.pending,.pill.new{background:#3b3018;color:var(--yellow)}
-.pill.active,.pill.verified,.pill.completed{background:#183223;color:var(--green)}
-.pill.rejected,.pill.closed{background:#3b201e;color:#ff9990}
-.pill.paused{background:#292d35;color:#b7c2d5}
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, sans-serif;
+      min-height: 100vh;
+    }
 
-/* TABLES */
-.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
-table{width:100%;border-collapse:collapse;min-width:760px}
-th{
-  text-align:left;background:#151812;color:#92998d;
-  font-size:9px;text-transform:uppercase;letter-spacing:1px;
-  padding:13px 14px;white-space:nowrap;
-}
-td{
-  padding:14px;border-top:1px solid #252a22;
-  font-size:11px;vertical-align:middle;
-}
-td strong{font-size:11px}
-td .muted{font-size:10px;margin-top:4px}
-.row-actions{display:flex;gap:6px;flex-wrap:wrap}
-.action{
-  padding:7px 9px;border-radius:7px;border:1px solid var(--line);
-  background:#1b2018;color:#dce2d5;font-size:10px;
-}
-.action.approve{color:var(--lime);border-color:#43532b}
-.action.reject{color:#ff9b90;border-color:#60352e}
-.action:hover{filter:brightness(1.2)}
-.filters{
-  display:flex;gap:9px;flex-wrap:wrap;margin-bottom:15px;
-}
-.field{
-  background:#090b08;border:1px solid #343a2f;color:var(--text);
-  border-radius:9px;padding:10px 12px;font-size:11px;
-  min-width:150px;max-width:100%;
-}
-.field:focus{outline:1px solid var(--lime)}
-.search-field{flex:1;min-width:190px}
-.empty{
-  padding:35px 15px;text-align:center;color:var(--muted);
-  font-size:11px;
-}
-.empty i{font-size:24px;color:#5b6550;margin-bottom:12px}
-.message{
-  border:1px solid var(--line);background:#12150f;border-radius:10px;
-  padding:12px 14px;margin-bottom:15px;font-size:11px;line-height:1.7;
-}
-.message.error{border-color:#704039;color:#ffb0a5}
-.message.success{border-color:#3b5630;color:var(--lime)}
-.message.warning{border-color:#66512d;color:var(--yellow)}
-.message.info{color:#b9c5ad}
-.detail-box{
-  white-space:pre-wrap;overflow-wrap:anywhere;max-width:340px;
-  color:#b8c0b0;font-size:10px;line-height:1.6;
-}
-.lead-detail{
-  background:#0b0d09;border:1px solid var(--line);
-  border-radius:10px;padding:12px;margin-top:8px;
-}
-.lead-detail summary{cursor:pointer;color:var(--lime);font-size:10px}
-.lead-detail pre{
-  white-space:pre-wrap;overflow-wrap:anywhere;color:#c1c9b9;
-  font-size:10px;line-height:1.6;
-}
+    button, input { font: inherit; }
 
-/* LOGIN */
-.login-screen{
-  min-height:100vh;display:grid;place-items:center;padding:20px;
-  background:radial-gradient(ellipse at 50% 0%,#b8ff3b15,transparent 55%),var(--bg);
-}
-.login-card{
-  width:min(430px,100%);background:#10130e;
-  border:1px solid var(--line);border-radius:19px;padding:32px;
-}
-.login-brand{
-  font:700 28px "Space Grotesk",sans-serif;letter-spacing:-1px;
-}
-.login-brand span{color:var(--lime)}
-.login-card h1{font-size:23px;margin-top:28px}
-.login-card label{display:block;font-size:10px;color:#c2c9bb;margin:16px 0 7px}
-.login-card input{
-  width:100%;padding:13px;background:#090b08;color:white;
-  border:1px solid #353b30;border-radius:9px;outline:none;
-}
-.login-card input:focus{border-color:var(--lime)}
-.login-card .btn{width:100%;margin-top:18px;padding:13px}
-.text-btn{
-  background:none;border:0;color:var(--lime);font-size:10px;
-  padding:12px 0 0;
-}
-.login-note{color:var(--muted);font-size:10px;line-height:1.7;margin-top:20px}
-#toast{
-  position:fixed;bottom:25px;right:25px;z-index:100;
-  max-width:360px;background:#1a2114;color:var(--lime);
-  border:1px solid #526b34;padding:14px 18px;border-radius:10px;
-  font-size:11px;display:none;box-shadow:0 12px 40px #0009;
-}
+    button { cursor: pointer; }
 
-/* RESPONSIVE */
-@media(max-width:1100px){
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .two-col{grid-template-columns:1fr}
-}
-@media(max-width:760px){
-  .sidebar{transform:translateX(-100%);transition:.25s}
-  .sidebar.open{transform:translateX(0)}
-  .main{margin-left:0;width:100%}
-  .topbar{padding:0 17px;height:62px}
-  .menu-btn{display:block}
-  .content{padding:23px 16px 45px}
-  .page-heading{flex-direction:column}
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-  .stat{padding:14px}
-  .stat-value{font-size:23px}
-  .panel{padding:14px}
-}
-@media(max-width:420px){
-  .grid{grid-template-columns:1fr 1fr}
-  .stat-value{font-size:20px}
-  .login-card{padding:23px}
-}
-</style>
+    .hidden { display: none !important; }
+
+    .login-screen {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px;
+      text-align: center;
+    }
+
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      margin-bottom: 15px;
+    }
+
+    .login-card h1 {
+      font-size: 25px;
+      margin: 0 0 8px;
+    }
+
+    .login-card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .login-card input {
+      width: 100%;
+      margin-top: 12px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      background: #090d09;
+      color: white;
+      border-radius: 11px;
+      outline: none;
+    }
+
+    .login-card input:focus {
+      border-color: var(--lime);
+    }
+
+    .primary-btn {
+      background: var(--lime);
+      color: #101510;
+      border: 0;
+      padding: 13px 18px;
+      border-radius: 11px;
+      font-weight: 800;
+      width: 100%;
+      margin-top: 15px;
+    }
+
+    .secondary-btn {
+      background: var(--panel2);
+      color: white;
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    .login-message {
+      min-height: 20px;
+      color: var(--warning);
+      font-size: 12px;
+      margin-top: 12px;
+    }
+
+    .app {
+      display: none;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: 255px;
+      background: #0c100c;
+      border-right: 1px solid var(--border);
+      padding: 25px 16px;
+      display: flex;
+      flex-direction: column;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 0 10px 27px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand img {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+    }
+
+    .brand strong {
+      display: block;
+      font-size: 15px;
+      letter-spacing: 1.3px;
+    }
+
+    .brand small {
+      display: block;
+      color: var(--muted);
+      font-size: 9px;
+      letter-spacing: 1.6px;
+      margin-top: 4px;
+    }
+
+    .nav-label {
+      color: #647064;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      padding: 24px 12px 9px;
+    }
+
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .nav button {
+      border: 0;
+      background: transparent;
+      color: #aab4aa;
+      text-align: left;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: .2s;
+    }
+
+    .nav button i {
+      width: 17px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .nav button:hover,
+    .nav button.active {
+      background: #1c261b;
+      color: var(--lime);
+    }
+
+    .sidebar-bottom {
+      margin-top: auto;
+      border-top: 1px solid var(--border);
+      padding-top: 15px;
+    }
+
+    .admin-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+    }
+
+    .admin-avatar {
+      width: 34px;
+      height: 34px;
+      background: var(--lime);
+      color: #101510;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+    }
+
+    .admin-profile strong {
+      display: block;
+      font-size: 11px;
+    }
+
+    .admin-profile small {
+      color: var(--muted);
+      font-size: 9px;
+    }
+
+    .logout-btn {
+      width: 100%;
+      background: transparent;
+      color: var(--muted);
+      border: 0;
+      text-align: left;
+      padding: 12px;
+      font-size: 12px;
+    }
+
+    .main {
+      margin-left: 255px;
+      padding: 30px 34px 60px;
+      max-width: 1700px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 32px;
+    }
+
+    .topbar h1 {
+      font-size: 25px;
+      margin: 0 0 6px;
+      letter-spacing: -1px;
+    }
+
+    .topbar p {
+      color: var(--muted);
+      font-size: 12px;
+      margin: 0;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-pill {
+      border: 1px solid #315a32;
+      background: #142418;
+      color: var(--success);
+      padding: 8px 11px;
+      border-radius: 30px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 18px;
+    }
+
+    .section-heading h2 {
+      font-size: 17px;
+      margin: 0 0 5px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 11px;
+      margin: 0;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 27px;
+    }
+
+    .stat-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 19px;
+      min-width: 0;
+    }
+
+    .stat-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 19px;
+    }
+
+    .stat-top span {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .stat-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: #202a1d;
+      color: var(--lime);
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 27px;
+      letter-spacing: -1px;
+    }
+
+    .stat-card small {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      margin-top: 6px;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 15px;
+      margin-bottom: 22px;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      min-width: 0;
+      margin-bottom: 16px;
+    }
+
+    .panel h3 {
+      font-size: 13px;
+      margin: 0 0 5px;
+    }
+
+    .panel-subtitle {
+      font-size: 10px;
+      color: var(--muted);
+      margin-bottom: 17px;
+    }
+
+    .activity-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .activity-row:last-child { border-bottom: 0; }
+
+    .activity-icon {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      background: var(--panel2);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      color: var(--lime);
+    }
+
+    .activity-row strong {
+      font-size: 11px;
+      display: block;
+    }
+
+    .activity-row small {
+      font-size: 9px;
+      color: var(--muted);
+    }
+
+    .activity-value {
+      margin-left: auto;
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .partner-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .partner-row:last-child { border-bottom: 0; }
+
+    .partner-row strong { font-size: 12px; }
+
+    .partner-row small {
+      display: block;
+      color: var(--muted);
+      font-size: 9px;
+      margin-top: 4px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 8px;
+      border-radius: 30px;
+      font-size: 9px;
+      font-weight: 700;
+      background: #252a25;
+      color: #c2cbc2;
+      white-space: nowrap;
+    }
+
+    .tag.success {
+      background: #183020;
+      color: var(--success);
+    }
+
+    .tag.warning {
+      background: #332b19;
+      color: var(--warning);
+    }
+
+    .tag.danger {
+      background: #351e1e;
+      color: var(--danger);
+    }
+
+    .tag.neutral {
+      background: #252a25;
+      color: #c2cbc2;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: var(--panel);
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 650px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 14px 15px;
+      border-bottom: 1px solid var(--border);
+      font-size: 10px;
+      vertical-align: middle;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      background: #151b15;
+    }
+
+    td { color: #e0e6df; }
+
+    tr:last-child td { border-bottom: 0; }
+
+    .empty-state {
+      text-align: center;
+      color: var(--muted);
+      padding: 35px 15px;
+      font-size: 11px;
+    }
+
+    .empty-state i {
+      display: block;
+      font-size: 23px;
+      color: var(--lime);
+      margin-bottom: 12px;
+    }
+
+    .notice {
+      border: 1px solid #4b3c20;
+      background: #211c11;
+      color: #e8d4a2;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 10px;
+      line-height: 1.6;
+      margin-bottom: 17px;
+    }
+
+    .notice strong { color: #ffe2a1; }
+
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .module-card {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      border-radius: var(--radius);
+      padding: 19px;
+    }
+
+    .module-card i {
+      color: var(--lime);
+      font-size: 19px;
+      margin-bottom: 13px;
+    }
+
+    .module-card h3 {
+      font-size: 12px;
+      margin: 0 0 7px;
+    }
+
+    .module-card p {
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .module-status {
+      margin-top: 14px;
+    }
+
+    .search-box {
+      width: 220px;
+      max-width: 100%;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: white;
+      font-size: 10px;
+      outline: none;
+    }
+
+    .search-box:focus { border-color: var(--lime); }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 100;
+      background: #1c2a1a;
+      border: 1px solid #49623d;
+      color: white;
+      padding: 13px 17px;
+      border-radius: 12px;
+      font-size: 11px;
+      display: none;
+      max-width: 320px;
+    }
+
+    .mobile-header { display: none; }
+
+    @media (max-width: 1100px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .dashboard-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 760px) {
+      .sidebar {
+        width: 100%;
+        height: auto;
+        inset: auto 0 0 0;
+        top: auto;
+        padding: 7px 5px calc(7px + env(safe-area-inset-bottom));
+        border-right: 0;
+        border-top: 1px solid var(--border);
+        background: #0c100c;
+      }
+
+      .sidebar .brand,
+      .sidebar .nav-label,
+      .sidebar-bottom { display: none; }
+
+      .nav {
+        flex-direction: row;
+        justify-content: space-around;
+        gap: 1px;
+      }
+
+      .nav button {
+        flex: 1;
+        padding: 9px 2px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        text-align: center;
+        font-size: 8px;
+        border-radius: 8px;
+      }
+
+      .nav button i {
+        font-size: 15px;
+      }
+
+      .nav button span {
+        display: block;
+        white-space: nowrap;
+      }
+
+      .main {
+        margin-left: 0;
+        padding: 19px 14px 105px;
+      }
+
+      .topbar {
+        align-items: flex-start;
+        margin-bottom: 25px;
+      }
+
+      .topbar h1 { font-size: 21px; }
+
+      .status-pill { display: none; }
+
+      .stats { gap: 9px; }
+
+      .stat-card { padding: 14px; }
+
+      .stat-card strong { font-size: 23px; }
+
+      .stat-top span { font-size: 9px; }
+
+      .stat-icon { width: 29px; height: 29px; }
+
+      .panel { padding: 15px; }
+
+      .module-grid { grid-template-columns: 1fr; }
+
+      .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .search-box { width: 100%; }
+    }
+  </style>
 </head>
 
 <body>
 
-<!-- LOGIN SCREEN -->
-<section id="loginScreen" class="login-screen">
-  <div class="login-card">
-    <div class="login-brand">ZEP <span>SWIPE</span></div>
-    <div class="eyebrow" style="margin-top:7px">Founder access</div>
+  <!-- ADMIN LOGIN / ACCESS CHECK -->
+  <div class="login-screen" id="loginScreen">
+    <div class="login-card">
+      <img src="assets/images/zep-logo.jpeg" class="brand-mark" alt="Zep Swipe">
+      <h1>Founder HQ</h1>
+      <p>Secure administrator access to the Zep Swipe command centre.</p>
 
-    <div id="loginPanel">
-      <h1>Welcome back.</h1>
-      <p class="subtitle">Sign in to manage the Zep Swipe platform.</p>
+      <div id="loginForm">
+        <input id="email" type="email" placeholder="Administrator email" autocomplete="username">
+        <input id="password" type="password" placeholder="Password" autocomplete="current-password">
+        <button class="primary-btn" id="loginBtn">Sign in securely</button>
+      </div>
 
-      <form id="loginForm">
-        <label for="loginEmail">Founder email</label>
-        <input id="loginEmail" type="email" autocomplete="username" required>
-
-        <label for="loginPassword">Password</label>
-        <input id="loginPassword" type="password" autocomplete="current-password" required>
-
-        <button class="btn" id="loginBtn" type="submit">
-          Sign in <i class="fa-solid fa-arrow-right"></i>
-        </button>
-      </form>
-
-      <button class="text-btn" id="forgotBtn" type="button">
-        Forgot your password?
-      </button>
+      <div class="login-message" id="loginMessage"></div>
     </div>
-
-    <div id="forgotPanel" class="hidden">
-      <h1>Reset password</h1>
-      <p class="subtitle">We'll send a secure password reset link to your founder email.</p>
-
-      <form id="forgotForm">
-        <label for="resetEmail">Founder email</label>
-        <input id="resetEmail" type="email" autocomplete="email" required>
-        <button class="btn" id="resetBtn" type="submit">Send reset email</button>
-      </form>
-
-      <button class="text-btn" id="backLoginBtn" type="button">
-        <i class="fa-solid fa-arrow-left"></i> Back to login
-      </button>
-    </div>
-
-    <div id="loginMessage" class="message hidden" style="margin-top:18px"></div>
-
-    <p class="login-note">
-      Restricted founder access. Your account must have the
-      <strong>admin</strong> role in the Zep Swipe profiles table.
-    </p>
   </div>
-</section>
 
-<!-- DASHBOARD -->
-<div id="dashboard" class="layout hidden">
+  <!-- ADMIN APPLICATION -->
+  <div class="app" id="app">
 
-  <aside class="sidebar" id="sidebar">
-    <div class="brand">ZEP <span>SWIPE</span>
-      <small>FOUNDER OPERATIONS CENTRE</small>
-    </div>
-
-    <div class="nav-label">MAIN</div>
-    <button class="nav-btn active" data-page="overview"><i class="fa-solid fa-chart-pie"></i> Overview</button>
-    <button class="nav-btn" data-page="approvals"><i class="fa-solid fa-circle-check"></i> Approvals <span class="count" id="approvalCount">0</span></button>
-
-    <div class="nav-label">PLATFORM</div>
-    <button class="nav-btn" data-page="jobs"><i class="fa-solid fa-briefcase"></i> Jobs</button>
-    <button class="nav-btn" data-page="services"><i class="fa-solid fa-wand-magic-sparkles"></i> Services</button>
-    <button class="nav-btn" data-page="deals"><i class="fa-solid fa-tags"></i> Business deals</button>
-    <button class="nav-btn" data-page="users"><i class="fa-solid fa-users"></i> Users</button>
-    <button class="nav-btn" data-page="applications"><i class="fa-solid fa-file-lines"></i> Applications</button>
-
-    <div class="nav-label">OPPORTUNITY NETWORK</div>
-    <button class="nav-btn" data-page="opportunities"><i class="fa-solid fa-lightbulb"></i> All opportunity leads</button>
-    <button class="nav-btn" data-page="mobility"><i class="fa-solid fa-car-side"></i> Mobility leads</button>
-
-    <div class="nav-label">SYSTEM</div>
-    <button class="nav-btn" data-page="settings"><i class="fa-solid fa-gear"></i> Settings & access</button>
-
-    <div class="sidebar-bottom">
-      <div class="admin-label">SIGNED IN AS
-        <strong id="adminEmail">Founder</strong>
-        <span>Administrator</span>
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="assets/images/zep-logo.jpeg" alt="Zep Swipe">
+        <div>
+          <strong>ZEP SWIPE</strong>
+          <small>FOUNDER COMMAND CENTRE</small>
+        </div>
       </div>
-      <button class="nav-btn" id="logoutBtn" style="margin-top:12px;color:#ff9388">
-        <i class="fa-solid fa-right-from-bracket"></i> Sign out
-      </button>
-    </div>
-  </aside>
 
-  <main class="main">
-    <header class="topbar">
-      <div style="display:flex;align-items:center;gap:13px">
-        <button class="icon-btn menu-btn" id="menuBtn"><i class="fa-solid fa-bars"></i></button>
-        <div class="top-title" id="topTitle">Overview</div>
-      </div>
-      <div class="top-right">
-        <span class="live">Connected session</span>
-        <button class="icon-btn" id="refreshBtn" title="Refresh dashboard">
-          <i class="fa-solid fa-rotate"></i>
+      <div class="nav-label">COMMAND CENTRE</div>
+      <nav class="nav">
+        <button class="active" data-section="overview">
+          <i class="fa-solid fa-chart-pie"></i><span>Overview</span>
+        </button>
+        <button data-section="students">
+          <i class="fa-solid fa-graduation-cap"></i><span>Students</span>
+        </button>
+        <button data-section="businesses">
+          <i class="fa-solid fa-building"></i><span>Businesses</span>
+        </button>
+        <button data-section="marketplace">
+          <i class="fa-solid fa-store"></i><span>Marketplace</span>
+        </button>
+        <button data-section="partners">
+          <i class="fa-solid fa-handshake"></i><span>Partners</span>
+        </button>
+        <button data-section="finance">
+          <i class="fa-solid fa-wallet"></i><span>Finance</span>
+        </button>
+        <button data-section="users">
+          <i class="fa-solid fa-users"></i><span>Users</span>
+        </button>
+        <button data-section="system">
+          <i class="fa-solid fa-shield-halved"></i><span>System</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="admin-profile">
+          <div class="admin-avatar">Z</div>
+          <div>
+            <strong id="adminEmail">Founder</strong>
+            <small>Authorised administrator</small>
+          </div>
+        </div>
+        <button class="logout-btn" id="logoutBtn">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i> Sign out
         </button>
       </div>
-    </header>
+    </aside>
 
-    <div class="content">
+    <main class="main">
+
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle">Founder Overview</h1>
+          <p id="pageSubtitle">Your Zep Swipe business at a glance.</p>
+        </div>
+
+        <div class="top-actions">
+          <span class="status-pill">
+            <i class="fa-solid fa-circle-check"></i> ADMIN ACCESS
+          </span>
+          <button class="secondary-btn" id="refreshBtn">
+            <i class="fa-solid fa-rotate"></i> Refresh
+          </button>
+        </div>
+      </header>
 
       <!-- OVERVIEW -->
-      <section class="page active" id="page-overview">
-        <div class="page-heading">
+      <section class="section active" id="section-overview">
+
+        <div class="stats">
+          <div class="stat-card">
+            <div class="stat-top">
+              <span>Total profiles</span>
+              <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+            </div>
+            <strong id="statProfiles">—</strong>
+            <small>Registered accounts</small>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span>Businesses</span>
+              <div class="stat-icon"><i class="fa-solid fa-building"></i></div>
+            </div>
+            <strong id="statBusinesses">—</strong>
+            <small>Business records</small>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span>Services</span>
+              <div class="stat-icon"><i class="fa-solid fa-briefcase"></i></div>
+            </div>
+            <strong id="statServices">—</strong>
+            <small>Marketplace listings</small>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span>Business deals</span>
+              <div class="stat-icon"><i class="fa-solid fa-tags"></i></div>
+            </div>
+            <strong id="statDeals">—</strong>
+            <small>Business offers</small>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="panel">
+            <h3>Business activity</h3>
+            <div class="panel-subtitle">Latest records from your existing database.</div>
+
+            <div class="activity-row">
+              <div class="activity-icon"><i class="fa-solid fa-user-group"></i></div>
+              <div>
+                <strong>Registered profiles</strong>
+                <small>Profiles table</small>
+              </div>
+              <span class="activity-value" id="activityProfiles">—</span>
+            </div>
+
+            <div class="activity-row">
+              <div class="activity-icon"><i class="fa-solid fa-building"></i></div>
+              <div>
+                <strong>Registered businesses</strong>
+                <small>Businesses table</small>
+              </div>
+              <span class="activity-value" id="activityBusinesses">—</span>
+            </div>
+
+            <div class="activity-row">
+              <div class="activity-icon"><i class="fa-solid fa-briefcase"></i></div>
+              <div>
+                <strong>Marketplace services</strong>
+                <small>Services table</small>
+              </div>
+              <span class="activity-value" id="activityServices">—</span>
+            </div>
+
+            <div class="activity-row">
+              <div class="activity-icon"><i class="fa-solid fa-file-invoice"></i></div>
+              <div>
+                <strong>Orders recorded</strong>
+                <small>Orders table</small>
+              </div>
+              <span class="activity-value" id="activityOrders">—</span>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Partnership pipeline</h3>
+            <div class="panel-subtitle">Your current commercial priorities.</div>
+
+            <div class="partner-row">
+              <div>
+                <strong>Cartrack</strong>
+                <small>Existing partner · Qualified leads</small>
+              </div>
+              <span class="tag success">Active</span>
+            </div>
+
+            <div class="partner-row">
+              <div>
+                <strong>GWM</strong>
+                <small>Target partner · Vehicle enquiries</small>
+              </div>
+              <span class="tag warning">Prospect</span>
+            </div>
+
+            <div class="partner-row">
+              <div>
+                <strong>Haval</strong>
+                <small>Target partner · Test drives</small>
+              </div>
+              <span class="tag warning">Prospect</span>
+            </div>
+
+            <div class="partner-row">
+              <div>
+                <strong>Other partners</strong>
+                <small>Future commercial relationships</small>
+              </div>
+              <span class="tag neutral">Planned</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="notice">
+          <strong>Admin control:</strong> This dashboard currently reads your existing Supabase tables.
+          Approval and financial actions must be connected to secure database policies and backend functions
+          before they can be enabled.
+        </div>
+
+        <div class="panel">
+          <h3>Latest business subscriptions</h3>
+          <div class="panel-subtitle">Recent subscription records.</div>
+          <div id="overviewSubscriptions" class="empty-state">
+            Loading subscriptions...
+          </div>
+        </div>
+      </section>
+
+      <!-- STUDENTS -->
+      <section class="section" id="section-students">
+        <div class="section-heading">
           <div>
-            <div class="eyebrow">Founder command centre</div>
-            <h1>Platform overview</h1>
-            <p class="subtitle">Monitor activity, manage approvals and follow every opportunity entering Zep Swipe.</p>
+            <h2>Student accounts</h2>
+            <p>Review student profiles. Verification documents require a separate private verification module.</p>
           </div>
-          <div class="toolbar">
-            <button class="btn secondary" onclick="loadAllData()"><i class="fa-solid fa-rotate"></i> Refresh data</button>
-          </div>
+          <input class="search-box" id="studentSearch" placeholder="Search student accounts...">
         </div>
 
-        <div id="overviewMessage"></div>
-
-        <div class="grid">
-          <div class="stat">
-            <div class="stat-top"><span class="stat-icon"><i class="fa-solid fa-users"></i></span><i class="fa-solid fa-arrow-up-right-from-square muted"></i></div>
-            <div class="stat-label">Total users</div>
-            <div class="stat-value" id="statUsers">—</div>
-            <div class="stat-note">Registered profiles</div>
-          </div>
-          <div class="stat">
-            <div class="stat-top"><span class="stat-icon"><i class="fa-solid fa-briefcase"></i></span></div>
-            <div class="stat-label">Total jobs</div>
-            <div class="stat-value" id="statJobs">—</div>
-            <div class="stat-note">All job listings</div>
-          </div>
-          <div class="stat">
-            <div class="stat-top"><span class="stat-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span></div>
-            <div class="stat-label">Total services</div>
-            <div class="stat-value" id="statServices">—</div>
-            <div class="stat-note">Student service listings</div>
-          </div>
-          <div class="stat">
-            <div class="stat-top"><span class="stat-icon"><i class="fa-solid fa-lightbulb"></i></span></div>
-            <div class="stat-label">Opportunity leads</div>
-            <div class="stat-value" id="statLeads">—</div>
-            <div class="stat-note">Submitted enquiries</div>
-          </div>
-          <div class="stat">
-            <div class="stat-top"><span class="stat-icon"><i class="fa-solid fa-clock"></i></span></div>
-            <div class="stat-label">Pending jobs</div>
-            <div class="stat-value" id="statPendingJobs">—</div>
-            <div class="stat-note">Awaiting review</div>
-          </div>
-          <div class="stat">
-            <div class="stat-top"><span class="stat-icon"><i class="fa-solid fa-hourglass-half"></i></span></div>
-            <div class="stat-label">Pending services</div>
-            <div class="stat-value" id="statPendingServices">—</div>
-            <div class="stat-note">Awaiting review</div>
-          </div>
-          <div class="stat">
-            <div class="stat-top"><span class="stat-icon"><i class="fa-solid fa-car"></i></span></div>
-            <div class="stat-label">Mobility leads</div>
-            <div class="stat-value" id="statMobility">—</div>
-            <div class="stat-note">Vehicle, insurance and tracking</div>
-          </div>
-          <div class="stat">
-            <div class="stat-top"><span class="stat-icon"><i class="fa-solid fa-file-circle-check"></i></span></div>
-            <div class="stat-label">Job applications</div>
-            <div class="stat-value" id="statApplications">—</div>
-            <div class="stat-note">Student applications</div>
-          </div>
+        <div class="notice">
+          Student profile records are not proof of student verification. Do not approve students from profile
+          information alone. The verification document workflow is not yet connected.
         </div>
 
-        <div class="two-col">
-          <div class="panel">
-            <div class="panel-head">
-              <h2>Needs your attention</h2>
-              <span class="pill pending">Review queue</span>
-            </div>
-            <div class="activity-list">
-              <div class="activity-row">
-                <div><div class="activity-name">Pending job listings</div><div class="activity-meta">Review employer submissions</div></div>
-                <div class="activity-number" id="queueJobs">—</div>
-              </div>
-              <div class="activity-row">
-                <div><div class="activity-name">Pending student services</div><div class="activity-meta">Review provider submissions</div></div>
-                <div class="activity-number" id="queueServices">—</div>
-              </div>
-              <div class="activity-row">
-                <div><div class="activity-name">New opportunity enquiries</div><div class="activity-meta">Follow up with potential customers</div></div>
-                <div class="activity-number" id="queueLeads">—</div>
-              </div>
-            </div>
-            <button class="btn secondary" style="margin-top:15px" onclick="showPage('approvals')">Open approvals centre</button>
-          </div>
-
-          <div class="panel">
-            <div class="panel-head"><h2>Opportunity pipeline</h2></div>
-            <div class="activity-list">
-              <div class="activity-row"><div class="activity-name">Mobility</div><div class="activity-number" id="pipelineMobility">—</div></div>
-              <div class="activity-row"><div class="activity-name">Technology & gadgets</div><div class="activity-number" id="pipelineTechnology">—</div></div>
-              <div class="activity-row"><div class="activity-name">Housing</div><div class="activity-number" id="pipelineHousing">—</div></div>
-              <div class="activity-row"><div class="activity-name">Jobs & gigs</div><div class="activity-number" id="pipelineJobs">—</div></div>
-              <div class="activity-row"><div class="activity-name">Business funding</div><div class="activity-number" id="pipelineFunding">—</div></div>
-              <div class="activity-row"><div class="activity-name">Other opportunities</div><div class="activity-number" id="pipelineOther">—</div></div>
-            </div>
-          </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Email</th>
+                <th>University</th>
+                <th>Role</th>
+                <th>Joined</th>
+              </tr>
+            </thead>
+            <tbody id="studentsTable">
+              <tr><td colspan="5" class="empty-state">Loading students...</td></tr>
+            </tbody>
+          </table>
         </div>
       </section>
 
-      <!-- APPROVALS -->
-      <section class="page" id="page-approvals">
-        <div class="page-heading">
-          <div><div class="eyebrow">Quality control</div><h1>Approvals centre</h1><p class="subtitle">Review and approve new jobs and student services.</p></div>
+      <!-- BUSINESSES -->
+      <section class="section" id="section-businesses">
+        <div class="section-heading">
+          <div>
+            <h2>Business accounts</h2>
+            <p>View registered businesses and their account owners.</p>
+          </div>
+          <input class="search-box" id="businessSearch" placeholder="Search businesses...">
         </div>
-        <div class="grid" style="margin-bottom:18px">
-          <div class="stat"><div class="stat-label">Jobs awaiting review</div><div class="stat-value" id="approvalJobs">—</div></div>
-          <div class="stat"><div class="stat-label">Services awaiting review</div><div class="stat-value" id="approvalServices">—</div></div>
+
+        <div class="notice">
+          A business appearing here does not mean it has passed CIPC verification. Document review and
+          approval require the separate verification workflow.
         </div>
-        <div class="panel" style="margin-bottom:15px">
-          <div class="panel-head"><h2>Pending jobs</h2><button class="btn secondary" onclick="showPage('jobs')">All jobs</button></div>
-          <div id="pendingJobsTable"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Business</th>
+                <th>Owner</th>
+                <th>Email</th>
+                <th>Location</th>
+                <th>Registered</th>
+              </tr>
+            </thead>
+            <tbody id="businessesTable">
+              <tr><td colspan="5" class="empty-state">Loading businesses...</td></tr>
+            </tbody>
+          </table>
         </div>
+      </section>
+
+      <!-- MARKETPLACE -->
+      <section class="section" id="section-marketplace">
+        <div class="section-heading">
+          <div>
+            <h2>Marketplace moderation</h2>
+            <p>Monitor services, jobs and business deals.</p>
+          </div>
+        </div>
+
+        <div class="notice">
+          Listing records are displayed for monitoring only. Do not change listing status from this page.
+          Approval must be implemented with role-aware backend actions and appropriate RLS policies.
+        </div>
+
         <div class="panel">
-          <div class="panel-head"><h2>Pending services</h2><button class="btn secondary" onclick="showPage('services')">All services</button></div>
-          <div id="pendingServicesTable"></div>
+          <h3>Student services</h3>
+          <div class="panel-subtitle">Latest service listings.</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Service</th><th>Category</th><th>Price</th><th>Status</th><th>Created</th></tr>
+              </thead>
+              <tbody id="servicesTable">
+                <tr><td colspan="5" class="empty-state">Loading services...</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
-      </section>
 
-      <!-- JOBS -->
-      <section class="page" id="page-jobs">
-        <div class="page-heading">
-          <div><div class="eyebrow">Work opportunities</div><h1>Job management</h1><p class="subtitle">Review job listings submitted by customers and businesses.</p></div>
-        </div>
-        <div class="filters">
-          <input class="field search-field" id="jobSearch" placeholder="Search job title, location or category...">
-          <select class="field" id="jobStatusFilter">
-            <option value="">All statuses</option><option>pending</option><option>active</option><option>rejected</option><option>closed</option><option>draft</option><option>filled</option>
-          </select>
-        </div>
-        <div class="panel"><div id="jobsTable"></div></div>
-      </section>
-
-      <!-- SERVICES -->
-      <section class="page" id="page-services">
-        <div class="page-heading">
-          <div><div class="eyebrow">Student marketplace</div><h1>Service management</h1><p class="subtitle">Review student provider services and manage listing status.</p></div>
-        </div>
-        <div class="filters">
-          <input class="field search-field" id="serviceSearch" placeholder="Search service title or category...">
-          <select class="field" id="serviceStatusFilter">
-            <option value="">All statuses</option><option>pending</option><option>active</option><option>paused</option><option>completed</option>
-          </select>
-        </div>
-        <div class="panel"><div id="servicesTable"></div></div>
-      </section>
-
-      <!-- DEALS -->
-      <section class="page" id="page-deals">
-        <div class="page-heading">
-          <div><div class="eyebrow">Business partnerships</div><h1>Business deals</h1><p class="subtitle">Manage business offers and student discounts.</p></div>
-        </div>
-        <div class="message warning">
-          The deals table has not yet been connected in this version because its exact Supabase table name and schema have not been supplied. I have deliberately not guessed its approval columns or status values.
-        </div>
         <div class="panel">
-          <h2>Deals integration</h2>
-          <p class="subtitle">Once the deals table definition is available, this section can show submitted deals, business details, expiry dates, redemption activity and approve/reject controls.</p>
+          <h3>Customer jobs</h3>
+          <div class="panel-subtitle">Latest job listings.</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Job</th><th>Location</th><th>Type</th><th>Status</th><th>Created</th></tr>
+              </thead>
+              <tbody id="jobsTable">
+                <tr><td colspan="5" class="empty-state">Loading jobs...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Business deals</h3>
+          <div class="panel-subtitle">Latest business offers.</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Offer</th><th>Category</th><th>Claims</th><th>Status</th><th>Created</th></tr>
+              </thead>
+              <tbody id="dealsTable">
+                <tr><td colspan="5" class="empty-state">Loading deals...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PARTNERS -->
+      <section class="section" id="section-partners">
+        <div class="section-heading">
+          <div>
+            <h2>Partnership management</h2>
+            <p>Monitor commercial relationships and qualified lead opportunities.</p>
+          </div>
+        </div>
+
+        <div class="module-grid">
+          <div class="module-card">
+            <i class="fa-solid fa-car"></i>
+            <h3>Cartrack</h3>
+            <p>Existing partnership. Focus on vehicle owners, fleet operators, consented enquiries and accepted leads.</p>
+            <div class="module-status"><span class="tag success">Existing partner</span></div>
+          </div>
+
+          <div class="module-card">
+            <i class="fa-solid fa-car-side"></i>
+            <h3>GWM</h3>
+            <p>Target partnership. Capture qualified vehicle enquiries, model preferences, budgets and test-drive interest.</p>
+            <div class="module-status"><span class="tag warning">Target partner</span></div>
+          </div>
+
+          <div class="module-card">
+            <i class="fa-solid fa-road"></i>
+            <h3>Haval</h3>
+            <p>Target partnership. Capture SUV enquiries, purchase timelines, finance preferences and dealership locations.</p>
+            <div class="module-status"><span class="tag warning">Target partner</span></div>
+          </div>
+
+          <div class="module-card">
+            <i class="fa-solid fa-handshake"></i>
+            <h3>Future partners</h3>
+            <p>Manage new commercial relationships, agreed lead criteria, referral terms and partner reporting.</p>
+            <div class="module-status"><span class="tag neutral">Expansion</span></div>
+          </div>
+        </div>
+
+        <div class="notice" style="margin-top:16px">
+          <strong>Lead management is not connected yet.</strong> The partner lead database, consent records,
+          lead scoring, approval queue and partner submission functions must be installed before live lead
+          management can be enabled here.
+        </div>
+      </section>
+
+      <!-- FINANCE -->
+      <section class="section" id="section-finance">
+        <div class="section-heading">
+          <div>
+            <h2>Financial control</h2>
+            <p>Review existing wallet transactions, orders and business subscriptions.</p>
+          </div>
+        </div>
+
+        <div class="notice">
+          This section is a monitoring view, not a payment processor. Payment confirmation must come from
+          verified Paystack webhooks. Withdrawal approval and payout execution require secure backend functions.
+        </div>
+
+        <div class="panel">
+          <h3>Business subscriptions</h3>
+          <div class="panel-subtitle">Existing subscription records.</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Business ID</th><th>Plan</th><th>Amount</th><th>Status</th><th>Next billing</th>
+                </tr>
+              </thead>
+              <tbody id="subscriptionsTable">
+                <tr><td colspan="5" class="empty-state">Loading subscriptions...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Wallet transactions</h3>
+          <div class="panel-subtitle">Existing transaction ledger records.</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>User ID</th><th>Type</th><th>Direction</th><th>Amount</th><th>Status</th><th>Date</th>
+                </tr>
+              </thead>
+              <tbody id="transactionsTable">
+                <tr><td colspan="6" class="empty-state">Loading transactions...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Orders</h3>
+          <div class="panel-subtitle">Existing customer and provider orders.</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Order</th><th>Customer</th><th>Provider</th><th>Amount</th><th>Payment</th><th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTable">
+                <tr><td colspan="6" class="empty-state">Loading orders...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="module-grid">
+          <div class="module-card">
+            <i class="fa-solid fa-money-bill-transfer"></i>
+            <h3>Withdrawal approvals</h3>
+            <p>Pending withdrawals, beneficiary checks, approval history and payout references.</p>
+            <div class="module-status"><span class="tag warning">Backend required</span></div>
+          </div>
+
+          <div class="module-card">
+            <i class="fa-solid fa-rotate-left"></i>
+            <h3>Refund approvals</h3>
+            <p>Review refund requests, original transactions and authorise secure refunds.</p>
+            <div class="module-status"><span class="tag warning">Backend required</span></div>
+          </div>
         </div>
       </section>
 
       <!-- USERS -->
-      <section class="page" id="page-users">
-        <div class="page-heading">
-          <div><div class="eyebrow">Community</div><h1>User management</h1><p class="subtitle">View registered students, customers, providers and businesses.</p></div>
+      <section class="section" id="section-users">
+        <div class="section-heading">
+          <div>
+            <h2>User management</h2>
+            <p>Review registered profiles and account roles.</p>
+          </div>
+          <input class="search-box" id="userSearch" placeholder="Search users...">
         </div>
-        <div class="filters">
-          <input class="field search-field" id="userSearch" placeholder="Search name, email or university...">
-          <select class="field" id="userRoleFilter">
-            <option value="">All roles</option><option>student</option><option>student_provider</option><option>student-provider</option><option>customer</option><option>business</option><option>provider</option><option>admin</option>
-          </select>
-        </div>
-        <div class="panel"><div id="usersTable"></div></div>
-      </section>
 
-      <!-- APPLICATIONS -->
-      <section class="page" id="page-applications">
-        <div class="page-heading">
-          <div><div class="eyebrow">Student applications</div><h1>Job applications</h1><p class="subtitle">Monitor applications submitted by students for listed jobs.</p></div>
+        <div class="notice">
+          Account suspension, role changes and admin permissions are intentionally not editable from this
+          first version. These actions require protected server-side controls.
         </div>
-        <div class="filters">
-          <input class="field search-field" id="applicationSearch" placeholder="Search application, job or student...">
-          <select class="field" id="applicationStatusFilter">
-            <option value="">All statuses</option><option>pending</option><option>accepted</option><option>rejected</option><option>withdrawn</option>
-          </select>
-        </div>
-        <div class="panel"><div id="applicationsTable"></div></div>
-      </section>
 
-      <!-- OPPORTUNITIES -->
-      <section class="page" id="page-opportunities">
-        <div class="page-heading">
-          <div><div class="eyebrow">Opportunity network</div><h1>All opportunity leads</h1><p class="subtitle">Enquiries submitted through opportunity.html.</p></div>
-        </div>
-        <div class="grid" style="margin-bottom:18px">
-          <div class="stat"><div class="stat-label">All enquiries</div><div class="stat-value" id="leadTotal">—</div></div>
-          <div class="stat"><div class="stat-label">New enquiries</div><div class="stat-value" id="leadNew">—</div></div>
-          <div class="stat"><div class="stat-label">Mobility enquiries</div><div class="stat-value" id="leadMobility">—</div></div>
-          <div class="stat"><div class="stat-label">Partner sharing consent</div><div class="stat-value" id="leadConsent">—</div></div>
-        </div>
-        <div class="filters">
-          <input class="field search-field" id="leadSearch" placeholder="Search city, category or enquiry details...">
-          <select class="field" id="leadCategoryFilter">
-            <option value="">All categories</option>
-            <option value="mobility">Mobility</option><option value="technology">Technology</option><option value="housing">Housing</option><option value="jobs">Jobs & gigs</option><option value="funding">Funding</option><option value="education">Education</option><option value="deals">Deals</option><option value="other">Other</option>
-          </select>
-        </div>
-        <div class="panel"><div id="leadsTable"></div></div>
-      </section>
-
-      <!-- MOBILITY -->
-      <section class="page" id="page-mobility">
-        <div class="page-heading">
-          <div><div class="eyebrow">Mobility opportunity pipeline</div><h1>Mobility leads</h1><p class="subtitle">Vehicle, insurance, tracking and fleet enquiries from the Opportunity Hub.</p></div>
-        </div>
-        <div class="grid" style="margin-bottom:18px">
-          <div class="stat"><div class="stat-label">Total mobility leads</div><div class="stat-value" id="mobTotal">—</div></div>
-          <div class="stat"><div class="stat-label">Personal vehicle</div><div class="stat-value" id="mobPersonal">—</div></div>
-          <div class="stat"><div class="stat-label">Insurance enquiries</div><div class="stat-value" id="mobInsurance">—</div></div>
-          <div class="stat"><div class="stat-label">Tracking / fleet</div><div class="stat-value" id="mobTracking">—</div></div>
-        </div>
-        <div class="filters">
-          <input class="field search-field" id="mobilitySearch" placeholder="Search name, city or vehicle requirements...">
-          <select class="field" id="mobilityTypeFilter">
-            <option value="">All mobility enquiries</option>
-            <option>Personal vehicle</option><option>Car insurance</option><option>Vehicle tracking</option><option>Fleet tracking</option><option>Fleet insurance</option><option>Vehicle opportunity</option><option>Business mobility solutions</option><option>Multiple mobility services</option>
-          </select>
-        </div>
-        <div class="panel"><div id="mobilityTable"></div></div>
-      </section>
-
-      <!-- SETTINGS -->
-      <section class="page" id="page-settings">
-        <div class="page-heading">
-          <div><div class="eyebrow">System administration</div><h1>Settings & access</h1><p class="subtitle">Founder account and platform connection information.</p></div>
-        </div>
-        <div class="panel" style="margin-bottom:15px">
-          <h2>Founder account</h2>
-          <div class="activity-row"><span class="muted">Signed-in email</span><strong id="settingsEmail">—</strong></div>
-          <div class="activity-row"><span class="muted">Access role</span><span class="pill active">admin</span></div>
-          <div class="activity-row"><span class="muted">Authentication</span><span class="pill active">Supabase Auth</span></div>
-        </div>
-        <div class="panel">
-          <h2>Security reminder</h2>
-          <p class="subtitle">The dashboard checks your profile role, but database security must also be enforced through Supabase Row Level Security policies. Never place a service-role or secret key in this HTML file.</p>
-          <p class="subtitle">Only trusted founder accounts should have the admin role.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Name</th><th>Email</th><th>Role</th><th>Phone</th><th>Joined</th></tr>
+            </thead>
+            <tbody id="usersTable">
+              <tr><td colspan="5" class="empty-state">Loading users...</td></tr>
+            </tbody>
+          </table>
         </div>
       </section>
 
-    </div>
-  </main>
-</div>
+      <!-- SYSTEM -->
+      <section class="section" id="section-system">
+        <div class="section-heading">
+          <div>
+            <h2>System and security</h2>
+            <p>Review the current administrative foundation.</p>
+          </div>
+        </div>
 
-<div id="toast"></div>
+        <div class="module-grid">
+          <div class="module-card">
+            <i class="fa-solid fa-user-shield"></i>
+            <h3>Administrator access</h3>
+            <p>Access is checked using the Supabase zep_is_admin() function. Database policies must enforce the same permission.</p>
+            <div class="module-status"><span class="tag success">Access check enabled</span></div>
+          </div>
 
-<script>
-(() => {
-"use strict";
+          <div class="module-card">
+            <i class="fa-solid fa-file-shield"></i>
+            <h3>Verification documents</h3>
+            <p>Student IDs and CIPC documents should be stored in private storage buckets with restricted access.</p>
+            <div class="module-status"><span class="tag warning">Implementation required</span></div>
+          </div>
 
-/* ==========================================================
-   SUPABASE CONFIGURATION
-   Use your project's PUBLIC anon/publishable key.
-   Never use the service_role or secret key in this file.
-========================================================== */
+          <div class="module-card">
+            <i class="fa-solid fa-clipboard-list"></i>
+            <h3>Admin audit log</h3>
+            <p>Record who approved, rejected, suspended or changed each important account or transaction.</p>
+            <div class="module-status"><span class="tag warning">Table required</span></div>
+          </div>
 
-const SUPABASE_URL = "https://qhwjtdsbkjfdgwevemiv.supabase.co";
-const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFod2p0ZHNia2pmZGd3ZXZlbWl2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg1MTM2ODQsImV4cCI6MjEwNDA4OTY4NH0.BauF1Ef7dDUu3JRFSwl4WX3-8AYnIAcEC0nk58ryJTo";
+          <div class="module-card">
+            <i class="fa-solid fa-lock"></i>
+            <h3>Payment security</h3>
+            <p>Keep Paystack secret keys in backend functions. Verify webhooks and use idempotent transaction references.</p>
+            <div class="module-status"><span class="tag warning">Backend verification required</span></div>
+          </div>
+        </div>
 
-/* Exact reset destination. Add this exact URL to Supabase
-   Authentication > URL Configuration > Redirect URLs. */
-const RESET_REDIRECT_URL =
-  "https://www.zepswipe.com/founder-reset-password.html";
+        <div class="panel" style="margin-top:16px">
+          <h3>System configuration</h3>
+          <div class="partner-row">
+            <div><strong>Supabase connection</strong><small>Project database connection</small></div>
+            <span class="tag success" id="connectionStatus">Checking...</span>
+          </div>
+          <div class="partner-row">
+            <div><strong>Administrator verification</strong><small>zep_is_admin() database function</small></div>
+            <span class="tag success">Verified for this session</span>
+          </div>
+          <div class="partner-row">
+            <div><strong>Payment execution</strong><small>Secure backend required</small></div>
+            <span class="tag warning">Not connected here</span>
+          </div>
+        </div>
+      </section>
 
-/* Table names already identified from your project. */
-const TABLES = {
-  profiles: "profiles",
-  jobs: "jobs",
-  services: "services",
-  applications: "job_applications",
-  opportunities: "opportunity_enquiries"
-};
+    </main>
+  </div>
 
-/* Deals are intentionally not queried until their real
-   table name and schema are confirmed. */
+  <div class="toast" id="toast"></div>
 
-const $ = id => document.getElementById(id);
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-let supabaseClient = null;
-let currentUser = null;
+  <script>
+    // =====================================================
+    // ZEP SWIPE FOUNDER HQ
+    // Replace this with your actual Supabase PUBLIC ANON KEY.
+    // NEVER use the Supabase service_role key in frontend code.
+    // =====================================================
 
-let data = {
-  profiles: [],
-  jobs: [],
-  services: [],
-  applications: [],
-  opportunities: []
-};
+    const SUPABASE_URL = "https://qhwjtdsbkjfdgwevemiv.supabase.co";
+    const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
 
-let loadErrors = {};
-
-/* ==========================================================
-   GENERAL HELPERS
-========================================================== */
-
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#039;"
-  })[char]);
-}
-
-function showToast(message, isError = false) {
-  const toast = $("toast");
-  toast.textContent = message;
-  toast.style.display = "block";
-  toast.style.color = isError ? "#ffaaa0" : "var(--lime)";
-  toast.style.borderColor = isError ? "#704039" : "#526b34";
-  clearTimeout(showToast.timer);
-  showToast.timer = setTimeout(() => {
-    toast.style.display = "none";
-  }, 4500);
-}
-
-function showLoginMessage(message, type = "error") {
-  const box = $("loginMessage");
-  box.textContent = message;
-  box.className = "message " + type;
-  box.classList.remove("hidden");
-}
-
-function setButtonLoading(button, loading, text) {
-  button.disabled = loading;
-  button.textContent = loading ? "Please wait..." : text;
-}
-
-function formatDate(value) {
-  if (!value) return "—";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "—";
-  return date.toLocaleDateString("en-ZA", {
-    day:"2-digit",month:"short",year:"numeric"
-  });
-}
-
-function statusPill(status) {
-  const safe = String(status || "unknown").toLowerCase();
-  return `<span class="pill ${escapeHTML(safe)}">${escapeHTML(safe)}</span>`;
-}
-
-function emptyState(message) {
-  return `<div class="empty"><i class="fa-regular fa-folder-open"></i><br>${escapeHTML(message)}</div>`;
-}
-
-function renderError(targetId, message) {
-  $(targetId).innerHTML =
-    `<div class="message error">${escapeHTML(message)}</div>`;
-}
-
-function getNotesObject(row) {
-  if (!row || !row.notes) return {};
-  if (typeof row.notes === "object") return row.notes;
-  try {
-    return JSON.parse(row.notes);
-  } catch {
-    return { raw_notes: row.notes };
-  }
-}
-
-function getQualification(row) {
-  const notes = getNotesObject(row);
-  return notes.qualification || {};
-}
-
-function getContactName(row) {
-  const notes = getNotesObject(row);
-  return notes.contact_name || "Name not supplied";
-}
-
-function getContactEmail(row) {
-  const notes = getNotesObject(row);
-  return notes.contact_email || "—";
-}
-
-function getContactPhone(row) {
-  const notes = getNotesObject(row);
-  return notes.contact_phone || "—";
-}
-
-function getMobilityType(row) {
-  return getQualification(row).mobilityType || "Not specified";
-}
-
-function isMobility(row) {
-  return String(row.category || "").toLowerCase() === "mobility";
-}
-
-function countStatus(rows, status) {
-  return rows.filter(row =>
-    String(row.status || "").toLowerCase() === status
-  ).length;
-}
-
-function countCategory(category) {
-  return data.opportunities.filter(row =>
-    String(row.category || "").toLowerCase() === category
-  ).length;
-}
-
-/* ==========================================================
-   AUTHENTICATION
-========================================================== */
-
-async function verifyAdmin(user) {
-  if (!user) throw new Error("No authenticated user found.");
-
-  const { data: profile, error } = await supabaseClient
-    .from(TABLES.profiles)
-    .select("id,email,full_name,role")
-    .eq("id", user.id)
-    .maybeSingle();
-
-  if (error) {
-    throw new Error("Could not verify your founder profile: " + error.message);
-  }
-
-  if (!profile || String(profile.role).toLowerCase() !== "admin") {
-    await supabaseClient.auth.signOut();
-    throw new Error("This account does not have the admin role in profiles.");
-  }
-
-  return profile;
-}
-
-async function enterDashboard(user) {
-  const profile = await verifyAdmin(user);
-
-  currentUser = user;
-
-  $("loginScreen").classList.add("hidden");
-  $("dashboard").classList.remove("hidden");
-
-  $("adminEmail").textContent = profile.email || user.email || "Founder";
-  $("settingsEmail").textContent = profile.email || user.email || "—";
-
-  await loadAllData();
-}
-
-$("loginForm").addEventListener("submit", async event => {
-  event.preventDefault();
-
-  if (!supabaseClient) {
-    showLoginMessage("Supabase is not configured. Add your public anon/publishable key.");
-    return;
-  }
-
-  const button = $("loginBtn");
-  setButtonLoading(button, true, "Sign in");
-
-  try {
-    const email = $("loginEmail").value.trim();
-    const password = $("loginPassword").value;
-
-    const { data: authData, error } =
-      await supabaseClient.auth.signInWithPassword({ email, password });
-
-    if (error) throw error;
-
-    await enterDashboard(authData.user);
-  } catch (error) {
-    showLoginMessage(error.message || "Unable to sign in.");
-  } finally {
-    setButtonLoading(button, false, "Sign in");
-  }
-});
-
-/* FORGOT PASSWORD */
-$("forgotBtn").addEventListener("click", () => {
-  $("loginPanel").classList.add("hidden");
-  $("forgotPanel").classList.remove("hidden");
-  $("loginMessage").classList.add("hidden");
-  $("resetEmail").value = $("loginEmail").value.trim();
-});
-
-$("backLoginBtn").addEventListener("click", () => {
-  $("forgotPanel").classList.add("hidden");
-  $("loginPanel").classList.remove("hidden");
-  $("loginMessage").classList.add("hidden");
-});
-
-$("forgotForm").addEventListener("submit", async event => {
-  event.preventDefault();
-
-  if (!supabaseClient) {
-    showLoginMessage("Supabase is not configured.");
-    return;
-  }
-
-  const button = $("resetBtn");
-  setButtonLoading(button, true, "Send reset email");
-
-  try {
-    const email = $("resetEmail").value.trim();
-
-    const { error } = await supabaseClient.auth.resetPasswordForEmail(
-      email,
-      {
-        redirectTo: RESET_REDIRECT_URL
-      }
+    const supabase = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_ANON_KEY
     );
 
-    if (error) throw error;
-
-    showLoginMessage(
-      "If this email belongs to an account, a password reset email has been requested. Open the newest email and use its link.",
-      "success"
-    );
-
-  } catch (error) {
-    showLoginMessage("Password reset failed: " + error.message);
-  } finally {
-    setButtonLoading(button, false, "Send reset email");
-  }
-});
-
-$("logoutBtn").addEventListener("click", async () => {
-  if (supabaseClient) await supabaseClient.auth.signOut();
-  currentUser = null;
-  $("dashboard").classList.add("hidden");
-  $("loginScreen").classList.remove("hidden");
-  $("loginPassword").value = "";
-  showToast("You have signed out.");
-});
-
-/* ==========================================================
-   NAVIGATION
-========================================================== */
-
-const pageTitles = {
-  overview:"Overview",
-  approvals:"Approvals Centre",
-  jobs:"Job Management",
-  services:"Service Management",
-  deals:"Business Deals",
-  users:"User Management",
-  applications:"Job Applications",
-  opportunities:"Opportunity Leads",
-  mobility:"Mobility Leads",
-  settings:"Settings & Access"
-};
-
-function showPage(name) {
-  document.querySelectorAll(".page").forEach(page => {
-    page.classList.toggle("active", page.id === "page-" + name);
-  });
-
-  document.querySelectorAll(".nav-btn[data-page]").forEach(button => {
-    button.classList.toggle("active", button.dataset.page === name);
-  });
-
-  $("topTitle").textContent = pageTitles[name] || "Founder Dashboard";
-  $("sidebar").classList.remove("open");
-}
-
-window.showPage = showPage;
-
-document.querySelectorAll(".nav-btn[data-page]").forEach(button => {
-  button.addEventListener("click", () => showPage(button.dataset.page));
-});
-
-$("menuBtn").addEventListener("click", () => {
-  $("sidebar").classList.toggle("open");
-});
-
-/* ==========================================================
-   DATABASE LOADING
-========================================================== */
-
-async function loadTable(tableName) {
-  const { data: rows, error } = await supabaseClient
-    .from(tableName)
-    .select("*")
-    .order("created_at", { ascending:false })
-    .limit(1000);
-
-  if (error) throw error;
-  return rows || [];
-}
-
-async function loadOne(key, tableName) {
-  try {
-    data[key] = await loadTable(tableName);
-    delete loadErrors[key];
-  } catch (error) {
-    data[key] = [];
-    loadErrors[key] = error.message;
-    console.error("Could not load " + tableName, error);
-  }
-}
-
-async function loadAllData() {
-  if (!supabaseClient || !currentUser) return;
-
-  $("refreshBtn").disabled = true;
-  $("refreshBtn").innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
-
-  await Promise.all([
-    loadOne("profiles", TABLES.profiles),
-    loadOne("jobs", TABLES.jobs),
-    loadOne("services", TABLES.services),
-    loadOne("applications", TABLES.applications),
-    loadOne("opportunities", TABLES.opportunities)
-  ]);
-
-  renderAll();
-
-  $("refreshBtn").disabled = false;
-  $("refreshBtn").innerHTML = '<i class="fa-solid fa-rotate"></i>';
-}
-
-window.loadAllData = loadAllData;
-
-$("refreshBtn").addEventListener("click", loadAllData);
-
-/* ==========================================================
-   OVERVIEW
-========================================================== */
-
-function renderOverview() {
-  const mobility = data.opportunities.filter(isMobility);
-  const pendingJobs = countStatus(data.jobs, "pending");
-  const pendingServices = countStatus(data.services, "pending");
-
-  $("statUsers").textContent = loadErrors.profiles ? "!" : data.profiles.length;
-  $("statJobs").textContent = loadErrors.jobs ? "!" : data.jobs.length;
-  $("statServices").textContent = loadErrors.services ? "!" : data.services.length;
-  $("statLeads").textContent = loadErrors.opportunities ? "!" : data.opportunities.length;
-  $("statPendingJobs").textContent = pendingJobs;
-  $("statPendingServices").textContent = pendingServices;
-  $("statMobility").textContent = mobility.length;
-  $("statApplications").textContent = loadErrors.applications ? "!" : data.applications.length;
-
-  $("queueJobs").textContent = pendingJobs;
-  $("queueServices").textContent = pendingServices;
-  $("queueLeads").textContent = data.opportunities.filter(row =>
-    String(row.status || "").toLowerCase() === "new"
-  ).length;
-
-  $("pipelineMobility").textContent = countCategory("mobility");
-  $("pipelineTechnology").textContent = countCategory("technology");
-  $("pipelineHousing").textContent = countCategory("housing");
-  $("pipelineJobs").textContent = countCategory("jobs");
-  $("pipelineFunding").textContent = countCategory("funding");
-  $("pipelineOther").textContent =
-    countCategory("other") + countCategory("education") + countCategory("deals");
-
-  $("approvalJobs").textContent = pendingJobs;
-  $("approvalServices").textContent = pendingServices;
-
-  $("approvalCount").textContent = pendingJobs + pendingServices;
-
-  const errors = Object.entries(loadErrors)
-    .map(([key, message]) => key + ": " + message);
-
-  $("overviewMessage").innerHTML = errors.length
-    ? `<div class="message warning"><strong>Some dashboard data could not be loaded.</strong><br>${errors.map(escapeHTML).join("<br>")}<br>Check the table permissions and RLS policies in Supabase.</div>`
-    : "";
-}
-
-/* ==========================================================
-   JOB MANAGEMENT
-========================================================== */
-
-function renderJobs() {
-  const search = ($("jobSearch").value || "").toLowerCase();
-  const status = $("jobStatusFilter").value;
-
-  const rows = data.jobs.filter(row => {
-    const text = [
-      row.title,row.description,row.category,row.location,
-      row.employment_type,row.status
-    ].join(" ").toLowerCase();
-
-    return (!search || text.includes(search)) &&
-      (!status || String(row.status).toLowerCase() === status);
-  });
-
-  $("jobsTable").innerHTML = rows.length ? `
-    <div class="table-wrap"><table>
-      <thead><tr>
-        <th>Job</th><th>Location</th><th>Compensation</th>
-        <th>Status</th><th>Submitted</th><th>Actions</th>
-      </tr></thead>
-      <tbody>
-      ${rows.map(row => `
-        <tr>
-          <td><strong>${escapeHTML(row.title || "Untitled job")}</strong>
-            <div class="muted">${escapeHTML(row.category || "Uncategorised")} · ${escapeHTML(row.work_type || row.employment_type || "—")}</div>
-            <details class="lead-detail"><summary>View description</summary><pre>${escapeHTML(row.description || "No description")}</pre></details>
-          </td>
-          <td>${escapeHTML(row.location || "—")}</td>
-          <td>${escapeHTML(row.compensation ?? row.budget ?? "—")} ${escapeHTML(row.compensation_type || row.budget_type || "")}</td>
-          <td>${statusPill(row.status)}</td>
-          <td>${formatDate(row.created_at)}</td>
-          <td><div class="row-actions">
-            ${row.status === "pending" ? `
-              <button class="action approve" data-action="job" data-id="${escapeHTML(row.id)}" data-status="active">Approve</button>
-              <button class="action reject" data-action="job" data-id="${escapeHTML(row.id)}" data-status="rejected">Reject</button>
-            ` : ""}
-            ${row.status === "active" ? `
-              <button class="action" data-action="job" data-id="${escapeHTML(row.id)}" data-status="closed">Close</button>
-            ` : ""}
-          </div></td>
-        </tr>
-      `).join("")}
-      </tbody>
-    </table></div>
-  ` : emptyState(loadErrors.jobs ? "Jobs could not be loaded. Check Supabase permissions." : "No jobs match this filter.");
-}
-
-async function updateJob(id, status) {
-  const allowed = ["active","rejected","closed"];
-  if (!allowed.includes(status)) return;
-
-  if (!confirm("Change this job status to " + status + "?")) return;
-
-  const { error } = await supabaseClient
-    .from(TABLES.jobs)
-    .update({ status, updated_at:new Date().toISOString() })
-    .eq("id", id);
-
-  if (error) {
-    showToast("Job update failed: " + error.message, true);
-    return;
-  }
-
-  showToast("Job status updated.");
-  await loadAllData();
-}
-
-/* ==========================================================
-   SERVICE MANAGEMENT
-========================================================== */
-
-function renderServices() {
-  const search = ($("serviceSearch").value || "").toLowerCase();
-  const status = $("serviceStatusFilter").value;
-
-  const rows = data.services.filter(row => {
-    const text = [
-      row.title,row.description,row.category,row.status
-    ].join(" ").toLowerCase();
-
-    return (!search || text.includes(search)) &&
-      (!status || String(row.status).toLowerCase() === status);
-  });
-
-  $("servicesTable").innerHTML = rows.length ? `
-    <div class="table-wrap"><table>
-      <thead><tr>
-        <th>Service</th><th>Category</th><th>Price</th>
-        <th>Status</th><th>Submitted</th><th>Actions</th>
-      </tr></thead>
-      <tbody>
-      ${rows.map(row => `
-        <tr>
-          <td><strong>${escapeHTML(row.title || "Untitled service")}</strong>
-            <div class="muted">${escapeHTML(row.description || "No description").slice(0,130)}</div>
-          </td>
-          <td>${escapeHTML(row.category || "—")}</td>
-          <td>R${escapeHTML(row.price ?? "—")}</td>
-          <td>${statusPill(row.status)}</td>
-          <td>${formatDate(row.created_at)}</td>
-          <td><div class="row-actions">
-            ${row.status === "pending" ? `
-              <button class="action approve" data-action="service" data-id="${escapeHTML(row.id)}" data-status="active">Approve</button>
-              <button class="action reject" data-action="service" data-id="${escapeHTML(row.id)}" data-status="rejected">Reject</button>
-            ` : ""}
-            ${row.status === "active" ? `
-              <button class="action" data-action="service" data-id="${escapeHTML(row.id)}" data-status="paused">Pause</button>
-            ` : ""}
-            ${row.status === "paused" ? `
-              <button class="action approve" data-action="service" data-id="${escapeHTML(row.id)}" data-status="active">Reactivate</button>
-            ` : ""}
-          </div></td>
-        </tr>
-      `).join("")}
-      </tbody>
-    </table></div>
-  ` : emptyState(loadErrors.services ? "Services could not be loaded. Check Supabase permissions." : "No services match this filter.");
-}
-
-async function updateService(id, status) {
-  /* The existing services status constraint must allow the
-     requested value. If it does not, Supabase will return
-     the database constraint error instead of silently failing. */
-
-  const allowed = ["active","paused","completed","rejected"];
-  if (!allowed.includes(status)) return;
-
-  if (!confirm("Change this service status to " + status + "?")) return;
-
-  const { error } = await supabaseClient
-    .from(TABLES.services)
-    .update({ status, updated_at:new Date().toISOString() })
-    .eq("id", id);
-
-  if (error) {
-    showToast("Service update failed: " + error.message, true);
-    return;
-  }
-
-  showToast("Service status updated.");
-  await loadAllData();
-}
-
-/* ==========================================================
-   PENDING APPROVAL TABLES
-========================================================== */
-
-function renderPendingTables() {
-  const jobs = data.jobs.filter(row => row.status === "pending");
-  const services = data.services.filter(row => row.status === "pending");
-
-  $("pendingJobsTable").innerHTML = jobs.length ? `
-    <div class="table-wrap"><table>
-      <thead><tr><th>Job</th><th>Location</th><th>Submitted</th><th>Action</th></tr></thead>
-      <tbody>${jobs.map(row => `
-        <tr>
-          <td><strong>${escapeHTML(row.title)}</strong><div class="muted">${escapeHTML(row.category || "")}</div></td>
-          <td>${escapeHTML(row.location || "—")}</td>
-          <td>${formatDate(row.created_at)}</td>
-          <td><div class="row-actions">
-            <button class="action approve" data-action="job" data-id="${escapeHTML(row.id)}" data-status="active">Approve</button>
-            <button class="action reject" data-action="job" data-id="${escapeHTML(row.id)}" data-status="rejected">Reject</button>
-          </div></td>
-        </tr>`).join("")}</tbody>
-    </table></div>
-  ` : emptyState("There are no pending jobs.");
-
-  $("pendingServicesTable").innerHTML = services.length ? `
-    <div class="table-wrap"><table>
-      <thead><tr><th>Service</th><th>Category</th><th>Price</th><th>Action</th></tr></thead>
-      <tbody>${services.map(row => `
-        <tr>
-          <td><strong>${escapeHTML(row.title)}</strong><div class="muted">${escapeHTML(row.description || "").slice(0,90)}</div></td>
-          <td>${escapeHTML(row.category || "—")}</td>
-          <td>R${escapeHTML(row.price ?? "—")}</td>
-          <td><div class="row-actions">
-            <button class="action approve" data-action="service" data-id="${escapeHTML(row.id)}" data-status="active">Approve</button>
-            <button class="action reject" data-action="service" data-id="${escapeHTML(row.id)}" data-status="rejected">Reject</button>
-          </div></td>
-        </tr>`).join("")}</tbody>
-    </table></div>
-  ` : emptyState("There are no pending services.");
-}
-
-/* ==========================================================
-   USER MANAGEMENT
-========================================================== */
-
-function renderUsers() {
-  const search = ($("userSearch").value || "").toLowerCase();
-  const role = $("userRoleFilter").value;
-
-  const rows = data.profiles.filter(row => {
-    const text = [
-      row.full_name,row.email,row.university,row.role,row.username
-    ].join(" ").toLowerCase();
-
-    return (!search || text.includes(search)) &&
-      (!role || row.role === role);
-  });
-
-  $("usersTable").innerHTML = rows.length ? `
-    <div class="table-wrap"><table>
-      <thead><tr><th>User</th><th>Role</th><th>University</th><th>Verification</th><th>Joined</th></tr></thead>
-      <tbody>${rows.map(row => `
-        <tr>
-          <td><strong>${escapeHTML(row.full_name || "Unnamed user")}</strong><div class="muted">${escapeHTML(row.email || "No email")}</div></td>
-          <td>${escapeHTML(row.role || "—")}</td>
-          <td>${escapeHTML(row.university || "—")}</td>
-          <td>${statusPill(row.verification_status || (row.is_verified ? "verified" : "not submitted"))}</td>
-          <td>${formatDate(row.created_at)}</td>
-        </tr>`).join("")}</tbody>
-    </table></div>
-  ` : emptyState(loadErrors.profiles ? "Profiles could not be loaded. Check RLS." : "No users found.");
-}
-
-/* ==========================================================
-   JOB APPLICATIONS
-========================================================== */
-
-function renderApplications() {
-  const search = ($("applicationSearch").value || "").toLowerCase();
-  const status = $("applicationStatusFilter").value;
-
-  const rows = data.applications.filter(row => {
-    const text = [
-      row.job_id,row.student_id,row.customer_id,row.cover_message,row.status
-    ].join(" ").toLowerCase();
-
-    return (!search || text.includes(search)) &&
-      (!status || row.status === status);
-  });
-
-  $("applicationsTable").innerHTML = rows.length ? `
-    <div class="table-wrap"><table>
-      <thead><tr><th>Application</th><th>Job ID</th><th>Student ID</th><th>Status</th><th>Submitted</th></tr></thead>
-      <tbody>${rows.map(row => `
-        <tr>
-          <td><strong>${escapeHTML(row.id)}</strong>
-            <details class="lead-detail"><summary>Cover message</summary><pre>${escapeHTML(row.cover_message || "No cover message")}</pre></details>
-          </td>
-          <td>${escapeHTML(row.job_id)}</td>
-          <td>${escapeHTML(row.student_id)}</td>
-          <td>${statusPill(row.status)}</td>
-          <td>${formatDate(row.created_at)}</td>
-        </tr>`).join("")}</tbody>
-    </table></div>
-  ` : emptyState(loadErrors.applications ? "Applications could not be loaded. Check RLS." : "No applications found.");
-}
-
-/* ==========================================================
-   OPPORTUNITY LEADS
-========================================================== */
-
-function leadRow(row) {
-  const notes = getNotesObject(row);
-  const qualification = getQualification(row);
-
-  return `
-    <tr>
-      <td>
-        <strong>${escapeHTML(getContactName(row))}</strong>
-        <div class="muted">${escapeHTML(getContactEmail(row))}</div>
-        <div class="muted">${escapeHTML(getContactPhone(row))}</div>
-      </td>
-      <td>${escapeHTML(row.category || "—")}</td>
-      <td>${escapeHTML(row.city || "—")}</td>
-      <td>${escapeHTML(row.timing || "—")}</td>
-      <td>${statusPill(row.status)}</td>
-      <td>${formatDate(row.created_at)}</td>
-      <td>
-        <details class="lead-detail">
-          <summary>View enquiry</summary>
-          <pre>${escapeHTML(JSON.stringify({
-            goal:row.goal,
-            respondent_type:notes.respondent_type,
-            qualification,
-            consent:row.consent,
-            provider_consent:row.provider_consent,
-            notes:notes
-          },null,2))}</pre>
-        </details>
-      </td>
-    </tr>
-  `;
-}
-
-function renderLeads() {
-  const search = ($("leadSearch").value || "").toLowerCase();
-  const category = $("leadCategoryFilter").value;
-
-  const rows = data.opportunities.filter(row => {
-    const text = [
-      row.category,row.city,row.goal,row.timing,
-      getContactName(row),getContactEmail(row),JSON.stringify(row.notes || "")
-    ].join(" ").toLowerCase();
-
-    return (!search || text.includes(search)) &&
-      (!category || row.category === category);
-  });
-
-  const mobility = data.opportunities.filter(isMobility);
-
-  $("leadTotal").textContent = data.opportunities.length;
-  $("leadNew").textContent = countStatus(data.opportunities, "new");
-  $("leadMobility").textContent = mobility.length;
-  $("leadConsent").textContent = data.opportunities.filter(row =>
-    row.provider_consent === true
-  ).length;
-
-  $("leadsTable").innerHTML = rows.length ? `
-    <div class="table-wrap"><table>
-      <thead><tr><th>Contact</th><th>Category</th><th>City</th><th>Timing</th><th>Status</th><th>Submitted</th><th>Details</th></tr></thead>
-      <tbody>${rows.map(leadRow).join("")}</tbody>
-    </table></div>
-  ` : emptyState(loadErrors.opportunities ? "Opportunity enquiries could not be loaded. Check table permissions and RLS." : "No enquiries match this filter.");
-}
-
-/* ==========================================================
-   MOBILITY LEADS
-========================================================== */
-
-function renderMobility() {
-  const search = ($("mobilitySearch").value || "").toLowerCase();
-  const type = $("mobilityTypeFilter").value;
-
-  const rows = data.opportunities.filter(row => {
-    if (!isMobility(row)) return false;
-
-    const qualification = getQualification(row);
-    const text = [
-      getContactName(row),getContactEmail(row),getContactPhone(row),
-      row.city,row.timing,JSON.stringify(qualification)
-    ].join(" ").toLowerCase();
-
-    return (!search || text.includes(search)) &&
-      (!type || getMobilityType(row) === type);
-  });
-
-  const mobility = data.opportunities.filter(isMobility);
-
-  $("mobTotal").textContent = mobility.length;
-  $("mobPersonal").textContent = mobility.filter(row =>
-    /personal vehicle|vehicle opportunity/i.test(getMobilityType(row))
-  ).length;
-  $("mobInsurance").textContent = mobility.filter(row =>
-    /insurance/i.test(getMobilityType(row))
-  ).length;
-  $("mobTracking").textContent = mobility.filter(row =>
-    /tracking|fleet/i.test(getMobilityType(row))
-  ).length;
-
-  $("mobilityTable").innerHTML = rows.length ? `
-    <div class="table-wrap"><table>
-      <thead><tr><th>Contact</th><th>Enquiry type</th><th>City</th><th>Vehicles</th><th>Timing</th><th>Submitted</th><th>Details</th></tr></thead>
-      <tbody>${rows.map(row => {
-        const q = getQualification(row);
-        return `
-          <tr>
-            <td><strong>${escapeHTML(getContactName(row))}</strong>
-              <div class="muted">${escapeHTML(getContactEmail(row))}</div>
-              <div class="muted">${escapeHTML(getContactPhone(row))}</div>
-            </td>
-            <td>${escapeHTML(getMobilityType(row))}</td>
-            <td>${escapeHTML(row.city || "—")}</td>
-            <td>${escapeHTML(q.vehicleCount || "—")}</td>
-            <td>${escapeHTML(row.timing || "—")}</td>
-            <td>${formatDate(row.created_at)}</td>
-            <td><details class="lead-detail"><summary>View requirements</summary><pre>${escapeHTML(JSON.stringify(q,null,2))}</pre></details></td>
-          </tr>
-        `;
-      }).join("")}</tbody>
-    </table></div>
-  ` : emptyState(loadErrors.opportunities ? "Mobility leads could not be loaded. Check opportunity_enquiries permissions." : "No mobility enquiries match this filter.");
-}
-
-/* ==========================================================
-   RENDER ALL
-========================================================== */
-
-function renderAll() {
-  renderOverview();
-  renderPendingTables();
-  renderJobs();
-  renderServices();
-  renderUsers();
-  renderApplications();
-  renderLeads();
-  renderMobility();
-}
-
-/* ==========================================================
-   TABLE FILTERS
-========================================================== */
-
-[
-  "jobSearch","jobStatusFilter",
-  "serviceSearch","serviceStatusFilter",
-  "userSearch","userRoleFilter",
-  "applicationSearch","applicationStatusFilter",
-  "leadSearch","leadCategoryFilter",
-  "mobilitySearch","mobilityTypeFilter"
-].forEach(id => {
-  $(id).addEventListener("input", () => {
-    if (id.startsWith("job")) renderJobs();
-    if (id.startsWith("service")) renderServices();
-    if (id.startsWith("user")) renderUsers();
-    if (id.startsWith("application")) renderApplications();
-    if (id.startsWith("lead")) renderLeads();
-    if (id.startsWith("mobility")) renderMobility();
-  });
-});
-
-/* ==========================================================
-   ACTION BUTTONS
-========================================================== */
-
-document.addEventListener("click", async event => {
-  const button = event.target.closest("[data-action]");
-  if (!button) return;
-
-  const action = button.dataset.action;
-  const id = button.dataset.id;
-  const status = button.dataset.status;
-
-  button.disabled = true;
-
-  try {
-    if (action === "job") await updateJob(id, status);
-    if (action === "service") await updateService(id, status);
-  } finally {
-    button.disabled = false;
-  }
-});
-
-/* ==========================================================
-   INITIALISE SUPABASE AND RESTORE SESSION
-========================================================== */
-
-async function initialise() {
-  if (!window.supabase) {
-    showLoginMessage("Supabase library did not load. Check your internet connection.");
-    return;
-  }
-
-  if (
-    !SUPABASE_ANON_KEY ||
-    SUPABASE_ANON_KEY === "YOUR_SUPABASE_ANON_KEY"
-  ) {
-    showLoginMessage("Add your Supabase public anon/publishable key in the configuration at the bottom of founder.html.");
-    return;
-  }
-
-  supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_ANON_KEY,
-    {
-      auth: {
-        persistSession:true,
-        autoRefreshToken:true,
-        detectSessionInUrl:true
+    const $ = id => document.getElementById(id);
+
+    let allProfiles = [];
+    let allStudents = [];
+    let allBusinesses = [];
+
+    const pageInfo = {
+      overview: ["Founder Overview", "Your Zep Swipe business at a glance."],
+      students: ["Student Verification", "Review student accounts and verification readiness."],
+      businesses: ["Business Verification", "Review business accounts and verification readiness."],
+      marketplace: ["Marketplace Moderation", "Monitor services, jobs and business deals."],
+      partners: ["Partnerships & Leads", "Manage partner relationships and commercial opportunities."],
+      finance: ["Financial Control", "Monitor subscriptions, orders and wallet transactions."],
+      users: ["User Management", "Review registered accounts and roles."],
+      system: ["System & Security", "Monitor administrative security and backend readiness."]
+    };
+
+    function showToast(message) {
+      const toast = $("toast");
+      toast.textContent = message;
+      toast.style.display = "block";
+      setTimeout(() => toast.style.display = "none", 3500);
+    }
+
+    function safe(value) {
+      if (value === null || value === undefined || value === "") return "—";
+      return String(value);
+    }
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      })[char]);
+    }
+
+    function dateFormat(value) {
+      if (!value) return "—";
+      const date = new Date(value);
+      if (isNaN(date.getTime())) return "—";
+      return date.toLocaleDateString("en-ZA", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+      });
+    }
+
+    function money(value, currency = "ZAR") {
+      if (value === null || value === undefined || value === "") return "—";
+      return new Intl.NumberFormat("en-ZA", {
+        style: "currency",
+        currency
+      }).format(Number(value));
+    }
+
+    function statusTag(status) {
+      const value = String(status || "unknown").toLowerCase();
+
+      let type = "neutral";
+
+      if (["active", "approved", "completed", "paid", "success"].includes(value)) {
+        type = "success";
+      } else if (["pending", "draft", "new", "pending_authorisation"].includes(value)) {
+        type = "warning";
+      } else if (["rejected", "failed", "cancelled", "suspended"].includes(value)) {
+        type = "danger";
+      }
+
+      return `<span class="tag ${type}">${escapeHTML(status || "Unknown")}</span>`;
+    }
+
+    function emptyRow(columns, message) {
+      return `<tr><td colspan="${columns}" class="empty-state">${escapeHTML(message)}</td></tr>`;
+    }
+
+    function setTable(id, rows, columns, renderer) {
+      const target = $(id);
+      if (!target) return;
+
+      if (!rows || !rows.length) {
+        target.innerHTML = emptyRow(columns, "No records found.");
+        return;
+      }
+
+      target.innerHTML = rows.map(renderer).join("");
+    }
+
+    async function countTable(table) {
+      const { count, error } = await supabase
+        .from(table)
+        .select("*", { count: "exact", head: true });
+
+      if (error) {
+        console.warn("Count unavailable:", table, error.message);
+        return null;
+      }
+
+      return count ?? 0;
+    }
+
+    async function loadTable(table, columns = "*", limit = 50) {
+      const { data, error } = await supabase
+        .from(table)
+        .select(columns)
+        .limit(limit);
+
+      if (error) {
+        console.warn("Could not load " + table + ":", error.message);
+        return { data: [], error };
+      }
+
+      return { data: data || [], error: null };
+    }
+
+    function displayCount(id, value) {
+      $(id).textContent = value === null ? "—" : Number(value).toLocaleString("en-ZA");
+    }
+
+    // =====================================================
+    // SECURE ADMIN CHECK
+    // This must be backed by a secure database function and RLS.
+    // A frontend-only role check is not sufficient.
+    // =====================================================
+
+    async function verifyAdmin(user) {
+      const { data, error } = await supabase.rpc("zep_is_admin");
+
+      if (error) {
+        console.error("Admin verification failed:", error);
+        throw new Error(
+          "Administrator verification could not be completed. Check that zep_is_admin() exists and is executable by authenticated users."
+        );
+      }
+
+      if (data !== true) {
+        throw new Error("This account is not authorised to access Founder HQ.");
+      }
+
+      return true;
+    }
+
+    async function startAdminApp(user) {
+      $("loginScreen").style.display = "none";
+      $("app").style.display = "block";
+      $("adminEmail").textContent = user.email || "Founder";
+
+      $("connectionStatus").textContent = "Connected";
+
+      await loadDashboard();
+    }
+
+    async function checkSession() {
+      const { data, error } = await supabase.auth.getSession();
+
+      if (error) {
+        $("loginMessage").textContent = error.message;
+        return;
+      }
+
+      const user = data.session?.user;
+
+      if (!user) return;
+
+      try {
+        await verifyAdmin(user);
+        await startAdminApp(user);
+      } catch (error) {
+        $("loginMessage").textContent = error.message;
+        await supabase.auth.signOut();
       }
     }
-  );
 
-  const { data: sessionData, error } =
-    await supabaseClient.auth.getSession();
+    // =====================================================
+    // LOGIN
+    // =====================================================
 
-  if (error) {
-    showLoginMessage(error.message);
-    return;
-  }
+    $("loginBtn").addEventListener("click", async () => {
+      const email = $("email").value.trim();
+      const password = $("password").value;
+      const message = $("loginMessage");
 
-  if (sessionData.session?.user) {
-    try {
-      await enterDashboard(sessionData.session.user);
-    } catch (error) {
-      $("dashboard").classList.add("hidden");
-      $("loginScreen").classList.remove("hidden");
-      showLoginMessage(error.message);
+      if (!email || !password) {
+        message.textContent = "Enter your email and password.";
+        return;
+      }
+
+      $("loginBtn").disabled = true;
+      $("loginBtn").textContent = "Checking access...";
+      message.textContent = "";
+
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      $("loginBtn").disabled = false;
+      $("loginBtn").textContent = "Sign in securely";
+
+      if (error) {
+        message.textContent = error.message;
+        return;
+      }
+
+      try {
+        await verifyAdmin(data.user);
+        await startAdminApp(data.user);
+      } catch (error) {
+        message.textContent = error.message;
+        await supabase.auth.signOut();
+      }
+    });
+
+    $("password").addEventListener("keydown", event => {
+      if (event.key === "Enter") $("loginBtn").click();
+    });
+
+    $("logoutBtn").addEventListener("click", async () => {
+      await supabase.auth.signOut();
+      location.reload();
+    });
+
+    // =====================================================
+    // NAVIGATION
+    // =====================================================
+
+    document.querySelectorAll(".nav button").forEach(button => {
+      button.addEventListener("click", () => {
+        const section = button.dataset.section;
+
+        document.querySelectorAll(".nav button").forEach(item =>
+          item.classList.remove("active")
+        );
+
+        document.querySelectorAll(".section").forEach(item =>
+          item.classList.remove("active")
+        );
+
+        button.classList.add("active");
+        $("section-" + section).classList.add("active");
+
+        $("pageTitle").textContent = pageInfo[section][0];
+        $("pageSubtitle").textContent = pageInfo[section][1];
+      });
+    });
+
+    // =====================================================
+    // LOAD DASHBOARD
+    // =====================================================
+
+    async function loadDashboard() {
+      $("refreshBtn").disabled = true;
+      $("refreshBtn").innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Loading';
+
+      try {
+        const [
+          profileCount,
+          businessCount,
+          serviceCount,
+          dealCount,
+          orderCount
+        ] = await Promise.all([
+          countTable("profiles"),
+          countTable("businesses"),
+          countTable("services"),
+          countTable("business_deals"),
+          countTable("orders")
+        ]);
+
+        displayCount("statProfiles", profileCount);
+        displayCount("statBusinesses", businessCount);
+        displayCount("statServices", serviceCount);
+        displayCount("statDeals", dealCount);
+
+        displayCount("activityProfiles", profileCount);
+        displayCount("activityBusinesses", businessCount);
+        displayCount("activityServices", serviceCount);
+        displayCount("activityOrders", orderCount);
+
+        await Promise.all([
+          loadProfiles(),
+          loadBusinesses(),
+          loadServices(),
+          loadJobs(),
+          loadDeals(),
+          loadSubscriptions(),
+          loadTransactions(),
+          loadOrders()
+        ]);
+
+      } catch (error) {
+        console.error(error);
+        showToast("Some dashboard information could not be loaded.");
+      }
+
+      $("refreshBtn").disabled = false;
+      $("refreshBtn").innerHTML = '<i class="fa-solid fa-rotate"></i> Refresh';
     }
-  }
-}
 
-supabaseClient = null;
-initialise();
+    // =====================================================
+    // PROFILES / STUDENTS / USERS
+    // =====================================================
 
-})();
-</script>
+    async function loadProfiles() {
+      const result = await loadTable(
+        "profiles",
+        "id,email,role,full_name,phone,university,created_at",
+        100
+      );
+
+      allProfiles = result.data || [];
+
+      const studentProfiles = allProfiles.filter(profile =>
+        profile.role === "student_provider"
+      );
+
+      allStudents = studentProfiles;
+
+      renderStudents(studentProfiles);
+      renderUsers(allProfiles);
+    }
+
+    function renderStudents(rows) {
+      setTable("studentsTable", rows, 5, row => `
+        <tr>
+          <td>${escapeHTML(safe(row.full_name))}</td>
+          <td>${escapeHTML(safe(row.email))}</td>
+          <td>${escapeHTML(safe(row.university))}</td>
+          <td>${statusTag(row.role)}</td>
+          <td>${escapeHTML(dateFormat(row.created_at))}</td>
+        </tr>
+      `);
+    }
+
+    function renderUsers(rows) {
+      setTable("usersTable", rows, 5, row => `
+        <tr>
+          <td>${escapeHTML(safe(row.full_name))}</td>
+          <td>${escapeHTML(safe(row.email))}</td>
+          <td>${statusTag(row.role)}</td>
+          <td>${escapeHTML(safe(row.phone))}</td>
+          <td>${escapeHTML(dateFormat(row.created_at))}</td>
+        </tr>
+      `);
+    }
+
+    // =====================================================
+    // BUSINESSES
+    // =====================================================
+
+    async function loadBusinesses() {
+      const result = await loadTable(
+        "businesses",
+        "id,user_id,business_name,owner_name,email,whatsapp,location,created_at",
+        100
+      );
+
+      allBusinesses = result.data || [];
+      renderBusinesses(allBusinesses);
+    }
+
+    function renderBusinesses(rows) {
+      setTable("businessesTable", rows, 5, row => `
+        <tr>
+          <td>${escapeHTML(safe(row.business_name))}</td>
+          <td>${escapeHTML(safe(row.owner_name))}</td>
+          <td>${escapeHTML(safe(row.email))}</td>
+          <td>${escapeHTML(safe(row.location))}</td>
+          <td>${escapeHTML(dateFormat(row.created_at))}</td>
+        </tr>
+      `);
+    }
+
+    // =====================================================
+    // MARKETPLACE SERVICES
+    // =====================================================
+
+    async function loadServices() {
+      const result = await loadTable(
+        "services",
+        "id,title,category,price,status,created_at",
+        50
+      );
+
+      setTable("servicesTable", result.data, 5, row => `
+        <tr>
+          <td>${escapeHTML(safe(row.title))}</td>
+          <td>${escapeHTML(safe(row.category))}</td>
+          <td>${escapeHTML(money(row.price))}</td>
+          <td>${statusTag(row.status)}</td>
+          <td>${escapeHTML(dateFormat(row.created_at))}</td>
+        </tr>
+      `);
+    }
+
+    // =====================================================
+    // JOBS
+    // =====================================================
+
+    async function loadJobs() {
+      const result = await loadTable(
+        "jobs",
+        "id,title,location,employment_type,work_type,status,created_at",
+        50
+      );
+
+      setTable("jobsTable", result.data, 5, row => `
+        <tr>
+          <td>${escapeHTML(safe(row.title))}</td>
+          <td>${escapeHTML(safe(row.location))}</td>
+          <td>${escapeHTML(safe(row.work_type || row.employment_type))}</td>
+          <td>${statusTag(row.status)}</td>
+          <td>${escapeHTML(dateFormat(row.created_at))}</td>
+        </tr>
+      `);
+    }
+
+    // =====================================================
+    // BUSINESS DEALS
+    // =====================================================
+
+    async function loadDeals() {
+      const result = await loadTable(
+        "business_deals",
+        "id,title,category,claims,status,created_at",
+        50
+      );
+
+      setTable("dealsTable", result.data, 5, row => `
+        <tr>
+          <td>${escapeHTML(safe(row.title))}</td>
+          <td>${escapeHTML(safe(row.category))}</td>
+          <td>${escapeHTML(safe(row.claims))}</td>
+          <td>${statusTag(row.status)}</td>
+          <td>${escapeHTML(dateFormat(row.created_at))}</td>
+        </tr>
+      `);
+    }
+
+    // =====================================================
+    // SUBSCRIPTIONS
+    // =====================================================
+
+    async function loadSubscriptions() {
+      const result = await loadTable(
+        "business_subscriptions",
+        "id,business_id,owner_id,plan_name,amount,currency,status,next_billing_at,created_at",
+        50
+      );
+
+      const rows = result.data || [];
+
+      setTable("subscriptionsTable", rows, 5, row => `
+        <tr>
+          <td>${escapeHTML(safe(row.business_id))}</td>
+          <td>${escapeHTML(safe(row.plan_name))}</td>
+          <td>${escapeHTML(money(Number(row.amount || 0) / 100, row.currency || "ZAR"))}</td>
+          <td>${statusTag(row.status)}</td>
+          <td>${escapeHTML(dateFormat(row.next_billing_at))}</td>
+        </tr>
+      `);
+
+      const overview = $("overviewSubscriptions");
+
+      if (!rows.length) {
+        overview.innerHTML = '<div class="empty-state">No subscription records found.</div>';
+        return;
+      }
+
+      overview.innerHTML = rows.slice(0, 5).map(row => `
+        <div class="partner-row">
+          <div>
+            <strong>${escapeHTML(safe(row.plan_name))}</strong>
+            <small>${escapeHTML(safe(row.business_id))}</small>
+          </div>
+          <div>
+            ${statusTag(row.status)}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // =====================================================
+    // WALLET TRANSACTIONS
+    // =====================================================
+
+    async function loadTransactions() {
+      const result = await loadTable(
+        "wallet_transactions",
+        "id,user_id,transaction_type,direction,amount,description,status,created_at",
+        50
+      );
+
+      setTable("transactionsTable", result.data, 6, row => `
+        <tr>
+          <td>${escapeHTML(safe(row.user_id))}</td>
+          <td>${escapeHTML(safe(row.transaction_type))}</td>
+          <td>${escapeHTML(safe(row.direction))}</td>
+          <td>${escapeHTML(money(row.amount))}</td>
+          <td>${statusTag(row.status)}</td>
+          <td>${escapeHTML(dateFormat(row.created_at))}</td>
+        </tr>
+      `);
+    }
+
+    // =====================================================
+    // ORDERS
+    // =====================================================
+
+    async function loadOrders() {
+      const result = await loadTable(
+        "orders",
+        "id,customer_id,provider_id,title,amount,status,payment_status,created_at",
+        50
+      );
+
+      setTable("ordersTable", result.data, 6, row => `
+        <tr>
+          <td>${escapeHTML(safe(row.title || row.id))}</td>
+          <td>${escapeHTML(safe(row.customer_id))}</td>
+          <td>${escapeHTML(safe(row.provider_id))}</td>
+          <td>${escapeHTML(money(row.amount))}</td>
+          <td>${statusTag(row.payment_status)}</td>
+          <td>${statusTag(row.status)}</td>
+        </tr>
+      `);
+    }
+
+    // =====================================================
+    // SEARCH FILTERS
+    // =====================================================
+
+    $("studentSearch").addEventListener("input", event => {
+      const term = event.target.value.toLowerCase();
+
+      renderStudents(allStudents.filter(row =>
+        [
+          row.full_name,
+          row.email,
+          row.university
+        ].join(" ").toLowerCase().includes(term)
+      ));
+    });
+
+    $("businessSearch").addEventListener("input", event => {
+      const term = event.target.value.toLowerCase();
+
+      renderBusinesses(allBusinesses.filter(row =>
+        [
+          row.business_name,
+          row.owner_name,
+          row.email,
+          row.location
+        ].join(" ").toLowerCase().includes(term)
+      ));
+    });
+
+    $("userSearch").addEventListener("input", event => {
+      const term = event.target.value.toLowerCase();
+
+      renderUsers(allProfiles.filter(row =>
+        [
+          row.full_name,
+          row.email,
+          row.role,
+          row.phone
+        ].join(" ").toLowerCase().includes(term)
+      ));
+    });
+
+    $("refreshBtn").addEventListener("click", async () => {
+      await loadDashboard();
+      showToast("Dashboard refreshed.");
+    });
+
+    // =====================================================
+    // AUTH SESSION CHANGES
+    // =====================================================
+
+    supabase.auth.onAuthStateChange(async (event, session) => {
+      if (event === "SIGNED_OUT" || !session) {
+        $("app").style.display = "none";
+        $("loginScreen").style.display = "grid";
+      }
+    });
+
+    // Start
+    checkSession();
+  </script>
 
 </body>
 </html>
