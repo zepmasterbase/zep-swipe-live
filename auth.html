@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,19 +14,15 @@
 
 <style>
 :root{
-  --bg:#070707;
-  --panel:#111310;
-  --line:#2b3027;
-  --lime:#b8ff3b;
-  --white:#f7f8f5;
-  --muted:#a5a99f;
+  --bg:#070707;--panel:#111310;--line:#2b3027;
+  --lime:#b8ff3b;--white:#f7f8f5;--muted:#a5a99f;
 }
 *{box-sizing:border-box}
 html{min-height:100%;background:var(--bg)}
 body{
   margin:0;min-height:100vh;min-height:100dvh;
   background:radial-gradient(ellipse at 12% 15%,#192311,transparent 38%),
-             radial-gradient(ellipse at 90% 90%,#171c12,transparent 34%),var(--bg);
+  radial-gradient(ellipse at 90% 90%,#171c12,transparent 34%),var(--bg);
   color:var(--white);font-family:'DM Sans',sans-serif;
   display:flex;flex-direction:column;
 }
@@ -35,8 +32,8 @@ button,input,select{font:inherit}
 button{touch-action:manipulation}
 header{padding:20px 24px}
 .brand{
-  display:flex;align-items:center;gap:12px;
-  width:max-content;max-width:100%;margin:auto;color:var(--white)
+  display:flex;align-items:center;gap:12px;width:max-content;
+  max-width:100%;margin:auto;color:var(--white)
 }
 .brand img{width:55px;height:55px;object-fit:contain;border-radius:10px}
 .brand strong{font:700 22px 'Space Grotesk',sans-serif;letter-spacing:-.8px}
@@ -51,42 +48,21 @@ main{width:min(480px,calc(100% - 30px));margin:22px auto 40px;flex:1}
 }
 h1{font:700 clamp(30px,7vw,42px)/1.1 'Space Grotesk',sans-serif;letter-spacing:-1.5px;margin:15px 0 9px}
 .intro p{font-size:14px;line-height:1.7;color:var(--muted);margin:0}
-.panel{
-  background:#111310f2;border:1px solid var(--line);
-  border-radius:20px;padding:25px;box-shadow:0 24px 90px #0008
-}
-.tabs{
-  display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;
-  background:#080908;border:1px solid #292d26;border-radius:12px;margin-bottom:22px
-}
-.tab{
-  min-height:46px;border:0;border-radius:9px;padding:12px;
-  background:transparent;color:var(--muted);font-weight:800;font-size:13px;cursor:pointer
-}
+.panel{background:#111310f2;border:1px solid var(--line);border-radius:20px;padding:25px;box-shadow:0 24px 90px #0008}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;background:#080908;border:1px solid #292d26;border-radius:12px;margin-bottom:22px}
+.tab{min-height:46px;border:0;border-radius:9px;padding:12px;background:transparent;color:var(--muted);font-weight:800;font-size:13px;cursor:pointer}
 .tab.active{background:var(--lime);color:#10140a}
 label{display:block;font-size:13px;font-weight:700;margin:15px 0 7px}
-input,select{
-  display:block;width:100%;min-height:48px;border:1px solid #363b32;
-  border-radius:10px;padding:12px;background:#090a09;color:var(--white);
-  outline:none;font-size:16px
-}
+input,select{display:block;width:100%;min-height:48px;border:1px solid #363b32;border-radius:10px;padding:12px;background:#090a09;color:var(--white);outline:none;font-size:16px}
 input:focus,select:focus{border-color:var(--lime);box-shadow:0 0 0 2px #b8ff3b20}
 input::placeholder{color:#858a80}
 .hint{font-size:12px;color:var(--muted);line-height:1.6;margin-top:7px}
 .hidden{display:none!important}
-.primary{
-  display:block;width:100%;min-height:50px;margin-top:20px;border:0;
-  border-radius:11px;background:var(--lime);color:#10140a;
-  font-size:15px;font-weight:800;cursor:pointer;padding:13px
-}
+.primary{display:block;width:100%;min-height:50px;margin-top:20px;border:0;border-radius:11px;background:var(--lime);color:#10140a;font-size:15px;font-weight:800;cursor:pointer;padding:13px}
 .primary:hover{background:#d6ff86}
 .primary:disabled{opacity:.6;cursor:wait}
 .forgot{text-align:right;margin-top:12px;font-size:13px}
-.message{
-  display:none;border:1px solid #3c482f;background:#151c10;color:#e4f5d2;
-  padding:13px;border-radius:10px;font-size:13px;line-height:1.6;
-  margin-bottom:14px;overflow-wrap:anywhere
-}
+.message{display:none;border:1px solid #3c482f;background:#151c10;color:#e4f5d2;padding:13px;border-radius:10px;font-size:13px;line-height:1.6;margin-bottom:14px;overflow-wrap:anywhere}
 .message.show{display:block}
 .message.error{border-color:#673b3b;background:#211111;color:#ffd0d0}
 .divider{height:1px;background:#292d26;margin:20px 0}
@@ -196,16 +172,14 @@ footer a{margin:0 8px}
 <script>
 'use strict';
 
-/*
-  ZEP SWIPE AUTHENTICATION
-  Use only your Supabase public publishable/anon key.
-  Never put a service_role or secret key in this file.
-*/
 const SUPABASE_URL = 'https://qhwjtdsbkjfdgwevemiv.supabase.co';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFod2p0ZHNia2pmZGd3ZXZlbWl2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg1MTM2ODQsImV4cCI6MjEwNDA4OTY4NH0.BauF1Ef7dDUu3JRFSwl4WX3-8AYnIAcEC0nk58ryJTo';
+
+/* Replace this with your Supabase public publishable/anon key. */
+const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(window.location.search);
+
 let mode = params.get('mode') === 'signup' ? 'signup' : 'login';
 let busy = false;
 let client = null;
@@ -214,7 +188,9 @@ $('year').textContent = new Date().getFullYear();
 
 function showMessage(text, isError = false) {
   const box = $('message');
-  box.textContent = text;
+
+  /* textContent prevents supplied text from being interpreted as HTML. */
+  box.textContent = String(text);
   box.classList.add('show');
   box.classList.toggle('error', isError);
 }
@@ -254,30 +230,39 @@ function setMode(nextMode) {
 
 function updateRoleFields() {
   const role = $('role').value;
+
   $('studentFields').classList.toggle('hidden', role !== 'student_provider');
   $('businessFields').classList.toggle('hidden', role !== 'business');
+
   $('university').required = mode === 'signup' && role === 'student_provider';
   $('businessName').required = mode === 'signup' && role === 'business';
 }
 
+/*
+  Redirect protection:
+  Never return a URL supplied by the browser query string.
+  Only return fixed, approved local page names.
+*/
 function safeNext() {
   const candidate = params.get('next') || '';
-  const allowed = [
-    'index.html',
-    'opportunity.html',
-    'marketplace.html',
-    'mobility.html',
-    'account.html'
-  ];
 
-  if (!candidate || candidate.includes('://') || candidate.startsWith('//')) return '';
+  const allowedPages = Object.freeze({
+    'index.html': 'index.html',
+    'marketplace.html': 'marketplace.html',
+    'mobility.html': 'mobility.html',
+    'account.html': 'account.html'
+  });
 
-  const page = candidate.split(/[?#]/)[0];
-  return allowed.includes(page) ? candidate : '';
+  if (!Object.prototype.hasOwnProperty.call(allowedPages, candidate)) {
+    return 'account.html';
+  }
+
+  return allowedPages[candidate];
 }
 
 function goToAccount() {
-  window.location.replace(safeNext() || 'account.html');
+  const destination = safeNext();
+  window.location.replace(destination);
 }
 
 function configureSupabase() {
@@ -287,9 +272,10 @@ function configureSupabase() {
   }
 
   if (
-    !SUPABASE_URL.startsWith('https://') ||
+    SUPABASE_URL !== 'https://qhwjtdsbkjfdgwevemiv.supabase.co' ||
     !SUPABASE_ANON_KEY ||
-    SUPABASE_ANON_KEY === 'PASTE_YOUR_SUPABASE_PUBLIC_KEY_HERE'
+    SUPABASE_ANON_KEY === 'YOUR_SUPABASE_ANON_KEY' ||
+    SUPABASE_ANON_KEY === 'YOUR_AMON_KEY'
   ) {
     showMessage('Authentication is not configured. Add your Supabase public publishable/anon key to auth.html.', true);
     return;
@@ -344,7 +330,8 @@ $('forgotLink').addEventListener('click', async event => {
 
     showMessage('If an account exists for that email, a password-reset email will be sent. Check your inbox and spam folder.');
   } catch (error) {
-    showMessage(error.message || 'Could not request a password reset. Please try again.', true);
+    console.error('Password reset request failed:', error);
+    showMessage('Could not request a password reset. Please try again.', true);
   } finally {
     button.disabled = false;
   }
@@ -425,7 +412,7 @@ $('authForm').addEventListener('submit', async event => {
           .maybeSingle();
 
         if (profileError) {
-          throw new Error('Account created, but the profile role could not be read. Check profiles RLS policies: ' + profileError.message);
+          throw new Error('Account created, but the profile role could not be read. Check profiles RLS policies.');
         }
 
         if (!profile || !profile.role) {
@@ -456,7 +443,7 @@ $('authForm').addEventListener('submit', async event => {
       .maybeSingle();
 
     if (profileError) {
-      throw new Error('Signed in, but the profile role could not be read. Check profiles RLS policies: ' + profileError.message);
+      throw new Error('Signed in, but the profile role could not be read. Check profiles RLS policies.');
     }
 
     if (!profile || !profile.role) {
@@ -481,12 +468,18 @@ configureSupabase();
 
 /* Existing sessions can continue to the shared account page. */
 (async function checkExistingSession() {
-  if (!client || params.has('code') || params.has('recovery') || window.location.hash.includes('type=recovery')) {
+  if (
+    !client ||
+    params.has('code') ||
+    params.has('recovery') ||
+    window.location.hash.includes('type=recovery')
+  ) {
     return;
   }
 
   try {
     const { data, error } = await client.auth.getSession();
+
     if (error) throw error;
     if (!data.session) return;
 
@@ -500,7 +493,7 @@ configureSupabase();
       goToAccount();
     }
   } catch (error) {
-    console.warn('Could not check existing session.', error);
+    console.warn('Could not check existing session.');
   }
 })();
 </script>
