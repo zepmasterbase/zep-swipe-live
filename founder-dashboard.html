@@ -1,0 +1,1976 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070707">
+<meta name="description" content="Zep Swipe Founder Administration Dashboard">
+<title>Founder Dashboard | Zep Swipe</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root {
+  --bg:#080908;
+  --sidebar:#0d0e0c;
+  --panel:#121410;
+  --panel2:#181a15;
+  --lime:#b8ff3b;
+  --text:#f4f5ef;
+  --muted:#96998e;
+  --border:rgba(255,255,255,.09);
+  --red:#ff7777;
+  --yellow:#ffd36a;
+  --green:#8df5a5;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+}
+
+button,input,select { font:inherit; }
+
+button { cursor:pointer; }
+
+.app {
+  min-height:100vh;
+  display:flex;
+}
+
+.sidebar {
+  width:255px;
+  background:var(--sidebar);
+  border-right:1px solid var(--border);
+  padding:23px 15px;
+  position:fixed;
+  inset:0 auto 0 0;
+  z-index:30;
+  display:flex;
+  flex-direction:column;
+  overflow-y:auto;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:0 9px 26px;
+  border-bottom:1px solid var(--border);
+}
+
+.brand img {
+  width:43px;
+  height:43px;
+  object-fit:contain;
+  border-radius:8px;
+}
+
+.brand-name {
+  font-family:'Space Grotesk',sans-serif;
+  font-weight:800;
+  font-size:17px;
+  letter-spacing:1px;
+}
+
+.brand-sub {
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:1.5px;
+  margin-top:3px;
+}
+
+.nav-label {
+  color:#6e7267;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.5px;
+  padding:24px 10px 10px;
+  text-transform:uppercase;
+}
+
+.nav {
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+
+.nav button {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  border:0;
+  background:transparent;
+  color:#aeb0a7;
+  text-align:left;
+  padding:12px 11px;
+  border-radius:10px;
+  font-size:13px;
+  font-weight:600;
+  transition:.2s;
+}
+
+.nav button:hover,
+.nav button.active {
+  color:var(--lime);
+  background:rgba(184,255,59,.09);
+}
+
+.nav-icon {
+  width:20px;
+  text-align:center;
+  font-size:16px;
+}
+
+.sidebar-bottom {
+  margin-top:auto;
+  padding-top:22px;
+}
+
+.admin-card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:13px;
+  border-radius:12px;
+  margin-bottom:12px;
+  overflow-wrap:anywhere;
+}
+
+.admin-card strong {
+  display:block;
+  font-size:12px;
+}
+
+.admin-card span {
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  margin-top:5px;
+}
+
+.logout-btn {
+  width:100%;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:11px;
+  color:#ddd;
+  background:transparent;
+  font-size:12px;
+  font-weight:700;
+}
+
+.logout-btn:hover {
+  border-color:var(--red);
+  color:var(--red);
+}
+
+.main {
+  width:calc(100% - 255px);
+  margin-left:255px;
+  min-width:0;
+}
+
+.topbar {
+  height:75px;
+  padding:0 30px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  position:sticky;
+  top:0;
+  background:rgba(8,9,8,.94);
+  backdrop-filter:blur(16px);
+  z-index:20;
+}
+
+.topbar-left {
+  display:flex;
+  align-items:center;
+  gap:13px;
+}
+
+.topbar h1 {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:19px;
+  margin:0;
+}
+
+.topbar small {
+  color:var(--muted);
+  font-size:11px;
+}
+
+.topbar-right {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.live {
+  color:var(--lime);
+  font-size:11px;
+  font-weight:700;
+}
+
+.live::before {
+  content:"";
+  display:inline-block;
+  width:7px;
+  height:7px;
+  background:var(--lime);
+  border-radius:50%;
+  margin-right:7px;
+}
+
+.menu-toggle {
+  display:none;
+  border:1px solid var(--border);
+  background:var(--panel);
+  color:white;
+  border-radius:9px;
+  padding:8px 11px;
+}
+
+.content {
+  max-width:1500px;
+  padding:30px;
+  margin:auto;
+}
+
+.welcome {
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:20px;
+  margin-bottom:27px;
+}
+
+.welcome h2 {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:29px;
+  letter-spacing:-1px;
+  margin:0 0 8px;
+}
+
+.welcome p {
+  color:var(--muted);
+  font-size:13px;
+  margin:0;
+}
+
+.date-label {
+  color:var(--muted);
+  font-size:12px;
+}
+
+.section { display:none; }
+.section.active { display:block; }
+
+.section-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:20px;
+}
+
+.section-heading h2 {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:23px;
+  margin:0 0 6px;
+}
+
+.section-heading p {
+  color:var(--muted);
+  font-size:12px;
+  margin:0;
+  line-height:1.6;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;
+  margin-bottom:26px;
+}
+
+.stat {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:19px;
+  min-width:0;
+}
+
+.stat-label {
+  color:var(--muted);
+  font-size:11px;
+  font-weight:600;
+}
+
+.stat-value {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:29px;
+  font-weight:700;
+  margin-top:13px;
+  overflow-wrap:anywhere;
+}
+
+.stat-note {
+  color:#777b70;
+  font-size:10px;
+  margin-top:6px;
+}
+
+.panel {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:20px;
+  margin-bottom:20px;
+  min-width:0;
+}
+
+.panel-title {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:16px;
+  font-weight:700;
+  margin-bottom:16px;
+}
+
+.quick-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+}
+
+.quick-btn {
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:12px;
+  color:var(--text);
+  text-align:left;
+  padding:16px;
+  min-height:90px;
+}
+
+.quick-btn:hover {
+  border-color:var(--lime);
+}
+
+.quick-btn strong {
+  display:block;
+  font-size:13px;
+  margin-bottom:7px;
+}
+
+.quick-btn span {
+  color:var(--muted);
+  font-size:11px;
+}
+
+.toolbar {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:15px;
+}
+
+.search {
+  flex:1;
+  min-width:180px;
+  height:42px;
+  border:1px solid var(--border);
+  background:var(--panel);
+  color:white;
+  border-radius:9px;
+  padding:0 12px;
+  outline:none;
+}
+
+.search:focus,
+select:focus {
+  border-color:var(--lime);
+}
+
+select {
+  height:42px;
+  border:1px solid var(--border);
+  background:var(--panel);
+  color:white;
+  border-radius:9px;
+  padding:0 12px;
+  outline:none;
+  max-width:100%;
+}
+
+.table-wrap {
+  overflow-x:auto;
+  width:100%;
+}
+
+table {
+  width:100%;
+  border-collapse:collapse;
+  min-width:720px;
+}
+
+th {
+  color:#85897d;
+  text-align:left;
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  padding:13px 12px;
+  border-bottom:1px solid var(--border);
+}
+
+td {
+  padding:14px 12px;
+  border-bottom:1px solid rgba(255,255,255,.055);
+  font-size:12px;
+  vertical-align:middle;
+}
+
+td strong { font-size:12px; }
+
+td small {
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  margin-top:4px;
+}
+
+.status {
+  display:inline-flex;
+  align-items:center;
+  border-radius:20px;
+  padding:5px 9px;
+  font-size:10px;
+  font-weight:800;
+  background:#292b25;
+  color:#ddd;
+  text-transform:capitalize;
+}
+
+.status.approved,
+.status.verified,
+.status.paid,
+.status.completed,
+.status.converted {
+  background:rgba(141,245,165,.10);
+  color:var(--green);
+}
+
+.status.pending,
+.status.submitted,
+.status.under_review {
+  background:rgba(255,211,106,.10);
+  color:var(--yellow);
+}
+
+.status.rejected,
+.status.failed,
+.status.unqualified {
+  background:rgba(255,119,119,.10);
+  color:var(--red);
+}
+
+.action-group {
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+}
+
+.btn {
+  border:1px solid var(--border);
+  background:var(--panel2);
+  color:white;
+  border-radius:8px;
+  padding:8px 10px;
+  font-size:10px;
+  font-weight:800;
+}
+
+.btn:hover { border-color:var(--lime); }
+
+.btn.primary {
+  background:var(--lime);
+  color:#10120b;
+  border-color:var(--lime);
+}
+
+.btn.danger {
+  color:var(--red);
+  border-color:rgba(255,119,119,.3);
+}
+
+.btn:disabled {
+  opacity:.45;
+  cursor:not-allowed;
+}
+
+.notice {
+  display:none;
+  padding:13px 15px;
+  margin-bottom:18px;
+  border-radius:10px;
+  font-size:12px;
+  line-height:1.6;
+  overflow-wrap:anywhere;
+}
+
+.notice.show { display:block; }
+
+.notice.error {
+  background:rgba(255,119,119,.09);
+  color:#ffb4b4;
+  border:1px solid rgba(255,119,119,.2);
+}
+
+.notice.success {
+  background:rgba(184,255,59,.08);
+  color:var(--lime);
+  border:1px solid rgba(184,255,59,.2);
+}
+
+.notice.info {
+  background:rgba(255,255,255,.04);
+  color:#c8cabe;
+  border:1px solid var(--border);
+}
+
+.empty {
+  padding:35px 15px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.loading {
+  padding:25px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.mobile-nav {
+  display:none;
+}
+
+.detail-card {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+
+.detail {
+  background:var(--panel2);
+  border-radius:10px;
+  padding:13px;
+}
+
+.detail span {
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  margin-bottom:6px;
+}
+
+.detail strong {
+  font-size:12px;
+  overflow-wrap:anywhere;
+}
+
+.footer {
+  text-align:center;
+  padding:25px;
+  color:#686c62;
+  font-size:10px;
+}
+
+.overlay {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.72);
+  z-index:25;
+}
+
+.overlay.show { display:block; }
+
+@media(max-width:1100px) {
+  .stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+
+@media(max-width:760px) {
+  .sidebar {
+    transform:translateX(-100%);
+    transition:transform .25s;
+    width:270px;
+  }
+
+  .sidebar.open { transform:translateX(0); }
+
+  .main {
+    width:100%;
+    margin-left:0;
+  }
+
+  .topbar {
+    height:65px;
+    padding:0 16px;
+  }
+
+  .menu-toggle { display:block; }
+
+  .topbar h1 { font-size:16px; }
+
+  .topbar small { display:none; }
+
+  .content { padding:22px 15px 100px; }
+
+  .welcome {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .welcome h2 { font-size:25px; }
+
+  .stats { gap:9px; }
+
+  .stat { padding:14px; }
+
+  .stat-value { font-size:24px; }
+
+  .quick-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+
+  .section-heading {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .mobile-nav {
+    position:fixed;
+    z-index:19;
+    bottom:0;
+    left:0;
+    right:0;
+    height:66px;
+    background:rgba(13,14,12,.97);
+    border-top:1px solid var(--border);
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+
+  .mobile-nav button {
+    background:none;
+    border:0;
+    color:#999d91;
+    font-size:9px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:5px;
+  }
+
+  .mobile-nav button span { font-size:17px; }
+
+  .mobile-nav button.active { color:var(--lime); }
+
+  .panel { padding:14px; }
+
+  .date-label { font-size:10px; }
+}
+
+@media(max-width:380px) {
+  .stats { grid-template-columns:1fr 1fr; }
+  .quick-grid { grid-template-columns:1fr; }
+  .detail-card { grid-template-columns:1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <img src="assets/images/zep-logo.jpeg" alt="Zep Swipe"
+           onerror="this.style.display='none'">
+      <div>
+        <div class="brand-name">ZEP SWIPE</div>
+        <div class="brand-sub">FOUNDER CONTROL CENTRE</div>
+      </div>
+    </div>
+
+    <div class="nav-label">Management</div>
+
+    <nav class="nav" id="sideNav">
+      <button class="active" data-section="overview"><span class="nav-icon">⌂</span>Overview</button>
+      <button data-section="students"><span class="nav-icon">♙</span>Students</button>
+      <button data-section="businesses"><span class="nav-icon">▣</span>Businesses</button>
+      <button data-section="deals"><span class="nav-icon">✦</span>Deal approvals</button>
+      <button data-section="marketplace"><span class="nav-icon">▤</span>Marketplace</button>
+      <button data-section="mobility"><span class="nav-icon">↗</span>Mobility leads</button>
+    </nav>
+
+    <div class="nav-label">Finance & Platform</div>
+
+    <nav class="nav">
+      <button data-section="payments"><span class="nav-icon">◈</span>Payments</button>
+      <button data-section="payouts"><span class="nav-icon">⇧</span>Student payouts</button>
+      <button data-section="rewards"><span class="nav-icon">★</span>Mobility rewards</button>
+      <button data-section="admins"><span class="nav-icon">♧</span>Administrators</button>
+      <button data-section="settings"><span class="nav-icon">⚙</span>Settings & audit</button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="admin-card">
+        <strong>Founder session</strong>
+        <span id="adminEmail">Checking account...</span>
+        <span style="color:var(--lime)">● Admin access verified</span>
+      </div>
+      <button class="logout-btn" id="logoutButton">Sign out securely</button>
+    </div>
+  </aside>
+
+  <div class="overlay" id="overlay"></div>
+
+  <main class="main">
+
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" id="menuToggle">☰</button>
+        <div>
+          <h1 id="pageTitle">Overview</h1>
+          <small>Zep Swipe Administration</small>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="live">Secure session</span>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <div id="globalNotice" class="notice" role="status" aria-live="polite"></div>
+
+      <!-- OVERVIEW -->
+      <section class="section active" id="section-overview">
+        <div class="welcome">
+          <div>
+            <h2>Welcome, Founder.</h2>
+            <p>Manage your marketplace, student community, business partners and mobility activity.</p>
+          </div>
+          <div class="date-label" id="todayDate"></div>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-label">Total registered students</div>
+            <div class="stat-value" id="statStudents">—</div>
+            <div class="stat-note">From student profiles</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Registered businesses</div>
+            <div class="stat-value" id="statBusinesses">—</div>
+            <div class="stat-note">From business profiles</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Pending student reviews</div>
+            <div class="stat-value" id="statStudentPending">—</div>
+            <div class="stat-note">Awaiting verification</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Pending deal approvals</div>
+            <div class="stat-value" id="statDeals">—</div>
+            <div class="stat-note">Awaiting review</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Total mobility leads</div>
+            <div class="stat-value" id="statLeads">—</div>
+            <div class="stat-note">All partner categories</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Qualified mobility leads</div>
+            <div class="stat-value" id="statQualified">—</div>
+            <div class="stat-note">Marked qualified</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Payment records</div>
+            <div class="stat-value" id="statPayments">—</div>
+            <div class="stat-note">Recorded transactions</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Pending payout requests</div>
+            <div class="stat-value" id="statPayouts">—</div>
+            <div class="stat-note">Awaiting review</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">Quick administration</div>
+          <div class="quick-grid">
+            <button class="quick-btn" data-go="students">
+              <strong>Student verification</strong>
+              <span>Review uploaded student documents</span>
+            </button>
+            <button class="quick-btn" data-go="businesses">
+              <strong>Business verification</strong>
+              <span>Review business applications</span>
+            </button>
+            <button class="quick-btn" data-go="deals">
+              <strong>Deal approvals</strong>
+              <span>Approve submitted business deals</span>
+            </button>
+            <button class="quick-btn" data-go="mobility">
+              <strong>Mobility leads</strong>
+              <span>Monitor Cartrack, GWM and Haval</span>
+            </button>
+            <button class="quick-btn" data-go="payments">
+              <strong>Payment monitoring</strong>
+              <span>Review payment records</span>
+            </button>
+            <button class="quick-btn" data-go="payouts">
+              <strong>Student payouts</strong>
+              <span>Review withdrawal requests</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">Platform administration</div>
+          <p style="font-size:12px;color:var(--muted);line-height:1.8;margin:0">
+            Use the navigation to review applications, manage marketplace activity,
+            monitor mobility enquiries and reconcile platform finances.
+            All figures are retrieved from the connected database when available.
+          </p>
+        </div>
+      </section>
+
+      <!-- STUDENTS -->
+      <section class="section" id="section-students">
+        <div class="section-heading">
+          <div>
+            <h2>Student verification</h2>
+            <p>Review student applications and uploaded proof of current registration.</p>
+          </div>
+          <button class="btn" onclick="loadSection('students')">↻ Refresh</button>
+        </div>
+        <div class="notice info show">
+          Student ID documents should be stored in a private Supabase Storage bucket.
+          Open a document only when necessary to verify the application.
+        </div>
+        <div class="toolbar">
+          <input class="search" id="studentSearch" placeholder="Search student name or email...">
+          <select id="studentFilter">
+            <option value="all">All applications</option>
+            <option value="pending">Pending</option>
+            <option value="approved">Approved</option>
+            <option value="rejected">Rejected</option>
+          </select>
+        </div>
+        <div class="panel">
+          <div id="studentsTable" class="loading">Loading student applications...</div>
+        </div>
+      </section>
+
+      <!-- BUSINESSES -->
+      <section class="section" id="section-businesses">
+        <div class="section-heading">
+          <div>
+            <h2>Business verification</h2>
+            <p>Review businesses before allowing them to publish deals.</p>
+          </div>
+          <button class="btn" onclick="loadSection('businesses')">↻ Refresh</button>
+        </div>
+        <div class="toolbar">
+          <input class="search" id="businessSearch" placeholder="Search business name...">
+          <select id="businessFilter">
+            <option value="all">All applications</option>
+            <option value="pending">Pending</option>
+            <option value="verified">Verified</option>
+            <option value="rejected">Rejected</option>
+          </select>
+        </div>
+        <div class="panel">
+          <div id="businessesTable" class="loading">Loading businesses...</div>
+        </div>
+      </section>
+
+      <!-- DEALS -->
+      <section class="section" id="section-deals">
+        <div class="section-heading">
+          <div>
+            <h2>Deal approvals</h2>
+            <p>Review submitted deals before they appear in the public Deals dashboard.</p>
+          </div>
+          <button class="btn" onclick="loadSection('deals')">↻ Refresh</button>
+        </div>
+        <div class="toolbar">
+          <input class="search" id="dealSearch" placeholder="Search deal title...">
+          <select id="dealFilter">
+            <option value="all">All deals</option>
+            <option value="pending">Pending</option>
+            <option value="approved">Approved</option>
+            <option value="rejected">Rejected</option>
+          </select>
+        </div>
+        <div class="panel">
+          <div id="dealsTable" class="loading">Loading deals...</div>
+        </div>
+      </section>
+
+      <!-- MARKETPLACE -->
+      <section class="section" id="section-marketplace">
+        <div class="section-heading">
+          <div>
+            <h2>Marketplace activity</h2>
+            <p>Monitor student services and customer job listings.</p>
+          </div>
+          <button class="btn" onclick="loadSection('marketplace')">↻ Refresh</button>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Student services</div>
+          <div id="servicesTable" class="loading">Loading services...</div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Customer jobs</div>
+          <div id="jobsTable" class="loading">Loading jobs...</div>
+        </div>
+      </section>
+
+      <!-- MOBILITY -->
+      <section class="section" id="section-mobility">
+        <div class="section-heading">
+          <div>
+            <h2>Mobility leads</h2>
+            <p>Monitor enquiries and conversion progress across mobility partners.</p>
+          </div>
+          <button class="btn" onclick="loadSection('mobility')">↻ Refresh</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="stat-label">Cartrack leads</div><div class="stat-value" id="cartrackCount">—</div></div>
+          <div class="stat"><div class="stat-label">GWM leads</div><div class="stat-value" id="gwmCount">—</div></div>
+          <div class="stat"><div class="stat-label">Haval leads</div><div class="stat-value" id="havalCount">—</div></div>
+          <div class="stat"><div class="stat-label">Other partner leads</div><div class="stat-value" id="otherCount">—</div></div>
+        </div>
+        <div class="toolbar">
+          <input class="search" id="mobilitySearch" placeholder="Search lead reference or customer...">
+          <select id="mobilityPartner">
+            <option value="all">All partners</option>
+            <option value="cartrack">Cartrack</option>
+            <option value="gwm">GWM</option>
+            <option value="haval">Haval</option>
+            <option value="other">Other</option>
+          </select>
+          <select id="mobilityStatus">
+            <option value="all">All statuses</option>
+            <option value="submitted">Submitted</option>
+            <option value="qualified">Qualified</option>
+            <option value="contacted">Contacted</option>
+            <option value="call_completed">Call completed</option>
+            <option value="subscribed">Subscribed</option>
+            <option value="converted">Converted</option>
+            <option value="unqualified">Unqualified</option>
+          </select>
+        </div>
+        <div class="panel">
+          <div id="mobilityTable" class="loading">Loading mobility leads...</div>
+        </div>
+        <div class="notice info show">
+          A lead is not automatically a commission. Confirm qualification, specialist call,
+          subscription and partner confirmation before recording a commission as earned.
+        </div>
+      </section>
+
+      <!-- PAYMENTS -->
+      <section class="section" id="section-payments">
+        <div class="section-heading">
+          <div>
+            <h2>Payment monitoring</h2>
+            <p>Review payment records and reconcile successful transactions.</p>
+          </div>
+          <button class="btn" onclick="loadSection('payments')">↻ Refresh</button>
+        </div>
+        <div class="notice info show">
+          Payment status should be updated by verified Paystack webhooks on your backend.
+          This dashboard is read-only for payment records. Do not manually mark a payment
+          successful from the browser.
+        </div>
+        <div class="toolbar">
+          <input class="search" id="paymentSearch" placeholder="Search payment reference...">
+        </div>
+        <div class="panel">
+          <div id="paymentsTable" class="loading">Loading payment records...</div>
+        </div>
+      </section>
+
+      <!-- PAYOUTS -->
+      <section class="section" id="section-payouts">
+        <div class="section-heading">
+          <div>
+            <h2>Student payouts</h2>
+            <p>Review withdrawal requests and record payout decisions.</p>
+          </div>
+          <button class="btn" onclick="loadSection('payouts')">↻ Refresh</button>
+        </div>
+        <div class="notice info show">
+          Approval here should mean internal approval only. Actual bank transfers must be
+          performed through a secure, authorised payment process. Never expose bank details
+          or payment credentials in this dashboard.
+        </div>
+        <div class="panel">
+          <div id="payoutsTable" class="loading">Loading payout requests...</div>
+        </div>
+      </section>
+
+      <!-- REWARDS -->
+      <section class="section" id="section-rewards">
+        <div class="section-heading">
+          <div>
+            <h2>Mobility rewards</h2>
+            <p>Review student and customer reward eligibility and fulfilment.</p>
+          </div>
+          <button class="btn" onclick="loadSection('rewards')">↻ Refresh</button>
+        </div>
+        <div class="notice info show">
+          For the Cartrack R250 reward, verify the completed specialist call,
+          subscription and valid subscription code before approving eligibility.
+        </div>
+        <div class="panel">
+          <div id="rewardsTable" class="loading">Loading rewards...</div>
+        </div>
+      </section>
+
+      <!-- ADMINS -->
+      <section class="section" id="section-admins">
+        <div class="section-heading">
+          <div>
+            <h2>Administrators</h2>
+            <p>View accounts authorised for founder administration.</p>
+          </div>
+          <button class="btn" onclick="loadSection('admins')">↻ Refresh</button>
+        </div>
+        <div class="notice info show">
+          Administrator permissions should be managed through a controlled backend process.
+          Do not grant admin access by changing a public profile role.
+        </div>
+        <div class="panel">
+          <div id="adminsTable" class="loading">Loading administrators...</div>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="section" id="section-settings">
+        <div class="section-heading">
+          <div>
+            <h2>Settings & audit</h2>
+            <p>Review administration activity and system configuration.</p>
+          </div>
+          <button class="btn" onclick="loadSection('settings')">↻ Refresh</button>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Platform configuration</div>
+          <div class="detail-card">
+            <div class="detail"><span>Platform</span><strong>Zep Swipe</strong></div>
+            <div class="detail"><span>Database</span><strong>Supabase</strong></div>
+            <div class="detail"><span>Project reference</span><strong>qhwjtdsbkjfdgwevemiv</strong></div>
+            <div class="detail"><span>Admin verification</span><strong>zep_is_admin()</strong></div>
+            <div class="detail"><span>Payments</span><strong>Paystack integration</strong></div>
+            <div class="detail"><span>Access control</span><strong>Supabase RLS</strong></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Recent administrative activity</div>
+          <div id="auditTable" class="loading">Loading audit records...</div>
+        </div>
+      </section>
+
+    </div>
+
+    <footer class="footer">
+      ZEP SWIPE · DISCOVER. EARN. CONNECT. BUILD.
+    </footer>
+
+  </main>
+</div>
+
+<nav class="mobile-nav" id="mobileNav">
+  <button class="active" data-section="overview"><span>⌂</span>Home</button>
+  <button data-section="students"><span>♙</span>Students</button>
+  <button data-section="deals"><span>✦</span>Deals</button>
+  <button data-section="mobility"><span>↗</span>Mobility</button>
+  <button data-section="payments"><span>◈</span>Finance</button>
+</nav>
+
+<script>
+/* =====================================================
+   ZEP SWIPE FOUNDER DASHBOARD
+   ===================================================== */
+
+const SUPABASE_URL = "https://qhwjtdsbkjfdgwevemiv.supabase.co";
+const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+
+/*
+  Change this to the exact private bucket name used
+  for student ID uploads in Supabase Storage.
+*/
+const STUDENT_DOCUMENT_BUCKET = "student-verification";
+
+/*
+  This dashboard expects the table names and fields
+  documented below. Match them to your actual database.
+*/
+
+const client = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY,
+  {
+    auth: {
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: true
+    }
+  }
+);
+
+let currentUser = null;
+let sectionCache = {};
+let studentRows = [];
+let businessRows = [];
+let dealRows = [];
+let mobilityRows = [];
+
+const TITLES = {
+  overview:"Overview",
+  students:"Student verification",
+  businesses:"Business verification",
+  deals:"Deal approvals",
+  marketplace:"Marketplace",
+  mobility:"Mobility leads",
+  payments:"Payments",
+  payouts:"Student payouts",
+  rewards:"Mobility rewards",
+  admins:"Administrators",
+  settings:"Settings & audit"
+};
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+function formatDate(value) {
+  if (!value) return "—";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "—";
+  return date.toLocaleDateString();
+}
+
+function formatMoney(value, currency = "ZAR") {
+  if (value === null || value === undefined || value === "") return "—";
+  const amount = Number(value);
+  if (!Number.isFinite(amount)) return escapeHTML(value);
+  return new Intl.NumberFormat("en-ZA", {
+    style:"currency",
+    currency:currency,
+    maximumFractionDigits:2
+  }).format(amount);
+}
+
+function showNotice(text, type = "info") {
+  const el = document.getElementById("globalNotice");
+  el.textContent = text;
+  el.className = "notice show " + type;
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function hideNotice() {
+  const el = document.getElementById("globalNotice");
+  el.className = "notice";
+  el.textContent = "";
+}
+
+function statusBadge(status) {
+  const value = String(status || "unknown").toLowerCase();
+  return `<span class="status ${escapeHTML(value)}">${escapeHTML(value.replaceAll("_"," "))}</span>`;
+}
+
+function loading(id, text = "Loading...") {
+  document.getElementById(id).innerHTML =
+    `<div class="loading">${escapeHTML(text)}</div>`;
+}
+
+function errorBox(id, error) {
+  document.getElementById(id).innerHTML =
+    `<div class="empty">Unable to load this section: ${escapeHTML(error.message || error)}</div>`;
+}
+
+function renderTable(id, headers, rows) {
+  const el = document.getElementById(id);
+
+  if (!rows.length) {
+    el.innerHTML = `<div class="empty">No records found.</div>`;
+    return;
+  }
+
+  el.innerHTML = `
+    <div class="table-wrap">
+      <table>
+        <thead><tr>${headers.map(h => `<th>${h}</th>`).join("")}</tr></thead>
+        <tbody>${rows.join("")}</tbody>
+      </table>
+    </div>`;
+}
+
+/* =====================================================
+   SECURITY: VERIFY THE SIGNED-IN USER IS AN ADMIN
+   ===================================================== */
+
+async function verifyAdmin() {
+  if (!SUPABASE_ANON_KEY ||
+      SUPABASE_ANON_KEY === "YOUR_SUPABASE_ANON_KEY") {
+    throw new Error("Add your Supabase public anon/publishable key to the dashboard.");
+  }
+
+  const {data:{session}, error:sessionError} =
+    await client.auth.getSession();
+
+  if (sessionError) throw sessionError;
+
+  if (!session) {
+    window.location.replace("founder.html");
+    return false;
+  }
+
+  currentUser = session.user;
+
+  const {data, error} = await client.rpc("zep_is_admin");
+
+  if (error) {
+    throw new Error("Admin verification failed: " + error.message);
+  }
+
+  if (data !== true) {
+    await client.auth.signOut();
+    window.location.replace("founder.html");
+    return false;
+  }
+
+  document.getElementById("adminEmail").textContent =
+    currentUser.email || "Authorised administrator";
+
+  return true;
+}
+
+/* =====================================================
+   NAVIGATION
+   ===================================================== */
+
+function navigate(section) {
+  if (!TITLES[section]) return;
+
+  document.querySelectorAll(".section").forEach(el => {
+    el.classList.remove("active");
+  });
+
+  document.getElementById("section-" + section).classList.add("active");
+  document.getElementById("pageTitle").textContent = TITLES[section];
+
+  document.querySelectorAll("[data-section]").forEach(button => {
+    button.classList.toggle("active", button.dataset.section === section);
+  });
+
+  document.getElementById("sidebar").classList.remove("open");
+  document.getElementById("overlay").classList.remove("show");
+
+  hideNotice();
+
+  if (section !== "overview") loadSection(section);
+}
+
+document.querySelectorAll("[data-section]").forEach(button => {
+  button.addEventListener("click", () => navigate(button.dataset.section));
+});
+
+document.querySelectorAll("[data-go]").forEach(button => {
+  button.addEventListener("click", () => navigate(button.dataset.go));
+});
+
+document.getElementById("menuToggle").addEventListener("click", () => {
+  document.getElementById("sidebar").classList.toggle("open");
+  document.getElementById("overlay").classList.toggle("show");
+});
+
+document.getElementById("overlay").addEventListener("click", () => {
+  document.getElementById("sidebar").classList.remove("open");
+  document.getElementById("overlay").classList.remove("show");
+});
+
+/* =====================================================
+   DATABASE HELPERS
+   ===================================================== */
+
+async function getRows(table, limit = 100) {
+  const {data, error} = await client
+    .from(table)
+    .select("*")
+    .order("created_at", {ascending:false})
+    .limit(limit);
+
+  if (error) throw error;
+  return data || [];
+}
+
+async function getCount(table, filters = []) {
+  let query = client.from(table).select("*", {
+    count:"exact",
+    head:true
+  });
+
+  filters.forEach(([column, value]) => {
+    query = query.eq(column, value);
+  });
+
+  const {count, error} = await query;
+  if (error) throw error;
+  return count ?? 0;
+}
+
+async function safeCount(table, filters = []) {
+  try {
+    return await getCount(table, filters);
+  } catch (error) {
+    console.warn("Count unavailable:", table, error.message);
+    return "—";
+  }
+}
+
+async function updateStatus(table, id, status, extra = {}) {
+  if (!confirm(`Confirm changing this record to "${status}"?`)) return;
+
+  const {error} = await client
+    .from(table)
+    .update({
+      status,
+      ...extra
+    })
+    .eq("id", id);
+
+  if (error) {
+    showNotice("Action failed: " + error.message, "error");
+    return;
+  }
+
+  showNotice("Record updated successfully.", "success");
+  sectionCache = {};
+  await loadSection(currentSection);
+  await loadOverview();
+}
+
+let currentSection = "overview";
+
+/* =====================================================
+   PRIVATE STUDENT DOCUMENT ACCESS
+   ===================================================== */
+
+async function openStudentDocument(path) {
+  if (!path) {
+    showNotice("No document path is recorded for this application.", "error");
+    return;
+  }
+
+  try {
+    const {data, error} = await client.storage
+      .from(STUDENT_DOCUMENT_BUCKET)
+      .createSignedUrl(path, 60);
+
+    if (error) throw error;
+
+    window.open(data.signedUrl, "_blank", "noopener,noreferrer");
+  } catch (error) {
+    showNotice("Unable to open private document: " + error.message, "error");
+  }
+}
+
+/* =====================================================
+   STUDENT VERIFICATION
+   Expected table: student_verifications
+   Expected fields:
+   id, user_id, student_name, email, institution,
+   status, document_path, created_at
+   ===================================================== */
+
+async function loadStudents() {
+  loading("studentsTable");
+
+  try {
+    studentRows = await getRows("student_verifications");
+
+    const search = (document.getElementById("studentSearch").value || "").toLowerCase();
+    const filter = document.getElementById("studentFilter").value;
+
+    const filtered = studentRows.filter(row => {
+      const text = [
+        row.student_name, row.email, row.institution
+      ].join(" ").toLowerCase();
+
+      return (!search || text.includes(search)) &&
+        (filter === "all" || row.status === filter);
+    });
+
+    const rows = filtered.map(row => `
+      <tr>
+        <td>
+          <strong>${escapeHTML(row.student_name || "Student applicant")}</strong>
+          <small>${escapeHTML(row.email || "")}</small>
+        </td>
+        <td>${escapeHTML(row.institution || "—")}</td>
+        <td>${statusBadge(row.status)}</td>
+        <td>${formatDate(row.created_at)}</td>
+        <td>
+          <div class="action-group">
+            <button class="btn" onclick="openStudentDocument('${escapeHTML(row.document_path || "")}')">View ID</button>
+            <button class="btn primary" onclick="updateStatus('student_verifications','${escapeHTML(row.id)}','approved',{verified_at:new Date().toISOString(),verified_by:currentUser.id})">Approve</button>
+            <button class="btn danger" onclick="updateStatus('student_verifications','${escapeHTML(row.id)}','rejected',{verified_by:currentUser.id})">Reject</button>
+          </div>
+        </td>
+      </tr>`);
+
+    renderTable("studentsTable",
+      ["Student","Institution","Status","Submitted","Review"], rows);
+
+  } catch (error) {
+    errorBox("studentsTable", error);
+  }
+}
+
+/* =====================================================
+   BUSINESS VERIFICATION
+   Expected table: business_verifications
+   Expected fields: id, business_name, email,
+   status, created_at, verified_at, verified_by
+   ===================================================== */
+
+async function loadBusinesses() {
+  loading("businessesTable");
+
+  try {
+    businessRows = await getRows("business_verifications");
+
+    const search = (document.getElementById("businessSearch").value || "").toLowerCase();
+    const filter = document.getElementById("businessFilter").value;
+
+    const filtered = businessRows.filter(row =>
+      (!search || [
+        row.business_name, row.email
+      ].join(" ").toLowerCase().includes(search)) &&
+      (filter === "all" || row.status === filter)
+    );
+
+    const rows = filtered.map(row => `
+      <tr>
+        <td>
+          <strong>${escapeHTML(row.business_name || "Business")}</strong>
+          <small>${escapeHTML(row.email || "")}</small>
+        </td>
+        <td>${statusBadge(row.status)}</td>
+        <td>${formatDate(row.created_at)}</td>
+        <td>
+          <div class="action-group">
+            <button class="btn primary" onclick="updateStatus('business_verifications','${escapeHTML(row.id)}','verified',{verified_at:new Date().toISOString(),verified_by:currentUser.id})">Verify</button>
+            <button class="btn danger" onclick="updateStatus('business_verifications','${escapeHTML(row.id)}','rejected',{verified_by:currentUser.id})">Reject</button>
+          </div>
+        </td>
+      </tr>`);
+
+    renderTable("businessesTable",
+      ["Business","Status","Submitted","Actions"], rows);
+
+  } catch (error) {
+    errorBox("businessesTable", error);
+  }
+}
+
+/* =====================================================
+   DEAL APPROVALS
+   Expected table: deals
+   Expected fields: id, title, business_id, status,
+   created_at
+   ===================================================== */
+
+async function loadDeals() {
+  loading("dealsTable");
+
+  try {
+    dealRows = await getRows("deals");
+
+    const search = (document.getElementById("dealSearch").value || "").toLowerCase();
+    const filter = document.getElementById("dealFilter").value;
+
+    const filtered = dealRows.filter(row =>
+      (!search || String(row.title || "").toLowerCase().includes(search)) &&
+      (filter === "all" || row.status === filter)
+    );
+
+    const rows = filtered.map(row => `
+      <tr>
+        <td><strong>${escapeHTML(row.title || "Untitled deal")}</strong>
+          <small>${escapeHTML(row.business_id || "")}</small></td>
+        <td>${statusBadge(row.status)}</td>
+        <td>${formatDate(row.created_at)}</td>
+        <td><div class="action-group">
+          <button class="btn primary" onclick="updateStatus('deals','${escapeHTML(row.id)}','approved',{approved_at:new Date().toISOString(),approved_by:currentUser.id})">Approve</button>
+          <button class="btn danger" onclick="updateStatus('deals','${escapeHTML(row.id)}','rejected',{approved_by:currentUser.id})">Reject</button>
+        </div></td>
+      </tr>`);
+
+    renderTable("dealsTable",["Deal","Business ID","Submitted","Actions"],rows);
+
+  } catch (error) {
+    errorBox("dealsTable", error);
+  }
+}
+
+/* =====================================================
+   MARKETPLACE
+   Expected tables: services and jobs
+   ===================================================== */
+
+async function loadMarketplace() {
+  loading("servicesTable");
+  loading("jobsTable");
+
+  try {
+    const services = await getRows("services");
+
+    renderTable("servicesTable",
+      ["Service","Student","Status","Created"],
+      services.map(row => `
+        <tr>
+          <td><strong>${escapeHTML(row.title || row.name || "Service")}</strong></td>
+          <td>${escapeHTML(row.student_id || row.user_id || "—")}</td>
+          <td>${statusBadge(row.status)}</td>
+          <td>${formatDate(row.created_at)}</td>
+        </tr>`));
+
+  } catch (error) {
+    errorBox("servicesTable", error);
+  }
+
+  try {
+    const jobs = await getRows("jobs");
+
+    renderTable("jobsTable",
+      ["Job","Customer","Status","Created"],
+      jobs.map(row => `
+        <tr>
+          <td><strong>${escapeHTML(row.title || "Job")}</strong></td>
+          <td>${escapeHTML(row.customer_id || row.user_id || "—")}</td>
+          <td>${statusBadge(row.status)}</td>
+          <td>${formatDate(row.created_at)}</td>
+        </tr>`));
+
+  } catch (error) {
+    errorBox("jobsTable", error);
+  }
+}
+
+/* =====================================================
+   MOBILITY LEADS
+   Expected table: mobility_leads
+   Expected fields: id, lead_reference, customer_name,
+   email, phone, partner, status, created_at
+   ===================================================== */
+
+function normalisePartner(value) {
+  const v = String(value || "").toLowerCase();
+  if (v.includes("cartrack")) return "cartrack";
+  if (v.includes("gwm")) return "gwm";
+  if (v.includes("haval")) return "haval";
+  return "other";
+}
+
+async function loadMobility() {
+  loading("mobilityTable");
+
+  try {
+    mobilityRows = await getRows("mobility_leads");
+
+    const counts = {cartrack:0,gwm:0,haval:0,other:0};
+
+    mobilityRows.forEach(row => {
+      counts[normalisePartner(row.partner)]++;
+    });
+
+    document.getElementById("cartrackCount").textContent = counts.cartrack;
+    document.getElementById("gwmCount").textContent = counts.gwm;
+    document.getElementById("havalCount").textContent = counts.haval;
+    document.getElementById("otherCount").textContent = counts.other;
+
+    const search = (document.getElementById("mobilitySearch").value || "").toLowerCase();
+    const partner = document.getElementById("mobilityPartner").value;
+    const status = document.getElementById("mobilityStatus").value;
+
+    const filtered = mobilityRows.filter(row => {
+      const text = [
+        row.lead_reference, row.customer_name, row.email, row.phone
+      ].join(" ").toLowerCase();
+
+      return (!search || text.includes(search)) &&
+        (partner === "all" || normalisePartner(row.partner) === partner) &&
+        (status === "all" || row.status === status);
+    });
+
+    const rows = filtered.map(row => `
+      <tr>
+        <td>
+          <strong>${escapeHTML(row.lead_reference || row.id)}</strong>
+          <small>${escapeHTML(row.customer_name || "Customer")}</small>
+        </td>
+        <td>${escapeHTML(row.partner || "Other")}</td>
+        <td>${escapeHTML(row.email || row.phone || "—")}</td>
+        <td>${statusBadge(row.status)}</td>
+        <td>${formatDate(row.created_at)}</td>
+        <td>
+          <select aria-label="Update lead status"
+            onchange="updateStatus('mobility_leads','${escapeHTML(row.id)}',this.value)">
+            <option value="">Update status</option>
+            <option value="submitted">Submitted</option>
+            <option value="qualified">Qualified</option>
+            <option value="contacted">Contacted</option>
+            <option value="call_completed">Call completed</option>
+            <option value="subscribed">Subscribed</option>
+            <option value="converted">Converted</option>
+            <option value="unqualified">Unqualified</option>
+          </select>
+        </td>
+      </tr>`);
+
+    renderTable("mobilityTable",
+      ["Lead / Customer","Partner","Contact","Status","Submitted","Update"], rows);
+
+  } catch (error) {
+    errorBox("mobilityTable", error);
+  }
+}
+
+/* =====================================================
+   PAYMENTS
+   Expected table: payments
+   Expected fields: id, reference, amount, currency,
+   status, payment_type, created_at
+   Read only.
+   ===================================================== */
+
+async function loadPayments() {
+  loading("paymentsTable");
+
+  try {
+    const records = await getRows("payments");
+
+    const search = (document.getElementById("paymentSearch").value || "").toLowerCase();
+
+    const filtered = records.filter(row =>
+      !search || String(row.reference || row.id).toLowerCase().includes(search)
+    );
+
+    renderTable("paymentsTable",
+      ["Reference","Type","Amount","Status","Date"],
+      filtered.map(row => `
+        <tr>
+          <td><strong>${escapeHTML(row.reference || row.id)}</strong></td>
+          <td>${escapeHTML(row.payment_type || "Payment")}</td>
+          <td>${formatMoney(row.amount,row.currency || "ZAR")}</td>
+          <td>${statusBadge(row.status)}</td>
+          <td>${formatDate(row.created_at)}</td>
+        </tr>`));
+
+  } catch (error) {
+    errorBox("paymentsTable", error);
+  }
+}
+
+/* =====================================================
+   STUDENT PAYOUTS
+   Expected table: student_payouts
+   Expected fields: id, user_id, amount, currency,
+   status, created_at
+   ===================================================== */
+
+async function loadPayouts() {
+  loading("payoutsTable");
+
+  try {
+    const records = await getRows("student_payouts");
+
+    renderTable("payoutsTable",
+      ["Student","Amount","Status","Requested","Actions"],
+      records.map(row => `
+        <tr>
+          <td><strong>${escapeHTML(row.user_id || "Student")}</strong></td>
+          <td>${formatMoney(row.amount,row.currency || "ZAR")}</td>
+          <td>${statusBadge(row.status)}</td>
+          <td>${formatDate(row.created_at)}</td>
+          <td>
+            <div class="action-group">
+              <button class="btn primary"
+                onclick="updateStatus('student_payouts','${escapeHTML(row.id)}','approved',{reviewed_by:currentUser.id,reviewed_at:new Date().toISOString()})">
+                Approve request
+              </button>
+              <button class="btn danger"
+                onclick="updateStatus('student_payouts','${escapeHTML(row.id)}','rejected',{reviewed_by:currentUser.id,reviewed_at:new Date().toISOString()})">
+                Reject
+              </button>
+            </div>
+          </td>
+        </tr>`));
+
+  } catch (error) {
+    errorBox("payoutsTable", error);
+  }
+}
+
+/* =====================================================
+   MOBILITY REWARDS
+   Expected table: mobility_rewards
+   Expected fields: id, user_id, lead_id, reward_amount,
+   reward_type, status, created_at
+   ===================================================== */
+
+async function loadRewards() {
+  loading("rewardsTable");
+
+  try {
+    const records = await getRows("mobility_rewards");
+
+    renderTable("rewardsTable",
+      ["User","Lead","Reward","Status","Date","Actions"],
+      records.map(row => `
+        <tr>
+          <td>${escapeHTML(row.user_id || "Customer")}</td>
+          <td>${escapeHTML(row.lead_id || "—")}</td>
+          <td>${formatMoney(row.reward_amount,row.currency || "ZAR")}</td>
+          <td>${statusBadge(row.status)}</td>
+          <td>${formatDate(row.created_at)}</td>
+          <td>
+            <div class="action-group">
+              <button class="btn primary"
+                onclick="updateStatus('mobility_rewards','${escapeHTML(row.id)}','approved',{reviewed_by:currentUser.id,reviewed_at:new Date().toISOString()})">
+                Approve eligibility
+              </button>
+              <button class="btn"
+                onclick="updateStatus('mobility_rewards','${escapeHTML(row.id)}','fulfilled',{reviewed_by:currentUser.id,reviewed_at:new Date().toISOString()})">
+                Mark fulfilled
+              </button>
+            </div>
+          </td>
+        </tr>`));
+
+  } catch (error) {
+    errorBox("rewardsTable", error);
+  }
+}
+
+/* =====================================================
+   ADMINISTRATORS
+   Expected table: zep_admins
+   ===================================================== */
+
+async function loadAdmins() {
+  loading("adminsTable");
+
+  try {
+    const records = await getRows("zep_admins");
+
+    renderTable("adminsTable",
+      ["Administrator user ID","Added"],
+      records.map(row => `
+        <tr>
+          <td><strong>${escapeHTML(row.user_id)}</strong></td>
+          <td>${formatDate(row.created_at)}</td>
+        </tr>`));
+
+  } catch (error) {
+    errorBox("adminsTable", error);
+  }
+}
+
+/* =====================================================
+   AUDIT LOG
+   Expected table: admin_audit_logs
+   Expected fields: admin_user_id, action, entity_type,
+   entity_id, created_at
+   ===================================================== */
+
+async function loadAudit() {
+  loading("auditTable");
+
+  try {
+    const records = await getRows("admin_audit_logs");
+
+    renderTable("auditTable",
+      ["Administrator","Action","Record type","Record ID","Date"],
+      records.map(row => `
+        <tr>
+          <td>${escapeHTML(row.admin_user_id || "—")}</td>
+          <td>${escapeHTML(row.action || "—")}</td>
+          <td>${escapeHTML(row.entity_type || "—")}</td>
+          <td>${escapeHTML(row.entity_id || "—")}</td>
+          <td>${formatDate(row.created_at)}</td>
+        </tr>`));
+
+  } catch (error) {
+    errorBox("auditTable", error);
+  }
+}
+
+/* =====================================================
+   LOAD SECTION
+   ===================================================== */
+
+async function loadSection(section) {
+  currentSection = section;
+
+  switch(section) {
+    case "students": return loadStudents();
+    case "businesses": return loadBusinesses();
+    case "deals": return loadDeals();
+    case "marketplace": return loadMarketplace();
+    case "mobility": return loadMobility();
+    case "payments": return loadPayments();
+    case "payouts": return loadPayouts();
+    case "rewards": return loadRewards();
+    case "admins": return loadAdmins();
+    case "settings": return loadAudit();
+  }
+}
+
+/* =====================================================
+   OVERVIEW COUNTS
+   ===================================================== */
+
+async function loadOverview() {
+  const [
+    students,
+    businesses,
+    pendingStudents,
+    pendingDeals,
+    leads,
+    qualified,
+    payments,
+    payouts
+  ] = await Promise.all([
+    safeCount("profiles",[["role","student"]]),
+    safeCount("profiles",[["role","business"]]),
+    safeCount("student_verifications",[["status","pending"]]),
+    safeCount("deals",[["status","pending"]]),
+    safeCount("mobility_leads"),
+    safeCount("mobility_leads",[["status","qualified"]]),
+    safeCount("payments"),
+    safeCount("student_payouts",[["status","pending"]])
+  ]);
+
+  document.getElementById("statStudents").textContent = students;
+  document.getElementById("statBusinesses").textContent = businesses;
+  document.getElementById("statStudentPending").textContent = pendingStudents;
+  document.getElementById("statDeals").textContent = pendingDeals;
+  document.getElementById("statLeads").textContent = leads;
+  document.getElementById("statQualified").textContent = qualified;
+  document.getElementById("statPayments").textContent = payments;
+  document.getElementById("statPayouts").textContent = payouts;
+}
+
+/* =====================================================
+   SEARCH AND FILTER EVENTS
+   ===================================================== */
+
+[
+  ["studentSearch","studentFilter","students",loadStudents],
+  ["businessSearch","businessFilter","businesses",loadBusinesses],
+  ["dealSearch","dealFilter","deals",loadDeals],
+  ["mobilitySearch","mobilityPartner","mobility",loadMobility],
+  ["mobilityStatus",null,"mobility",loadMobility],
+  ["paymentSearch",null,"payments",loadPayments]
+].forEach(([first,second,section,fn]) => {
+  document.getElementById(first).addEventListener("input", () => {
+    if (currentSection === section) fn();
+  });
+
+  if (second) {
+    document.getElementById(second).addEventListener("change", () => {
+      if (currentSection === section) fn();
+    });
+  }
+});
+
+/* =====================================================
+   SIGN OUT
+   ===================================================== */
+
+document.getElementById("logoutButton").addEventListener("click", async () => {
+  if (!confirm("Are you sure you want to sign out?")) return;
+
+  const {error} = await client.auth.signOut();
+
+  if (error) {
+    showNotice("Sign out failed: " + error.message, "error");
+    return;
+  }
+
+  window.location.replace("founder.html");
+});
+
+/* =====================================================
+   START DASHBOARD
+   ===================================================== */
+
+async function startDashboard() {
+  document.getElementById("todayDate").textContent =
+    new Date().toLocaleDateString("en-ZA", {
+      weekday:"long",
+      day:"numeric",
+      month:"long",
+      year:"numeric"
+    });
+
+  try {
+    const authorised = await verifyAdmin();
+
+    if (!authorised) return;
+
+    await loadOverview();
+
+  } catch(error) {
+    console.error(error);
+    showNotice(error.message || "Unable to verify founder access.", "error");
+  }
+}
+
+startDashboard();
+</script>
+
+</body>
+</html>
