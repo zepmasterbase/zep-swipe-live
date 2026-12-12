@@ -1,37 +1,657 @@
 
--- ZEP SWIPE FOUNDER ADMIN VERIFICATION
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070707">
+<meta name="description" content="Secure Zep Swipe founder and administration login.">
+<title>Founder Login | Zep Swipe</title>
 
-CREATE TABLE IF NOT EXISTS public.zep_admins (
-    user_id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
-    created_at TIMESTAMPTZ DEFAULT NOW()
-);
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-ALTER TABLE public.zep_admins ENABLE ROW LEVEL SECURITY;
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
--- Only an authorised admin can read their own admin record.
-DROP POLICY IF EXISTS "Admins can read own admin record"
-ON public.zep_admins;
+<style>
+:root {
+  --bg:#070707;
+  --panel:#10110e;
+  --lime:#b8ff3b;
+  --text:#f5f5f0;
+  --muted:#92958b;
+  --border:rgba(255,255,255,.09);
+  --danger:#ff7777;
+}
 
-CREATE POLICY "Admins can read own admin record"
-ON public.zep_admins
-FOR SELECT
-TO authenticated
-USING (user_id = auth.uid());
+* { box-sizing:border-box; }
 
--- Secure admin verification function.
-CREATE OR REPLACE FUNCTION public.zep_is_admin()
-RETURNS BOOLEAN
-LANGUAGE SQL
-SECURITY DEFINER
-STABLE
-SET search_path = ''
-AS $$
-    SELECT EXISTS (
-        SELECT 1
-        FROM public.zep_admins
-        WHERE user_id = (SELECT auth.uid())
+body {
+  margin:0;
+  min-height:100vh;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+}
+
+button,input { font:inherit; }
+
+.page {
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+}
+
+.visual {
+  min-height:100vh;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:45px;
+  overflow:hidden;
+  background:
+    linear-gradient(180deg,rgba(0,0,0,.30),rgba(0,0,0,.88)),
+    url("assets/images/hero-campus.jpeg") center/cover no-repeat;
+}
+
+.visual::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,rgba(184,255,59,.08),transparent 55%);
+  pointer-events:none;
+}
+
+.visual > * {
+  position:relative;
+  z-index:1;
+}
+
+.logo {
+  width:150px;
+  max-height:75px;
+  object-fit:contain;
+  border-radius:10px;
+}
+
+.visual-content {
+  max-width:540px;
+  padding-bottom:35px;
+}
+
+.eyebrow {
+  color:var(--lime);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.visual h1 {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(38px,5vw,68px);
+  line-height:1.04;
+  letter-spacing:-2px;
+  margin:18px 0;
+}
+
+.visual h1 span { color:var(--lime); }
+
+.visual-content p {
+  color:#d0d0c9;
+  line-height:1.8;
+  max-width:430px;
+  font-size:15px;
+}
+
+.visual-footer {
+  color:#aaa;
+  font-size:12px;
+}
+
+.login-side {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:35px;
+}
+
+.login-box {
+  width:100%;
+  max-width:430px;
+}
+
+.mobile-logo {
+  display:none;
+  width:130px;
+  max-height:65px;
+  object-fit:contain;
+  margin-bottom:35px;
+}
+
+.tag {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 12px;
+  border:1px solid rgba(184,255,59,.25);
+  border-radius:30px;
+  color:var(--lime);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+.tag-dot {
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--lime);
+  box-shadow:0 0 10px var(--lime);
+}
+
+h2 {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:36px;
+  letter-spacing:-1px;
+  margin:23px 0 8px;
+}
+
+.subtitle {
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.7;
+  margin:0 0 30px;
+}
+
+.field { margin-bottom:20px; }
+
+label {
+  display:block;
+  font-size:13px;
+  font-weight:700;
+  margin-bottom:9px;
+}
+
+.input-wrap { position:relative; }
+
+input {
+  width:100%;
+  height:54px;
+  padding:0 15px;
+  background:#151612;
+  border:1px solid var(--border);
+  border-radius:12px;
+  color:white;
+  outline:none;
+  transition:.2s;
+}
+
+input:focus {
+  border-color:var(--lime);
+  box-shadow:0 0 0 3px rgba(184,255,59,.08);
+}
+
+input::placeholder { color:#686b62; }
+
+.password-input { padding-right:75px; }
+
+.show-password {
+  position:absolute;
+  right:12px;
+  top:50%;
+  transform:translateY(-50%);
+  background:none;
+  border:0;
+  color:var(--lime);
+  cursor:pointer;
+  font-size:12px;
+  font-weight:700;
+}
+
+.forgot {
+  display:block;
+  margin-top:11px;
+  text-align:right;
+  color:var(--lime);
+  font-size:12px;
+  font-weight:700;
+  text-decoration:none;
+  cursor:pointer;
+}
+
+.forgot:hover { text-decoration:underline; }
+
+.submit-btn {
+  width:100%;
+  min-height:56px;
+  margin-top:8px;
+  border:0;
+  border-radius:12px;
+  background:var(--lime);
+  color:#10120b;
+  font-weight:900;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.submit-btn:hover {
+  background:#ceff76;
+  transform:translateY(-1px);
+}
+
+.submit-btn:disabled {
+  opacity:.6;
+  cursor:not-allowed;
+  transform:none;
+}
+
+.message {
+  display:none;
+  margin:18px 0;
+  padding:13px 14px;
+  border-radius:10px;
+  font-size:13px;
+  line-height:1.6;
+}
+
+.message.error {
+  display:block;
+  color:#ffb0b0;
+  background:rgba(255,80,80,.09);
+  border:1px solid rgba(255,80,80,.2);
+}
+
+.message.success {
+  display:block;
+  color:var(--lime);
+  background:rgba(184,255,59,.08);
+  border:1px solid rgba(184,255,59,.2);
+}
+
+.security-note {
+  display:flex;
+  gap:10px;
+  margin-top:25px;
+  padding:15px;
+  background:#11120f;
+  border:1px solid var(--border);
+  border-radius:12px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
+}
+
+.security-note span { color:var(--lime); }
+
+.back-link {
+  display:inline-block;
+  margin-top:25px;
+  color:#aaa;
+  text-decoration:none;
+  font-size:13px;
+}
+
+.back-link:hover { color:var(--lime); }
+
+.bottom {
+  display:none;
+  text-align:center;
+  color:#777;
+  font-size:11px;
+  margin-top:35px;
+}
+
+@media(max-width:850px) {
+  .page { grid-template-columns:1fr; }
+  .visual { display:none; }
+  .login-side {
+    min-height:100vh;
+    padding:35px 22px;
+    align-items:center;
+  }
+  .login-box { max-width:440px; }
+  .mobile-logo { display:block; }
+  .bottom { display:block; }
+}
+
+@media(max-width:380px) {
+  h2 { font-size:30px; }
+  .login-side { padding:25px 17px; }
+}
+</style>
+</head>
+
+<body>
+
+<main class="page">
+
+  <section class="visual">
+    <img class="logo"
+         src="assets/images/zep-logo.jpeg"
+         alt="Zep Swipe"
+         onerror="this.style.display='none'">
+
+    <div class="visual-content">
+      <div class="eyebrow">Founder Administration</div>
+      <h1>Build the future.<br><span>Lead the movement.</span></h1>
+      <p>
+        Manage the Zep Swipe marketplace, review platform activity,
+        oversee business verification and help grow the student community.
+      </p>
+    </div>
+
+    <div class="visual-footer">
+      DISCOVER. EARN. CONNECT. BUILD. &nbsp; | &nbsp; ZEP SWIPE
+    </div>
+  </section>
+
+  <section class="login-side">
+    <div class="login-box">
+
+      <img class="mobile-logo"
+           src="assets/images/zep-logo.jpeg"
+           alt="Zep Swipe"
+           onerror="this.style.display='none'">
+
+      <div class="tag">
+        <span class="tag-dot"></span>
+        Restricted access
+      </div>
+
+      <h2>Founder Login</h2>
+
+      <p class="subtitle">
+        Sign in using your authorised founder account to access
+        the Zep Swipe administration dashboard.
+      </p>
+
+      <form id="founderForm">
+
+        <div class="field">
+          <label for="email">Founder email address</label>
+          <input
+            id="email"
+            type="email"
+            placeholder="Enter your founder email"
+            autocomplete="username"
+            required>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+
+          <div class="input-wrap">
+            <input
+              id="password"
+              class="password-input"
+              type="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required>
+
+            <button
+              class="show-password"
+              type="button"
+              id="togglePassword">
+              Show
+            </button>
+          </div>
+
+          <a class="forgot" href="#" id="forgotPassword">
+            Forgot your password?
+          </a>
+        </div>
+
+        <div id="message" class="message" role="alert" aria-live="polite"></div>
+
+        <button class="submit-btn" id="loginButton" type="submit">
+          Sign in securely
+        </button>
+
+      </form>
+
+      <div class="security-note">
+        <span>●</span>
+        <div>
+          <strong>Protected founder access</strong><br>
+          Only accounts authorised by Zep Swipe administration
+          can access the founder dashboard.
+        </div>
+      </div>
+
+      <a href="index.html" class="back-link">← Back to Zep Swipe</a>
+
+      <div class="bottom">
+        © 2026 Zep Swipe. All rights reserved.
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<script>
+/* ==========================================
+   ZEP SWIPE SUPABASE CONFIGURATION
+   ========================================== */
+
+const SUPABASE_URL = "https://qhwjtdsbkjfdgwevemiv.supabase.co";
+
+/* Replace with your Supabase PUBLIC anon/publishable key. */
+const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+
+/* Change this if your actual dashboard filename differs. */
+const FOUNDER_DASHBOARD = "founder-dashboard.html";
+
+/* ==========================================
+   INITIALISE SUPABASE
+   ========================================== */
+
+const messageBox = document.getElementById("message");
+const loginButton = document.getElementById("loginButton");
+const founderForm = document.getElementById("founderForm");
+
+let supabaseClient = null;
+
+function showMessage(message, type = "error") {
+  messageBox.textContent = message;
+  messageBox.className = "message " + type;
+}
+
+function clearMessage() {
+  messageBox.textContent = "";
+  messageBox.className = "message";
+}
+
+function setLoading(loading) {
+  loginButton.disabled = loading;
+  loginButton.textContent = loading
+    ? "Verifying access..."
+    : "Sign in securely";
+}
+
+function initialiseSupabase() {
+  if (!window.supabase) {
+    throw new Error("Supabase library failed to load. Refresh the page and try again.");
+  }
+
+  if (
+    !SUPABASE_ANON_KEY ||
+    SUPABASE_ANON_KEY === "YOUR_SUPABASE_ANON_KEY"
+  ) {
+    throw new Error("Please add your Supabase public anon/publishable key in founder.html.");
+  }
+
+  if (!supabaseClient) {
+    supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_ANON_KEY,
+      {
+        auth: {
+          persistSession: true,
+          autoRefreshToken: true,
+          detectSessionInUrl: true
+        }
+      }
     );
-$$;
+  }
 
-REVOKE ALL ON FUNCTION public.zep_is_admin() FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.zep_is_admin() TO authenticated;
+  return supabaseClient;
+}
+
+/* ==========================================
+   VERIFY FOUNDER ADMIN PERMISSION
+   ========================================== */
+
+async function verifyFounderAccess(client) {
+  const { data, error } = await client.rpc("zep_is_admin");
+
+  if (error) {
+    console.error("Admin verification error:", error);
+
+    throw new Error(
+      "Your login was successful, but admin verification failed. " +
+      "Please check that the zep_is_admin() function exists in Supabase."
+    );
+  }
+
+  if (data !== true) {
+    await client.auth.signOut();
+
+    throw new Error(
+      "This account is not authorised for founder access. " +
+      "Please contact the platform administrator."
+    );
+  }
+
+  return true;
+}
+
+/* ==========================================
+   LOGIN FORM
+   ========================================== */
+
+founderForm.addEventListener("submit", async function(event) {
+  event.preventDefault();
+  clearMessage();
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  if (!email || !password) {
+    showMessage("Please enter your email address and password.");
+    return;
+  }
+
+  setLoading(true);
+
+  try {
+    const client = initialiseSupabase();
+
+    const { data, error } = await client.auth.signInWithPassword({
+      email: email,
+      password: password
+    });
+
+    if (error) {
+      throw new Error(error.message);
+    }
+
+    if (!data.user) {
+      throw new Error("Login could not be completed. Please try again.");
+    }
+
+    await verifyFounderAccess(client);
+
+    showMessage("Founder access verified. Opening dashboard...", "success");
+
+    window.location.replace(FOUNDER_DASHBOARD);
+
+  } catch (error) {
+    console.error("Founder login error:", error);
+    showMessage(error.message || "Unable to sign in. Please try again.");
+    setLoading(false);
+  }
+});
+
+/* ==========================================
+   PASSWORD VISIBILITY
+   ========================================== */
+
+document.getElementById("togglePassword").addEventListener("click", function() {
+  const passwordInput = document.getElementById("password");
+
+  const visible = passwordInput.type === "text";
+
+  passwordInput.type = visible ? "password" : "text";
+  this.textContent = visible ? "Show" : "Hide";
+});
+
+/* ==========================================
+   PASSWORD RESET
+   ========================================== */
+
+document.getElementById("forgotPassword").addEventListener("click", async function(event) {
+  event.preventDefault();
+  clearMessage();
+
+  const email = document.getElementById("email").value.trim();
+
+  if (!email) {
+    showMessage("Enter your founder email address first, then select Forgot your password.");
+    document.getElementById("email").focus();
+    return;
+  }
+
+  try {
+    const client = initialiseSupabase();
+
+    const { error } = await client.auth.resetPasswordForEmail(email, {
+      redirectTo: window.location.origin + "/reset-password.html"
+    });
+
+    if (error) throw error;
+
+    showMessage(
+      "If this email is registered, Supabase will send a password reset link. Check your inbox.",
+      "success"
+    );
+
+  } catch (error) {
+    console.error("Password reset error:", error);
+    showMessage(error.message || "Password reset could not be requested.");
+  }
+});
+
+/* ==========================================
+   EXISTING SESSION CHECK
+   ========================================== */
+
+async function checkExistingSession() {
+  try {
+    const client = initialiseSupabase();
+
+    const { data, error } = await client.auth.getSession();
+
+    if (error) throw error;
+
+    if (!data.session) return;
+
+    await verifyFounderAccess(client);
+
+    window.location.replace(FOUNDER_DASHBOARD);
+
+  } catch (error) {
+    console.error("Existing session check:", error);
+  }
+}
+
+checkExistingSession();
+</script>
+
+</body>
+</html>
