@@ -4,848 +4,1204 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#080909">
-  <meta name="description" content="Discover student services, local opportunities and business deals on Zep Swipe.">
-  <title>Discover | Zep Swipe</title>
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="Discover student services, local opportunities and exclusive business deals on Zep Swipe.">
+  <title>Marketplace | Zep Swipe</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <style>
     :root {
-      --bg:#080909;
-      --surface:#111313;
-      --surface2:#171a19;
-      --line:rgba(255,255,255,.09);
-      --text:#f7f8f5;
-      --muted:#929892;
-      --lime:#b8ff3b;
-      --radius:20px;
-      --max:1440px;
+      --bg: #080808;
+      --surface: #141414;
+      --surface-2: #1d1d1d;
+      --line: rgba(255,255,255,.09);
+      --text: #f7f7f5;
+      --muted: #999;
+      --lime: #b8ff3b;
+      --radius: 18px;
     }
 
-    * { box-sizing:border-box; }
-    html { scroll-behavior:smooth; }
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
     body {
-      margin:0;
-      background:var(--bg);
-      color:var(--text);
-      font-family:Inter,system-ui,sans-serif;
-      -webkit-font-smoothing:antialiased;
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
-    button,input { font:inherit; }
-    button,a { -webkit-tap-highlight-color:transparent; }
-    a { color:inherit;text-decoration:none; }
-    button { cursor:pointer; }
-    img { display:block;max-width:100%; }
-    .shell { width:min(var(--max),100% - 56px);margin:auto; }
 
-    /* Navigation */
-    .topbar {
-      position:sticky;top:0;z-index:50;
-      background:rgba(8,9,9,.88);
-      backdrop-filter:blur(20px);
-      border-bottom:1px solid var(--line);
+    button, input { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1180px, calc(100% - 40px));
+      margin: auto;
     }
+
+    /* HEADER */
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(8,8,8,.92);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+    }
+
     .nav {
-      height:76px;display:flex;align-items:center;
-      justify-content:space-between;gap:24px;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
     }
-    .brand { display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-1px;font-size:21px; }
-    .brand-mark {
-      width:34px;height:34px;border-radius:11px;background:var(--lime);
-      color:#080909;display:grid;place-items:center;font-weight:900;font-size:18px;
-    }
-    .nav-links { display:flex;align-items:center;gap:28px;color:#c2c7c1;font-size:13px;font-weight:600; }
-    .nav-links a:hover,.nav-links a.active { color:var(--lime); }
-    .nav-actions { display:flex;align-items:center;gap:12px; }
-    .location {
-      border:1px solid var(--line);border-radius:30px;padding:10px 14px;
-      color:#d9ddd7;font-size:12px;background:var(--surface);
-      display:flex;gap:8px;align-items:center;
-    }
-    .location i { color:var(--lime); }
-    .account-btn {
-      background:var(--lime);color:#080909;border:0;border-radius:30px;
-      padding:12px 19px;font-size:12px;font-weight:800;
-    }
-    .mobile-menu { display:none;background:none;border:0;color:white;font-size:21px; }
 
-    /* Hero */
-    .hero-wrap { padding:28px 0 0; }
+    .brand img {
+      display: block;
+      width: 145px;
+      max-height: 48px;
+      object-fit: contain;
+      object-position: left center;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      color: #c6c6c6;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover { color: var(--lime); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 100px;
+      padding: 13px 21px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 800;
+      transition: .2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: var(--lime);
+      color: #080808;
+    }
+
+    .btn-primary:hover {
+      background: #d0ff83;
+      transform: translateY(-1px);
+    }
+
+    .btn-dark {
+      background: #252525;
+      color: white;
+      border: 1px solid var(--line);
+    }
+
+    .btn-dark:hover { background: #333; }
+
+    /* HERO */
+
     .hero {
-      min-height:460px;border-radius:28px;overflow:hidden;position:relative;
-      display:flex;align-items:flex-end;
+      min-height: 410px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
       background:
-        linear-gradient(90deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.58) 48%,rgba(0,0,0,.08) 100%),
-        linear-gradient(0deg,rgba(0,0,0,.48),transparent 55%),
-        url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=2000&q=85") center 42%/cover;
+        linear-gradient(90deg, rgba(0,0,0,.94) 0%, rgba(0,0,0,.74) 48%, rgba(0,0,0,.28) 100%),
+        linear-gradient(0deg, rgba(8,8,8,.55), transparent),
+        url("assets/images/hero-campus.jpeg") center 45% / cover no-repeat;
     }
-    .hero-content { padding:clamp(28px,6vw,76px);max-width:760px;position:relative;z-index:2; }
+
+    .hero-content {
+      max-width: 650px;
+      padding: 75px 0;
+      position: relative;
+      z-index: 1;
+    }
+
     .eyebrow {
-      display:inline-flex;align-items:center;gap:9px;color:var(--lime);
-      font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;
-      margin-bottom:22px;
+      color: var(--lime);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
     }
-    .eyebrow:before { content:"";width:22px;height:2px;background:var(--lime); }
+
     .hero h1 {
-      margin:0;font-size:clamp(42px,6.5vw,82px);line-height:.98;
-      letter-spacing:-5px;font-weight:900;max-width:720px;
-    }
-    .hero h1 span { color:var(--lime); }
-    .hero p { color:#d2d5d0;max-width:470px;line-height:1.7;font-size:15px;margin:22px 0 28px; }
-    .hero-actions { display:flex;gap:12px;flex-wrap:wrap; }
-    .btn-primary,.btn-ghost {
-      border-radius:30px;padding:15px 22px;font-size:12px;font-weight:800;
-      display:inline-flex;align-items:center;justify-content:center;gap:9px;
-    }
-    .btn-primary { background:var(--lime);color:#080909;border:1px solid var(--lime); }
-    .btn-ghost { background:rgba(255,255,255,.09);color:white;border:1px solid rgba(255,255,255,.2); }
-    .btn-primary:hover { background:#d0ff7c; }
-    .btn-ghost:hover { background:rgba(255,255,255,.16); }
-
-    /* Search */
-    .search-area { margin:26px 0 34px; }
-    .searchbox {
-      display:flex;align-items:center;gap:14px;padding:8px 9px 8px 20px;
-      background:#fff;color:#161816;border-radius:16px;max-width:850px;
-      box-shadow:0 14px 40px rgba(0,0,0,.2);
-    }
-    .searchbox i { color:#737a72; }
-    .searchbox input {
-      border:0;outline:0;flex:1;min-width:0;background:transparent;
-      color:#161816;font-size:14px;padding:12px 0;
-    }
-    .searchbox button {
-      border:0;background:#101311;color:var(--lime);border-radius:11px;
-      padding:14px 20px;font-weight:800;font-size:12px;
+      font-size: clamp(42px, 6vw, 72px);
+      line-height: .99;
+      letter-spacing: -4px;
+      margin: 0 0 22px;
+      font-weight: 900;
     }
 
-    /* Categories */
-    .section { padding:30px 0; }
-    .section-head { display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:20px; }
-    .section-kicker { color:var(--lime);font-size:10px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;margin-bottom:8px; }
-    .section h2 { font-size:clamp(22px,3vw,30px);letter-spacing:-1.2px;margin:0;font-weight:800; }
-    .section-sub { color:var(--muted);font-size:12px;margin-top:8px; }
-    .text-link { color:var(--lime);font-size:12px;font-weight:700;white-space:nowrap; }
-    .category-grid { display:grid;grid-template-columns:repeat(6,1fr);gap:12px; }
-    .category {
-      position:relative;overflow:hidden;border:1px solid var(--line);
-      border-radius:17px;min-height:150px;padding:17px;
-      display:flex;flex-direction:column;justify-content:space-between;
-      background:var(--surface);transition:.25s;
-      text-align:left;color:white;
-    }
-    .category:hover { transform:translateY(-4px);border-color:rgba(184,255,59,.55); }
-    .category i { font-size:23px;color:var(--lime); }
-    .category strong { font-size:13px;line-height:1.3; }
-    .category small { color:var(--muted);font-size:10px;margin-top:5px; }
+    .hero h1 span { color: var(--lime); }
 
-    /* Filters and listing cards */
-    .filters { display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 22px; }
-    .filter {
-      border:1px solid var(--line);background:var(--surface);color:#c5cac3;
-      border-radius:30px;padding:10px 16px;font-size:11px;font-weight:700;
-    }
-    .filter.active { background:var(--lime);border-color:var(--lime);color:#080909; }
-    .cards {
-      display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;
-    }
-    .listing {
-      min-width:0;background:var(--surface);border:1px solid var(--line);
-      border-radius:19px;overflow:hidden;transition:.25s;
-    }
-    .listing:hover { transform:translateY(-4px);border-color:rgba(184,255,59,.4); }
-    .listing-image { height:205px;position:relative;background:#202421;overflow:hidden; }
-    .listing-image img { width:100%;height:100%;object-fit:cover;transition:transform .5s; }
-    .listing:hover .listing-image img { transform:scale(1.045); }
-    .listing-tag {
-      position:absolute;top:13px;left:13px;background:rgba(8,9,9,.82);
-      border:1px solid rgba(255,255,255,.12);border-radius:30px;
-      padding:7px 10px;font-size:9px;font-weight:800;letter-spacing:.5px;
-      text-transform:uppercase;
-    }
-    .listing-body { padding:17px; }
-    .listing-meta { display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:10px;margin-bottom:10px; }
-    .listing h3 { margin:0 0 8px;font-size:16px;letter-spacing:-.4px; }
-    .listing-description { color:#a9afa8;font-size:11px;line-height:1.6;min-height:36px; }
-    .listing-bottom { display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:17px; }
-    .price { font-size:14px;font-weight:800; }
-    .price small { display:block;color:var(--muted);font-size:9px;font-weight:500;margin-top:4px; }
-    .open-listing {
-      background:var(--lime);border:0;color:#080909;border-radius:30px;
-      padding:10px 14px;font-size:10px;font-weight:800;
-    }
-    .empty-state {
-      grid-column:1/-1;text-align:center;padding:45px 20px;
-      border:1px dashed rgba(255,255,255,.15);border-radius:18px;color:var(--muted);
-    }
-    .empty-state i { color:var(--lime);font-size:25px;margin-bottom:12px; }
-    .empty-state strong { display:block;color:white;margin-bottom:7px; }
-
-    /* Feature strip */
-    .feature-strip {
-      margin:40px 0 20px;padding:32px;border:1px solid var(--line);
-      border-radius:22px;background:linear-gradient(110deg,#171d13,#111313 65%);
-      display:flex;align-items:center;justify-content:space-between;gap:24px;
-    }
-    .feature-strip h2 { font-size:clamp(22px,3vw,32px);letter-spacing:-1px;margin:0 0 9px; }
-    .feature-strip p { color:#aeb5aa;font-size:12px;line-height:1.7;margin:0;max-width:520px; }
-    .feature-icon {
-      flex:0 0 76px;width:76px;height:76px;border-radius:22px;
-      display:grid;place-items:center;background:var(--lime);color:#080909;font-size:29px;
+    .hero p {
+      color: #d0d0d0;
+      line-height: 1.8;
+      font-size: 15px;
+      max-width: 480px;
+      margin: 0 0 28px;
     }
 
-    /* Modal */
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* MARKETPLACE */
+
+    .market-section {
+      padding: 65px 0 90px;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(27px, 4vw, 38px);
+      letter-spacing: -1.5px;
+      margin: 0 0 8px;
+    }
+
+    .section-heading p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 0 16px;
+      width: min(340px, 100%);
+      min-height: 48px;
+    }
+
+    .search-wrap span {
+      color: var(--lime);
+      font-size: 18px;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: white;
+      font-size: 13px;
+    }
+
+    .search-wrap input::placeholder { color: #777; }
+
+    .filters {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      overflow-x: auto;
+      padding: 4px 0 20px;
+      scrollbar-width: none;
+    }
+
+    .filters::-webkit-scrollbar { display: none; }
+
+    .filter-btn {
+      white-space: nowrap;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: #bbb;
+      border-radius: 100px;
+      padding: 11px 17px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--lime);
+      color: #080808;
+      border-color: var(--lime);
+    }
+
+    .results-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 8px 0 20px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .results-bar strong { color: white; }
+
+    .listing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .listing-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform .25s, border-color .25s;
+      min-width: 0;
+    }
+
+    .listing-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(184,255,59,.4);
+    }
+
+    .card-image {
+      height: 205px;
+      position: relative;
+      background:
+        radial-gradient(circle at 30% 30%, #353535, #171717 65%);
+      overflow: hidden;
+    }
+
+    .card-image img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      transition: transform .4s;
+    }
+
+    .listing-card:hover .card-image img { transform: scale(1.04); }
+
+    .type-tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(0,0,0,.78);
+      color: var(--lime);
+      border: 1px solid rgba(184,255,59,.25);
+      border-radius: 100px;
+      padding: 7px 11px;
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: .7px;
+      text-transform: uppercase;
+      backdrop-filter: blur(10px);
+    }
+
+    .card-content { padding: 19px; }
+
+    .card-category {
+      color: var(--lime);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 9px;
+    }
+
+    .card-content h3 {
+      font-size: 17px;
+      letter-spacing: -.4px;
+      line-height: 1.4;
+      margin: 0 0 9px;
+    }
+
+    .card-description {
+      font-size: 12px;
+      line-height: 1.7;
+      color: #aaa;
+      min-height: 42px;
+      margin: 0 0 17px;
+      overflow-wrap: anywhere;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .card-price {
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .card-price small {
+      display: block;
+      color: #888;
+      font-size: 9px;
+      font-weight: 500;
+      margin-top: 4px;
+    }
+
+    .card-action {
+      background: var(--lime);
+      color: #080808;
+      border: 0;
+      border-radius: 100px;
+      padding: 10px 14px;
+      font-size: 10px;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .card-action:hover { background: #d0ff83; }
+
+    /* EMPTY / LOADING */
+
+    .state-box {
+      grid-column: 1 / -1;
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 55px 20px;
+    }
+
+    .state-icon {
+      font-size: 32px;
+      margin-bottom: 14px;
+    }
+
+    .state-box h3 {
+      font-size: 18px;
+      margin: 0 0 8px;
+    }
+
+    .state-box p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .spinner {
+      width: 26px;
+      height: 26px;
+      border: 3px solid #333;
+      border-top-color: var(--lime);
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+      margin: 0 auto 16px;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* CALL TO ACTION */
+
+    .join-section { padding: 0 0 80px; }
+
+    .join-box {
+      background: var(--lime);
+      color: #080808;
+      border-radius: 24px;
+      padding: 45px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .join-box h2 {
+      font-size: clamp(25px, 4vw, 38px);
+      letter-spacing: -1.5px;
+      margin: 0 0 10px;
+    }
+
+    .join-box p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.7;
+      max-width: 500px;
+    }
+
+    .join-box .btn {
+      background: #080808;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    /* FOOTER */
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 35px 0 100px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer-logo img {
+      width: 125px;
+      max-height: 42px;
+      object-fit: contain;
+      object-position: left center;
+    }
+
+    .footer-copy {
+      color: #777;
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      color: #aaa;
+      font-size: 11px;
+    }
+
+    .footer-links a:hover { color: var(--lime); }
+
+    /* DETAIL MODAL */
+
     .modal-backdrop {
-      display:none;position:fixed;inset:0;z-index:100;
-      background:rgba(0,0,0,.78);backdrop-filter:blur(8px);
-      align-items:center;justify-content:center;padding:18px;
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0,0,0,.78);
+      backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
     }
-    .modal-backdrop.show { display:flex; }
+
+    .modal-backdrop.show { display: flex; }
+
     .modal {
-      width:min(560px,100%);max-height:90vh;overflow:auto;
-      background:#121514;border:1px solid var(--line);border-radius:22px;
-      position:relative;
+      width: min(480px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #171717;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 25px;
+      position: relative;
     }
-    .modal img { width:100%;height:250px;object-fit:cover; }
-    .modal-content { padding:24px; }
-    .modal-content h2 { margin:8px 0;font-size:24px;letter-spacing:-1px; }
-    .modal-content p { color:#b1b7b0;font-size:13px;line-height:1.7;white-space:pre-wrap; }
+
     .modal-close {
-      position:absolute;right:14px;top:14px;width:36px;height:36px;
-      border:0;border-radius:50%;background:rgba(0,0,0,.7);color:white;font-size:16px;
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: #252525;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
     }
-    .modal-actions { display:flex;gap:10px;flex-wrap:wrap;margin-top:20px; }
-    .modal-actions a { flex:1; }
 
-    /* Footer */
-    footer { margin-top:65px;border-top:1px solid var(--line);padding:38px 0 100px; }
-    .footer-inner { display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap; }
-    .footer-copy { color:var(--muted);font-size:11px;line-height:1.8;margin-top:12px;max-width:360px; }
-    .footer-links { display:flex;gap:22px;flex-wrap:wrap;color:#c3c8c1;font-size:11px; }
-    .footer-links a:hover { color:var(--lime); }
-
-    .bottom-nav { display:none; }
-    .toast {
-      position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);
-      background:#f5f7f2;color:#111;padding:12px 18px;border-radius:30px;
-      font-size:12px;font-weight:700;opacity:0;pointer-events:none;
-      transition:.25s;z-index:150;box-shadow:0 8px 30px #0008;
+    .modal h2 {
+      font-size: 24px;
+      letter-spacing: -.8px;
+      margin: 20px 0 10px;
     }
-    .toast.show { opacity:1;transform:translate(-50%,0); }
 
-    @media(max-width:1000px) {
-      .category-grid { grid-template-columns:repeat(3,1fr); }
-      .cards { grid-template-columns:repeat(2,minmax(0,1fr)); }
-      .nav-links { gap:16px; }
+    .modal p {
+      color: #aaa;
+      font-size: 13px;
+      line-height: 1.8;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
     }
-    @media(max-width:700px) {
-      .shell { width:min(100% - 30px,var(--max)); }
-      .nav { height:62px; }
-      .nav-links,.location { display:none; }
-      .mobile-menu { display:block; }
-      .brand { font-size:19px; }
-      .account-btn { padding:10px 14px; }
-      .hero-wrap { padding-top:14px; }
-      .hero { min-height:480px;border-radius:21px;background-position:58% center; }
-      .hero-content { padding:27px 23px; }
-      .hero h1 { letter-spacing:-3px;font-size:51px; }
-      .hero p { font-size:13px; }
-      .search-area { margin:17px 0 22px; }
-      .searchbox { border-radius:13px;padding-left:14px;gap:9px; }
-      .searchbox input { font-size:12px; }
-      .searchbox button { padding:13px 14px; }
-      .section { padding:24px 0; }
-      .category-grid { grid-template-columns:repeat(2,1fr);gap:9px; }
-      .category { min-height:125px;padding:14px; }
-      .cards { grid-template-columns:1fr;gap:13px; }
-      .listing { display:grid;grid-template-columns:120px 1fr;min-height:150px; }
-      .listing-image { height:100%;min-height:150px; }
-      .listing-body { padding:13px; }
-      .listing h3 { font-size:14px; }
-      .listing-description { font-size:10px;min-height:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden; }
-      .listing-bottom { margin-top:12px; }
-      .price { font-size:12px; }
-      .open-listing { padding:9px 11px;font-size:9px; }
-      .feature-strip { padding:22px; }
-      .feature-icon { flex-basis:56px;width:56px;height:56px;font-size:22px; }
-      footer { padding-bottom:105px; }
-      .bottom-nav {
-        display:flex;position:fixed;bottom:0;left:0;right:0;z-index:60;
-        height:70px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));
-        background:rgba(10,12,11,.96);backdrop-filter:blur(20px);
-        border-top:1px solid var(--line);justify-content:space-around;
+
+    .modal-image {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 14px;
+      background: #252525;
+    }
+
+    .modal-info {
+      margin: 18px 0;
+      padding: 15px;
+      background: #222;
+      border-radius: 13px;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* MOBILE NAV */
+
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      background: rgba(15,15,15,.96);
+      backdrop-filter: blur(18px);
+      border-top: 1px solid var(--line);
+      padding: 11px 12px calc(11px + env(safe-area-inset-bottom));
+      justify-content: space-around;
+    }
+
+    .mobile-nav a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      color: #999;
+      font-size: 9px;
+      font-weight: 700;
+    }
+
+    .mobile-nav a span { font-size: 19px; }
+    .mobile-nav a.active { color: var(--lime); }
+
+    @media (max-width: 900px) {
+      .listing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .nav-links { gap: 17px; }
+    }
+
+    @media (max-width: 650px) {
+      .container { width: min(100% - 30px, 500px); }
+
+      .nav { height: 65px; }
+      .brand img { width: 120px; max-height: 40px; }
+
+      .nav-links { display: none; }
+      .nav-actions .btn { padding: 11px 15px; font-size: 10px; }
+
+      .hero { min-height: 440px; background-position: 58% center; }
+      .hero-content { padding: 65px 0; }
+      .hero h1 { letter-spacing: -2.5px; }
+      .hero p { font-size: 13px; }
+
+      .market-section { padding: 48px 0 65px; }
+
+      .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
       }
-      .bottom-nav a { display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:55px;color:#858c84;font-size:9px;font-weight:600; }
-      .bottom-nav a i { font-size:17px; }
-      .bottom-nav a.active { color:var(--lime); }
-      .modal img { height:190px; }
-    }
-    @media(max-width:380px) {
-      .hero h1 { font-size:43px; }
-      .listing { grid-template-columns:105px 1fr; }
-      .listing-image { min-height:160px; }
+
+      .search-wrap { width: 100%; }
+      .listing-grid { grid-template-columns: 1fr; gap: 15px; }
+      .card-image { height: 210px; }
+
+      .join-box {
+        padding: 30px 24px;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .mobile-nav { display: flex; }
     }
   </style>
 </head>
 
 <body>
-  <header class="topbar">
-    <div class="shell nav">
-      <a class="brand" href="marketplace.html" aria-label="Zep Swipe home">
-        <span class="brand-mark">Z</span>
-        <span>ZEP<span style="color:var(--lime)">SWIPE</span></span>
+
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="index.html" aria-label="Zep Swipe home">
+        <img src="assets/images/zep-logo.jpeg" alt="Zep Swipe">
       </a>
 
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="marketplace.html" class="active">Discover</a>
-        <a href="#services">Services</a>
-        <a href="#jobs">Jobs & Gigs</a>
-        <a href="#deals">Deals</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="#marketplace">Marketplace</a>
         <a href="mobility.html">Mobility</a>
       </nav>
 
       <div class="nav-actions">
-        <div class="location"><i class="fa-solid fa-location-dot"></i><span>Discover nearby</span></div>
-        <a href="account.html" class="account-btn">My account <i class="fa-solid fa-arrow-right"></i></a>
-        <button class="mobile-menu" id="menuButton" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+        <a class="btn btn-dark" href="auth.html">Sign in</a>
+        <a class="btn btn-primary" href="auth.html">Join Zep</a>
       </div>
     </div>
   </header>
 
   <main>
-    <div class="shell hero-wrap">
-      <section class="hero">
+
+    <section class="hero">
+      <div class="container">
         <div class="hero-content">
-          <div class="eyebrow">Your world. More opportunities.</div>
-          <h1>Discover more.<br><span>Do more.</span></h1>
-          <p>Find talented student providers, discover local businesses, explore deals and connect with opportunities around you.</p>
+          <div class="eyebrow">The Zep Swipe Marketplace</div>
+
+          <h1>Discover.<br>Connect.<br><span>Make moves.</span></h1>
+
+          <p>
+            Find student services, discover jobs and explore offers
+            from businesses. One marketplace. More opportunities.
+          </p>
+
           <div class="hero-actions">
-            <a href="#discover" class="btn-primary">Explore marketplace <i class="fa-solid fa-arrow-right"></i></a>
-            <a href="account.html" class="btn-ghost">Join Zep Swipe</a>
+            <a href="#marketplace" class="btn btn-primary">Explore marketplace →</a>
+            <a href="auth.html" class="btn btn-dark">Get started</a>
           </div>
         </div>
-      </section>
-
-      <div class="search-area" id="discover">
-        <label class="searchbox">
-          <i class="fa-solid fa-magnifying-glass"></i>
-          <input id="searchInput" type="search" placeholder="Search services, jobs, deals..." autocomplete="off">
-          <button type="button" id="searchButton">Search</button>
-        </label>
-      </div>
-    </div>
-
-    <section class="shell section">
-      <div class="section-head">
-        <div>
-          <div class="section-kicker">Explore Zep</div>
-          <h2>What are you looking for?</h2>
-          <div class="section-sub">One marketplace. More ways to discover.</div>
-        </div>
-      </div>
-
-      <div class="category-grid">
-        <button class="category" data-category="Design">
-          <i class="fa-solid fa-pen-ruler"></i>
-          <span><strong>Design & Creative</strong><small>Creative talent and services</small></span>
-        </button>
-        <button class="category" data-category="Technology">
-          <i class="fa-solid fa-laptop-code"></i>
-          <span><strong>Technology</strong><small>Digital and tech support</small></span>
-        </button>
-        <button class="category" data-category="Education">
-          <i class="fa-solid fa-graduation-cap"></i>
-          <span><strong>Tutoring & Education</strong><small>Learn and grow</small></span>
-        </button>
-        <button class="category" data-category="Lifestyle">
-          <i class="fa-solid fa-camera"></i>
-          <span><strong>Lifestyle & Events</strong><small>Photography and more</small></span>
-        </button>
-        <button class="category" data-category="Cleaning">
-          <i class="fa-solid fa-spray-can-sparkles"></i>
-          <span><strong>Home & Cleaning</strong><small>Everyday services</small></span>
-        </button>
-        <button class="category" data-category="All">
-          <i class="fa-solid fa-grid-2"></i>
-          <span><strong>Explore everything</strong><small>See all listings</small></span>
-        </button>
       </div>
     </section>
 
-    <section class="shell section" id="services">
-      <div class="section-head">
-        <div>
-          <div class="section-kicker">Discover talent</div>
-          <h2>Student services</h2>
-          <div class="section-sub">Find skills, services and talent from student providers.</div>
+    <section class="market-section" id="marketplace">
+      <div class="container">
+
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">Explore what's available</div>
+            <h2>Find your next move.</h2>
+            <p>Services, jobs and business deals in one place.</p>
+          </div>
+
+          <label class="search-wrap">
+            <span>⌕</span>
+            <input id="searchInput" type="search" placeholder="Search the marketplace..." autocomplete="off">
+          </label>
         </div>
-        <a class="text-link" href="account.html">Become a provider <i class="fa-solid fa-arrow-right"></i></a>
-      </div>
-      <div class="filters" id="serviceFilters">
-        <button class="filter active" data-filter="All">All services</button>
-        <button class="filter" data-filter="Design">Design</button>
-        <button class="filter" data-filter="Technology">Technology</button>
-        <button class="filter" data-filter="Education">Education</button>
-        <button class="filter" data-filter="Lifestyle">Lifestyle</button>
-        <button class="filter" data-filter="Cleaning">Cleaning</button>
-      </div>
-      <div class="cards" id="serviceCards">
-        <div class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i><strong>Discovering services</strong>Loading approved student services...</div>
+
+        <div class="filters" id="filters">
+          <button class="filter-btn active" data-filter="all">Everything</button>
+          <button class="filter-btn" data-filter="service">Student services</button>
+          <button class="filter-btn" data-filter="job">Jobs & gigs</button>
+          <button class="filter-btn" data-filter="deal">Business deals</button>
+        </div>
+
+        <div class="results-bar">
+          <span id="resultCount">Loading marketplace...</span>
+          <span> <strong>Live listings</strong></span>
+        </div>
+
+        <div class="listing-grid" id="listingGrid">
+          <div class="state-box">
+            <div class="spinner"></div>
+            <h3>Discovering opportunities</h3>
+            <p>Loading the latest marketplace listings...</p>
+          </div>
+        </div>
+
       </div>
     </section>
 
-    <section class="shell section" id="jobs">
-      <div class="section-head">
-        <div>
-          <div class="section-kicker">Make your next move</div>
-          <h2>Jobs & gigs</h2>
-          <div class="section-sub">Explore active opportunities and take your next step.</div>
+    <section class="join-section">
+      <div class="container">
+        <div class="join-box">
+          <div>
+            <h2>Opportunity moves.</h2>
+            <p>
+              Are you a student, customer or business?
+              Join Zep Swipe and become part of a growing opportunity ecosystem.
+            </p>
+          </div>
+          <a href="auth.html" class="btn">Create your account →</a>
         </div>
-        <a class="text-link" href="account.html">Post or apply <i class="fa-solid fa-arrow-right"></i></a>
-      </div>
-      <div class="cards" id="jobCards">
-        <div class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i><strong>Finding opportunities</strong>Loading active jobs and gigs...</div>
       </div>
     </section>
 
-    <section class="shell section" id="deals">
-      <div class="section-head">
-        <div>
-          <div class="section-kicker">Worth discovering</div>
-          <h2>Business deals</h2>
-          <div class="section-sub">Discover offers from participating businesses.</div>
-        </div>
-        <a class="text-link" href="account.html">Business Hub <i class="fa-solid fa-arrow-right"></i></a>
-      </div>
-      <div class="cards" id="dealCards">
-        <div class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i><strong>Discovering deals</strong>Loading participating business offers...</div>
-      </div>
-    </section>
-
-    <section class="shell">
-      <div class="feature-strip">
-        <div>
-          <div class="section-kicker">Opportunity moves</div>
-          <h2>Your skills. Your business. Your next move.</h2>
-          <p>Join a marketplace connecting students, customers and businesses. Create your account to list a service, find work or grow your business.</p>
-          <div style="margin-top:20px"><a href="account.html" class="btn-primary">Get started <i class="fa-solid fa-arrow-right"></i></a></div>
-        </div>
-        <div class="feature-icon"><i class="fa-solid fa-arrow-trend-up"></i></div>
-      </div>
-    </section>
   </main>
 
   <footer>
-    <div class="shell footer-inner">
+    <div class="container footer-inner">
       <div>
-        <a class="brand" href="marketplace.html"><span class="brand-mark">Z</span><span>ZEP<span style="color:var(--lime)">SWIPE</span></span></a>
-        <div class="footer-copy">DISCOVER. EARN. CONNECT. BUILD.<br>Connecting students, customers and businesses through opportunity.</div>
+        <a class="footer-logo" href="index.html">
+          <img src="assets/images/zep-logo.jpeg" alt="Zep Swipe">
+        </a>
+        <div class="footer-copy">DISCOVER. EARN. CONNECT. BUILD.<br>© <span id="year"></span> Zep Swipe.</div>
       </div>
+
       <div class="footer-links">
-        <a href="marketplace.html">Discover</a>
+        <a href="index.html">Home</a>
+        <a href="marketplace.html">Marketplace</a>
         <a href="mobility.html">Mobility</a>
-        <a href="account.html">My account</a>
-        <a href="mailto:hello@zepswipe.com">Contact</a>
-        <a href="https://www.zepswipe.com">Zep Swipe</a>
+        <a href="auth.html">Account</a>
       </div>
     </div>
   </footer>
 
-  <nav class="bottom-nav" aria-label="Mobile navigation">
-    <a class="active" href="marketplace.html"><i class="fa-solid fa-compass"></i>Discover</a>
-    <a href="#services"><i class="fa-solid fa-wand-magic-sparkles"></i>Services</a>
-    <a href="#jobs"><i class="fa-solid fa-briefcase"></i>Jobs</a>
-    <a href="mobility.html"><i class="fa-solid fa-car"></i>Mobility</a>
-    <a href="account.html"><i class="fa-solid fa-user"></i>Account</a>
+  <nav class="mobile-nav">
+    <a href="index.html"><span>⌂</span>Home</a>
+    <a href="marketplace.html" class="active"><span>▦</span>Explore</a>
+    <a href="mobility.html"><span>↗</span>Mobility</a>
+    <a href="account.html"><span>◉</span>Account</a>
   </nav>
 
-  <div class="modal-backdrop" id="listingModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal">
-      <button class="modal-close" id="modalClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
-      <img id="modalImage" src="" alt="">
-      <div class="modal-content">
-        <div class="section-kicker" id="modalType">Zep Swipe listing</div>
-        <h2 id="modalTitle">Listing title</h2>
-        <div class="price" id="modalPrice"></div>
-        <p id="modalDescription"></p>
-        <div class="modal-actions">
-          <a href="account.html" class="btn-primary" id="modalAction">Sign in to continue <i class="fa-solid fa-arrow-right"></i></a>
-          <button class="btn-ghost" id="modalDismiss" type="button">Close</button>
-        </div>
+  <!-- LISTING DETAILS -->
+  <div class="modal-backdrop" id="detailModal" onclick="closeModalFromBackdrop(event)">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" onclick="closeModal()" aria-label="Close">×</button>
+      <img id="modalImage" class="modal-image" src="" alt="" hidden>
+      <div class="card-category" id="modalCategory"></div>
+      <h2 id="modalTitle"></h2>
+      <p id="modalDescription"></p>
+      <div class="modal-info" id="modalInfo"></div>
+      <div class="modal-actions">
+        <a href="auth.html" class="btn btn-primary" id="modalAction">Sign in to continue →</a>
+        <button class="btn btn-dark" onclick="closeModal()">Close</button>
       </div>
     </div>
   </div>
 
-  <div class="toast" id="toast"></div>
-
   <script>
-    (() => {
-      "use strict";
+    // --------------------------------------------------
+    // SUPABASE CONFIGURATION
+    // --------------------------------------------------
 
-      // Use the same public anon/publishable key as auth.html.
-      // Never place a Supabase service-role key in browser code.
-      const SUPABASE_URL = "https://qhwjtdsbkjfdgwevemiv.supabase.co";
-      const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFod2p0ZHNia2pmZGd3ZXZlbWl2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg1MTM2ODQsImV4cCI6MjEwNDA4OTY4NH0.BauF1Ef7dDUu3JRFSwl4WX3-8AYnIAcEC0nk58ryJTo";
+    const SUPABASE_URL = "https://qhwjtdsbkjfdgwevemiv.supabase.co";
+    const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
 
-      const FALLBACK_IMAGE = "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=80";
+    const supabaseConfigured =
+      SUPABASE_ANON_KEY &&
+      SUPABASE_ANON_KEY !== "YOUR_SUPABASE_ANON_KEY";
 
-      const state = {
-        services: [],
-        jobs: [],
-        deals: [],
-        serviceFilter: "All",
-        search: "",
-        supabase: null
-      };
+    const supabaseClient = supabaseConfigured
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : null;
 
-      const $ = (id) => document.getElementById(id);
+    // --------------------------------------------------
+    // STATE
+    // --------------------------------------------------
 
-      function escapeHTML(value) {
-        return String(value ?? "").replace(/[&<>"']/g, char => ({
-          "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#039;"
-        })[char]);
-      }
+    let allListings = [];
+    let activeFilter = "all";
+    let searchTerm = "";
 
-      function safeImage(url) {
-        if (!url || typeof url !== "string") return FALLBACK_IMAGE;
-        try {
-          const parsed = new URL(url, window.location.origin);
-          return ["https:", "http:"].includes(parsed.protocol) ? parsed.href : FALLBACK_IMAGE;
-        } catch {
-          return FALLBACK_IMAGE;
+    const grid = document.getElementById("listingGrid");
+    const count = document.getElementById("resultCount");
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    // --------------------------------------------------
+    // SAFE TEXT / IMAGE HELPERS
+    // --------------------------------------------------
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[char]);
+    }
+
+    function safeImageURL(value) {
+      if (!value) return "";
+      try {
+        const url = new URL(value, window.location.href);
+        if (url.protocol === "https:" || url.protocol === "http:") {
+          return url.href;
         }
+      } catch (error) {}
+      return "";
+    }
+
+    function formatMoney(value) {
+      if (value === null || value === undefined || value === "") {
+        return "Contact for price";
       }
 
-      function money(value) {
-        if (value === null || value === undefined || value === "") return "Price on request";
-        const amount = Number(value);
-        if (!Number.isFinite(amount)) return escapeHTML(value);
-        return new Intl.NumberFormat("en-ZA", {
-          style:"currency", currency:"ZAR", maximumFractionDigits:2
-        }).format(amount);
-      }
+      const amount = Number(value);
+      if (!Number.isFinite(amount)) return escapeHTML(value);
 
-      function showToast(message) {
-        const toast = $("toast");
-        toast.textContent = message;
-        toast.classList.add("show");
-        window.setTimeout(() => toast.classList.remove("show"), 2600);
-      }
+      return new Intl.NumberFormat("en-ZA", {
+        style: "currency",
+        currency: "ZAR",
+        maximumFractionDigits: 2
+      }).format(amount);
+    }
 
-      function normaliseCategory(value) {
-        const category = String(value || "").toLowerCase();
-        if (category.includes("design") || category.includes("creative") || category.includes("graphic")) return "Design";
-        if (category.includes("tech") || category.includes("computer") || category.includes("digital")) return "Technology";
-        if (category.includes("tutor") || category.includes("education") || category.includes("academic")) return "Education";
-        if (category.includes("photo") || category.includes("event") || category.includes("lifestyle")) return "Lifestyle";
-        if (category.includes("clean") || category.includes("home")) return "Cleaning";
-        return value || "Other";
-      }
+    function formatDate(value) {
+      if (!value) return "No deadline specified";
 
-      function matchesSearch(item) {
-        if (!state.search) return true;
-        const haystack = [
-          item.title, item.description, item.category, item.offer,
-          item.location, item.work_type, item.employment_type
-        ].join(" ").toLowerCase();
-        return haystack.includes(state.search);
-      }
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) return "No deadline specified";
 
-      function serviceCard(item) {
-        const title = escapeHTML(item.title || "Student service");
-        const category = escapeHTML(normaliseCategory(item.category));
-        const description = escapeHTML(item.description || "Connect with this student provider through Zep Swipe.");
-        const image = safeImage(item.image_url);
-        const price = money(item.price);
-        return `
-          <article class="listing">
-            <div class="listing-image">
-              <img src="${image}" alt="${title}" loading="lazy" onerror="this.src='${FALLBACK_IMAGE}'">
-              <span class="listing-tag">${category}</span>
-            </div>
-            <div class="listing-body">
-              <div class="listing-meta"><span>STUDENT SERVICE</span><span><i class="fa-solid fa-circle-check" style="color:var(--lime)"></i> Approved listing</span></div>
-              <h3>${title}</h3>
-              <div class="listing-description">${description}</div>
-              <div class="listing-bottom">
-                <div class="price">${price}<small>${escapeHTML(item.delivery_time || "Contact provider for details")}</small></div>
-                <button class="open-listing" data-kind="service" data-id="${escapeHTML(item.id)}">View service</button>
-              </div>
-            </div>
-          </article>`;
-      }
-
-      function jobCard(item) {
-        const title = escapeHTML(item.title || "Opportunity");
-        const category = escapeHTML(item.category || item.work_type || item.employment_type || "Opportunity");
-        const description = escapeHTML(item.description || "Explore this opportunity on Zep Swipe.");
-        const place = escapeHTML(item.location || "Location not specified");
-        const budget = item.budget ?? item.compensation;
-        const price = budget === null || budget === undefined ? "See details" : money(budget);
-        const image = safeImage(item.image_url);
-        return `
-          <article class="listing">
-            <div class="listing-image">
-              <img src="${image}" alt="${title}" loading="lazy" onerror="this.src='${FALLBACK_IMAGE}'">
-              <span class="listing-tag">${category}</span>
-            </div>
-            <div class="listing-body">
-              <div class="listing-meta"><span>JOB / GIG</span><span><i class="fa-solid fa-location-dot"></i> ${place}</span></div>
-              <h3>${title}</h3>
-              <div class="listing-description">${description}</div>
-              <div class="listing-bottom">
-                <div class="price">${price}<small>${escapeHTML(item.compensation_type || item.budget_type || "Compensation")}</small></div>
-                <button class="open-listing" data-kind="job" data-id="${escapeHTML(item.id)}">View opportunity</button>
-              </div>
-            </div>
-          </article>`;
-      }
-
-      function dealCard(item) {
-        const title = escapeHTML(item.title || "Business offer");
-        const category = escapeHTML(item.category || "Business deal");
-        const description = escapeHTML(item.description || item.offer || "Discover this participating business offer.");
-        const image = safeImage(item.image_url);
-        const offer = escapeHTML(item.offer || "Special offer");
-        return `
-          <article class="listing">
-            <div class="listing-image">
-              <img src="${image}" alt="${title}" loading="lazy" onerror="this.src='${FALLBACK_IMAGE}'">
-              <span class="listing-tag">BUSINESS DEAL</span>
-            </div>
-            <div class="listing-body">
-              <div class="listing-meta"><span>${category}</span><span><i class="fa-solid fa-tag" style="color:var(--lime)"></i> Offer</span></div>
-              <h3>${title}</h3>
-              <div class="listing-description">${description}</div>
-              <div class="listing-bottom">
-                <div class="price">${offer}<small>Participating business</small></div>
-                <button class="open-listing" data-kind="deal" data-id="${escapeHTML(item.id)}">View deal</button>
-              </div>
-            </div>
-          </article>`;
-      }
-
-      function renderList(targetId, items, renderer, emptyTitle, emptyText) {
-        const target = $(targetId);
-        if (!items.length) {
-          target.innerHTML = `<div class="empty-state"><i class="fa-regular fa-compass"></i><strong>${escapeHTML(emptyTitle)}</strong>${escapeHTML(emptyText)}</div>`;
-          return;
-        }
-        target.innerHTML = items.map(renderer).join("");
-      }
-
-      function renderServices() {
-        let items = state.services.filter(matchesSearch);
-        if (state.serviceFilter !== "All") {
-          items = items.filter(item => normaliseCategory(item.category) === state.serviceFilter);
-        }
-        renderList("serviceCards", items, serviceCard, "No services found", "Try another search or category.");
-      }
-
-      function renderJobs() {
-        const items = state.jobs.filter(matchesSearch);
-        renderList("jobCards", items, jobCard, "No active jobs yet", "Check back soon for new jobs and gigs.");
-      }
-
-      function renderDeals() {
-        const items = state.deals.filter(matchesSearch);
-        renderList("dealCards", items, dealCard, "No public deals available yet", "Business offers will appear here when public listing access is enabled.");
-      }
-
-      function renderAll() {
-        renderServices();
-        renderJobs();
-        renderDeals();
-      }
-
-      async function loadServices() {
-        const { data, error } = await state.supabase
-          .from("services")
-          .select("id,provider_id,category,title,description,price,delivery_time,image_url,status,created_at")
-          .eq("status", "active")
-          .order("created_at", { ascending:false })
-          .limit(24);
-
-        if (error) {
-          console.warn("Services could not be loaded:", error.message);
-          state.services = [];
-          return;
-        }
-        state.services = data || [];
-      }
-
-      async function loadJobs() {
-        const { data, error } = await state.supabase
-          .from("jobs")
-          .select("id,title,description,category,location,employment_type,compensation,compensation_type,image_url,status,deadline,work_type,budget,budget_type,created_at")
-          .eq("status", "active")
-          .order("created_at", { ascending:false })
-          .limit(24);
-
-        if (error) {
-          console.warn("Jobs could not be loaded:", error.message);
-          state.jobs = [];
-          return;
-        }
-        state.jobs = data || [];
-      }
-
-      async function loadDeals() {
-        // The policies supplied for business_deals currently allow owners to
-        // view their own deals, not public visitors to view all active deals.
-        // This query will return an RLS error until a safe public-read policy
-        // is configured for admin-approved business deals.
-        const { data, error } = await state.supabase
-          .from("business_deals")
-          .select("id,business_id,title,offer,category,description,image_url,expires_at,redemption_limit,views,claims,status,created_at")
-          .eq("status", "active")
-          .or("expires_at.is.null,expires_at.gt." + new Date().toISOString())
-          .order("created_at", { ascending:false })
-          .limit(24);
-
-        if (error) {
-          console.info("Public business deals are not available under current RLS:", error.message);
-          state.deals = [];
-          return;
-        }
-        state.deals = data || [];
-      }
-
-      function openModal(kind, id) {
-        const source = kind === "service" ? state.services :
-                       kind === "job" ? state.jobs : state.deals;
-        const item = source.find(row => String(row.id) === String(id));
-        if (!item) return;
-
-        const title = item.title || "Zep Swipe listing";
-        const description = item.description || item.offer || "Discover this listing on Zep Swipe.";
-        const image = safeImage(item.image_url);
-        let type = "ZEP SWIPE LISTING";
-        let price = "";
-
-        if (kind === "service") {
-          type = "STUDENT SERVICE";
-          price = money(item.price);
-        } else if (kind === "job") {
-          type = "JOB / GIG";
-          const amount = item.budget ?? item.compensation;
-          price = amount === null || amount === undefined ? "Compensation details available on request" : money(amount);
-        } else {
-          type = "BUSINESS DEAL";
-          price = item.offer || "Special offer";
-        }
-
-        $("modalImage").src = image;
-        $("modalImage").alt = title;
-        $("modalType").textContent = type;
-        $("modalTitle").textContent = title;
-        $("modalPrice").textContent = price;
-        $("modalDescription").textContent = description;
-        $("modalAction").href = "account.html";
-        $("modalAction").innerHTML = kind === "job"
-          ? 'Sign in to apply <i class="fa-solid fa-arrow-right"></i>'
-          : kind === "service"
-          ? 'Sign in to request <i class="fa-solid fa-arrow-right"></i>'
-          : 'Sign in to continue <i class="fa-solid fa-arrow-right"></i>';
-
-        $("listingModal").classList.add("show");
-        document.body.style.overflow = "hidden";
-      }
-
-      function closeModal() {
-        $("listingModal").classList.remove("show");
-        document.body.style.overflow = "";
-      }
-
-      function setServiceFilter(value) {
-        state.serviceFilter = value;
-        document.querySelectorAll("#serviceFilters .filter").forEach(button => {
-          button.classList.toggle("active", button.dataset.filter === value);
-        });
-        renderServices();
-      }
-
-      function applySearch() {
-        state.search = $("searchInput").value.trim().toLowerCase();
-        renderAll();
-      }
-
-      function wireEvents() {
-        $("searchButton").addEventListener("click", applySearch);
-        $("searchInput").addEventListener("input", applySearch);
-        $("modalClose").addEventListener("click", closeModal);
-        $("modalDismiss").addEventListener("click", closeModal);
-        $("listingModal").addEventListener("click", event => {
-          if (event.target === $("listingModal")) closeModal();
-        });
-
-        document.addEventListener("click", event => {
-          const listingButton = event.target.closest("[data-kind][data-id]");
-          if (listingButton) {
-            openModal(listingButton.dataset.kind, listingButton.dataset.id);
-            return;
-          }
-
-          const filterButton = event.target.closest("[data-filter]");
-          if (filterButton) {
-            setServiceFilter(filterButton.dataset.filter);
-            return;
-          }
-
-          const categoryButton = event.target.closest("[data-category]");
-          if (categoryButton) {
-            const category = categoryButton.dataset.category;
-            setServiceFilter(category);
-            $("services").scrollIntoView({ behavior:"smooth" });
-          }
-        });
-
-        $("menuButton").addEventListener("click", () => {
-          showToast("Use the navigation links below to explore Zep Swipe.");
-        });
-
-        document.addEventListener("keydown", event => {
-          if (event.key === "Escape") closeModal();
-        });
-      }
-
-      async function init() {
-        wireEvents();
-
-        if (!window.supabase || !window.supabase.createClient) {
-          showToast("Marketplace connection could not start.");
-          return;
-        }
-
-        if (!SUPABASE_ANON_KEY || SUPABASE_ANON_KEY === "YOUR_SUPABASE_ANON_KEY") {
-          renderList("serviceCards", [], serviceCard, "Marketplace setup required", "Add your Supabase public anon key to connect live services.");
-          renderList("jobCards", [], jobCard, "Marketplace setup required", "Add your Supabase public anon key to connect live jobs.");
-          renderList("dealCards", [], dealCard, "Marketplace setup required", "Add your Supabase public anon key to connect business deals.");
-          return;
-        }
-
-        state.supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-        await Promise.allSettled([
-          loadServices(),
-          loadJobs(),
-          loadDeals()
-        ]);
-
-        renderAll();
-      }
-
-      init().catch(error => {
-        console.error("Marketplace initialisation failed:", error);
-        showToast("Unable to load the marketplace. Please refresh.");
+      return date.toLocaleDateString("en-ZA", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
       });
-    })();
+    }
+
+    // --------------------------------------------------
+    // LOAD MARKETPLACE DATA
+    // --------------------------------------------------
+
+    async function loadMarketplace() {
+      if (!supabaseClient) {
+        showState(
+          "Configuration required",
+          "Add your Supabase public anon key in the marketplace.html configuration to load live listings.",
+          "⚙"
+        );
+        count.textContent = "Marketplace not connected";
+        return;
+      }
+
+      grid.innerHTML = `
+        <div class="state-box">
+          <div class="spinner"></div>
+          <h3>Loading marketplace</h3>
+          <p>Finding available listings...</p>
+        </div>
+      `;
+
+      const results = await Promise.all([
+        supabaseClient
+          .from("services")
+          .select("id, provider_id, category, title, description, price, delivery_time, image_url, created_at")
+          .eq("status", "active")
+          .order("created_at", { ascending: false })
+          .limit(30),
+
+        supabaseClient
+          .from("jobs")
+          .select("id, created_by, title, description, category, location, employment_type, compensation, compensation_type, image_url, application_deadline, deadline, budget, budget_type, work_type, created_at")
+          .eq("status", "active")
+          .order("created_at", { ascending: false })
+          .limit(30),
+
+        supabaseClient
+          .from("business_deals")
+          .select("id, business_id, title, offer, category, description, image_url, expires_at, redemption_limit, views, claims, created_at")
+          .eq("status", "active")
+          .or("expires_at.is.null,expires_at.gte." + new Date().toISOString())
+          .order("created_at", { ascending: false })
+          .limit(30)
+      ]);
+
+      const [servicesResult, jobsResult, dealsResult] = results;
+
+      const errors = [];
+      if (servicesResult.error) errors.push("services");
+      if (jobsResult.error) errors.push("jobs");
+      if (dealsResult.error) errors.push("business deals");
+
+      const services = (servicesResult.data || []).map(item => ({
+        ...item,
+        type: "service",
+        displayCategory: item.category || "Student service",
+        displayDescription: item.description || "Discover this student service.",
+        displayPrice: item.price,
+        priceLabel: item.price == null ? "Ask for pricing" : formatMoney(item.price),
+        image: safeImageURL(item.image_url),
+        meta: item.delivery_time ? "Delivery: " + item.delivery_time : "Student service"
+      }));
+
+      const jobs = (jobsResult.data || []).map(item => {
+        const amount = item.compensation ?? item.budget;
+        const compensationType = item.compensation_type || item.budget_type || "";
+
+        return {
+          ...item,
+          type: "job",
+          displayCategory: item.category || "Jobs & gigs",
+          displayDescription: item.description || "Explore this job opportunity.",
+          displayPrice: amount,
+          priceLabel: amount == null ? "View opportunity" : formatMoney(amount),
+          image: safeImageURL(item.image_url),
+          meta: [item.location, item.employment_type || item.work_type]
+            .filter(Boolean).join(" · ") || "Job opportunity",
+          extra: compensationType
+        };
+      });
+
+      const deals = (dealsResult.data || []).map(item => ({
+        ...item,
+        type: "deal",
+        displayCategory: item.category || "Business deal",
+        displayDescription: item.description || item.offer || "Explore this business offer.",
+        displayPrice: null,
+        priceLabel: item.offer || "Explore offer",
+        image: safeImageURL(item.image_url),
+        meta: item.expires_at ? "Expires: " + formatDate(item.expires_at) : "Business offer"
+      }));
+
+      allListings = [...services, ...jobs, ...deals]
+        .sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
+
+      if (allListings.length === 0) {
+        if (errors.length) {
+          showState(
+            "Listings are unavailable",
+            "Some marketplace data could not be loaded. Check your Supabase table permissions and public read policies.",
+            "!"
+          );
+        } else {
+          showState(
+            "Your marketplace is getting ready",
+            "There are no active listings to display right now. Check back soon.",
+            "✦"
+          );
+        }
+        count.textContent = "0 listings";
+        return;
+      }
+
+      renderListings();
+
+      if (errors.length) {
+        console.warn("Some marketplace queries failed:", errors);
+      }
+    }
+
+    // --------------------------------------------------
+    // RENDER LISTINGS
+    // --------------------------------------------------
+
+    function showState(title, message, icon) {
+      grid.innerHTML = `
+        <div class="state-box">
+          <div class="state-icon">${escapeHTML(icon)}</div>
+          <h3>${escapeHTML(title)}</h3>
+          <p>${escapeHTML(message)}</p>
+        </div>
+      `;
+    }
+
+    function typeLabel(type) {
+      return {
+        service: "Student service",
+        job: "Job / gig",
+        deal: "Business deal"
+      }[type] || "Marketplace";
+    }
+
+    function renderListings() {
+      const filtered = allListings.filter(item => {
+        const matchesType =
+          activeFilter === "all" || item.type === activeFilter;
+
+        const searchable = [
+          item.title,
+          item.displayCategory,
+          item.displayDescription,
+          item.location,
+          item.offer
+        ].join(" ").toLowerCase();
+
+        const matchesSearch = searchable.includes(searchTerm);
+
+        return matchesType && matchesSearch;
+      });
+
+      count.innerHTML = `<strong>${filtered.length}</strong> listing${filtered.length === 1 ? "" : "s"} found`;
+
+      if (!filtered.length) {
+        showState(
+          "No matching listings",
+          "Try another search or choose a different category.",
+          "⌕"
+        );
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const image = item.image
+          ? `<img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.title)}" loading="lazy" onerror="this.style.display='none'">`
+          : "";
+
+        return `
+          <article class="listing-card">
+            <div class="card-image">
+              ${image}
+              <span class="type-tag">${escapeHTML(typeLabel(item.type))}</span>
+            </div>
+
+            <div class="card-content">
+              <div class="card-category">${escapeHTML(item.displayCategory)}</div>
+              <h3>${escapeHTML(item.title || "Untitled listing")}</h3>
+              <p class="card-description">${escapeHTML(item.displayDescription)}</p>
+
+              <div class="card-meta">
+                <div class="card-price">
+                  ${escapeHTML(item.priceLabel)}
+                  <small>${escapeHTML(item.meta || "")}</small>
+                </div>
+
+                <button
+                  class="card-action"
+                  data-listing-id="${escapeHTML(item.id)}"
+                  data-listing-type="${escapeHTML(item.type)}">
+                  View details →
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".card-action").forEach(button => {
+        button.addEventListener("click", () => {
+          openListing(button.dataset.listingType, button.dataset.listingId);
+        });
+      });
+    }
+
+    // --------------------------------------------------
+    // FILTERS AND SEARCH
+    // --------------------------------------------------
+
+    document.querySelectorAll(".filter-btn").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(item =>
+          item.classList.remove("active")
+        );
+
+        button.classList.add("active");
+        activeFilter = button.dataset.filter;
+        renderListings();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", event => {
+      searchTerm = event.target.value.trim().toLowerCase();
+      renderListings();
+    });
+
+    // --------------------------------------------------
+    // LISTING DETAILS
+    // --------------------------------------------------
+
+    function openListing(type, id) {
+      const item = allListings.find(listing =>
+        listing.type === type && String(listing.id) === String(id)
+      );
+
+      if (!item) return;
+
+      document.getElementById("modalCategory").textContent =
+        typeLabel(item.type) + " · " + (item.displayCategory || "");
+
+      document.getElementById("modalTitle").textContent =
+        item.title || "Marketplace listing";
+
+      document.getElementById("modalDescription").textContent =
+        item.displayDescription || "Discover this listing on Zep Swipe.";
+
+      const modalImage = document.getElementById("modalImage");
+
+      if (item.image) {
+        modalImage.src = item.image;
+        modalImage.alt = item.title || "Listing image";
+        modalImage.hidden = false;
+      } else {
+        modalImage.hidden = true;
+        modalImage.removeAttribute("src");
+      }
+
+      const details = [];
+
+      if (item.location) details.push("Location: " + item.location);
+      if (item.delivery_time) details.push("Delivery: " + item.delivery_time);
+      if (item.employment_type || item.work_type) {
+        details.push("Type: " + (item.employment_type || item.work_type));
+      }
+      if (item.application_deadline || item.deadline) {
+        details.push("Deadline: " + formatDate(item.application_deadline || item.deadline));
+      }
+      if (item.expires_at) {
+        details.push("Offer expires: " + formatDate(item.expires_at));
+      }
+      if (item.price != null) {
+        details.push("Price: " + formatMoney(item.price));
+      }
+      if (item.compensation != null || item.budget != null) {
+        details.push("Compensation / budget: " + formatMoney(item.compensation ?? item.budget));
+      }
+      if (item.offer) details.push("Offer: " + item.offer);
+
+      document.getElementById("modalInfo").textContent =
+        details.length ? details.join("\n") : "Available on the Zep Swipe marketplace.";
+
+      const action = document.getElementById("modalAction");
+
+      if (type === "job") {
+        action.textContent = "Sign in to explore →";
+      } else if (type === "service") {
+        action.textContent = "Sign in to connect →";
+      } else {
+        action.textContent = "Sign in to explore deal →";
+      }
+
+      document.getElementById("detailModal").classList.add("show");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      document.getElementById("detailModal").classList.remove("show");
+      document.body.style.overflow = "";
+    }
+
+    function closeModalFromBackdrop(event) {
+      if (event.target.id === "detailModal") closeModal();
+    }
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeModal();
+    });
+
+    // --------------------------------------------------
+    // START
+    // --------------------------------------------------
+
+    loadMarketplace();
   </script>
+
 </body>
 </html>
