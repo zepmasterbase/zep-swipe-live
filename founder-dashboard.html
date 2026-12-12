@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,327 +10,244 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-:root {
+:root{
   --bg:#080a08;
   --panel:#111411;
-  --panel2:#171b17;
-  --line:#252b25;
-  --text:#f4f6f2;
-  --muted:#899188;
+  --panel2:#171b16;
+  --border:#252c23;
   --lime:#b8ff3b;
-  --red:#ff6868;
+  --text:#f4f7f1;
+  --muted:#929b8e;
+  --red:#ff6565;
   --orange:#ffbd59;
-  --green:#60df9a;
-  --blue:#75baff;
-  --radius:17px;
+  --green:#70e6a0;
+  --blue:#83baff;
+  --radius:16px;
 }
 *{box-sizing:border-box}
 body{
   margin:0;background:var(--bg);color:var(--text);
-  font-family:"DM Sans",sans-serif;font-size:14px;
+  font-family:'DM Sans',sans-serif;min-height:100vh;
 }
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 a{color:inherit;text-decoration:none}
 .hidden{display:none!important}
-.muted{color:var(--muted)}
-.small{font-size:12px}
-.eyebrow{
-  color:var(--lime);font-size:10px;font-weight:800;
-  letter-spacing:1.7px;text-transform:uppercase;
-}
-h1,h2,h3,h4{font-family:"Space Grotesk",sans-serif;margin:0}
-h1{font-size:26px}
-h2{font-size:19px}
-h3{font-size:15px}
-p{line-height:1.6}
-button:disabled{opacity:.45;cursor:not-allowed}
-.btn{
-  border:1px solid var(--line);background:var(--panel2);
-  color:var(--text);padding:10px 14px;border-radius:10px;
-  font-weight:700;font-size:12px;transition:.2s;
-}
-.btn:hover{border-color:var(--lime)}
-.btn-primary{background:var(--lime);color:#10150b;border-color:var(--lime)}
-.btn-danger{color:#ff8585;border-color:#633333}
-.btn-small{padding:7px 10px;font-size:11px}
-.btn-ghost{background:transparent}
-input,select,textarea{
-  width:100%;background:#0b0e0b;border:1px solid var(--line);
-  color:var(--text);border-radius:10px;padding:12px;outline:none;
-}
-input:focus,select:focus,textarea:focus{border-color:var(--lime)}
-textarea{min-height:85px;resize:vertical}
-label{display:block;font-size:12px;color:var(--muted);margin-bottom:7px}
-.field{margin-bottom:14px}
-.login-wrap{
-  min-height:100vh;display:flex;align-items:center;justify-content:center;
-  padding:22px;
-}
-.login-card{
-  width:100%;max-width:410px;background:var(--panel);
-  border:1px solid var(--line);border-radius:23px;padding:30px;
-}
-.logo{width:48px;height:48px;object-fit:contain;border-radius:12px}
-.login-card .logo{width:65px;height:65px;margin-bottom:22px}
-.login-card h1{margin:8px 0}
-.login-card .btn{width:100%;margin-top:8px;padding:13px}
-.login-error{color:#ff8585;font-size:12px;margin-top:12px;line-height:1.5}
-.app{min-height:100vh}
+.app{display:flex;min-height:100vh}
 .sidebar{
-  width:245px;position:fixed;inset:0 auto 0 0;
-  background:#0c0f0c;border-right:1px solid var(--line);
-  padding:20px 14px;display:flex;flex-direction:column;z-index:20;
+  width:250px;background:#0d100d;border-right:1px solid var(--border);
+  padding:22px 15px;position:fixed;inset:0 auto 0 0;z-index:20;
+  display:flex;flex-direction:column;overflow-y:auto;
 }
-.brand{display:flex;align-items:center;gap:11px;padding:4px 8px 24px}
-.brand img{width:43px;height:43px;border-radius:10px;object-fit:contain}
-.brand-name{font-family:"Space Grotesk";font-size:19px;font-weight:700}
-.brand-sub{font-size:10px;color:var(--muted);letter-spacing:1px}
-.nav-label{
-  color:#687067;font-size:9px;font-weight:800;
-  letter-spacing:1.5px;padding:14px 10px 7px;
-}
+.brand{display:flex;align-items:center;gap:11px;padding:3px 10px 25px}
+.brand img{width:43px;height:43px;object-fit:contain;border-radius:10px}
+.brand strong{font-family:'Space Grotesk';font-size:18px;letter-spacing:-.5px}
+.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.5px;margin-top:3px}
+.nav-label{font-size:10px;color:#657060;text-transform:uppercase;letter-spacing:1.5px;padding:15px 12px 8px}
 .nav-btn{
-  width:100%;display:flex;align-items:center;gap:11px;
-  border:0;background:transparent;color:#a5ada3;
-  padding:11px 12px;border-radius:10px;text-align:left;
-  font-size:12px;font-weight:600;margin:2px 0;
+  border:0;background:transparent;color:#aeb7a8;width:100%;text-align:left;
+  padding:12px;border-radius:10px;display:flex;align-items:center;gap:12px;
+  font-size:13px;margin:2px 0;transition:.2s;
 }
-.nav-btn:hover,.nav-btn.active{background:#1b2118;color:var(--lime)}
-.nav-icon{width:18px;text-align:center;font-size:15px}
-.sidebar-bottom{margin-top:auto;border-top:1px solid var(--line);padding-top:14px}
-.admin-chip{
-  display:flex;align-items:center;gap:9px;padding:10px;
-  border-radius:10px;background:var(--panel);margin-bottom:10px;
-}
-.avatar{
-  width:31px;height:31px;border-radius:50%;background:#27301e;
-  color:var(--lime);display:grid;place-items:center;font-weight:800;
-}
-.main{margin-left:245px;min-height:100vh}
+.nav-btn:hover,.nav-btn.active{background:#1a2116;color:var(--lime)}
+.nav-btn.active{font-weight:700}
+.nav-btn i{width:17px;height:17px}
+.sidebar-bottom{margin-top:auto;border-top:1px solid var(--border);padding-top:14px}
+.admin-chip{padding:12px;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.main{margin-left:250px;width:calc(100% - 250px);min-width:0}
 .topbar{
-  min-height:70px;border-bottom:1px solid var(--line);
-  display:flex;align-items:center;justify-content:space-between;
-  padding:14px 28px;position:sticky;top:0;background:#080a08ed;
-  backdrop-filter:blur(14px);z-index:10;
+  height:70px;border-bottom:1px solid var(--border);display:flex;align-items:center;
+  justify-content:space-between;padding:0 30px;background:#0b0e0b;
+  position:sticky;top:0;z-index:10;
 }
-.topbar-left{display:flex;align-items:center;gap:12px}
-.topbar-title{font-weight:700}
-.top-actions{display:flex;align-items:center;gap:9px}
-.mobile-menu{display:none}
-.content{padding:27px;max-width:1600px;margin:auto}
+.topbar h1{font-family:'Space Grotesk';font-size:18px;margin:0}
+.top-actions{display:flex;align-items:center;gap:12px}
+.status-dot{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block;margin-right:6px}
+.content{padding:28px 30px 55px;max-width:1600px;margin:auto}
 .page{display:none}
 .page.active{display:block}
-.page-head{
-  display:flex;justify-content:space-between;align-items:flex-start;
-  gap:15px;margin-bottom:23px;flex-wrap:wrap;
+.page-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:22px}
+.page-heading h2{font-family:'Space Grotesk';font-size:25px;margin:0 0 6px}
+.page-heading p{color:var(--muted);font-size:13px;margin:0;line-height:1.5}
+.grid{display:grid;gap:15px}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:20px}
+.stat,.panel{
+  background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
 }
-.page-head p{color:var(--muted);margin:7px 0 0}
-.grid{display:grid;gap:14px}
-.kpi-grid{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}
-.two-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.three-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-.panel{
-  background:var(--panel);border:1px solid var(--line);
-  border-radius:var(--radius);padding:18px;min-width:0;
-}
-.kpi-label{color:var(--muted);font-size:11px;font-weight:600}
-.kpi-value{
-  font-family:"Space Grotesk";font-size:29px;font-weight:700;
-  margin:10px 0 4px;letter-spacing:-1px;
-}
-.kpi-note{font-size:10px;color:var(--muted)}
-.kpi-top{display:flex;justify-content:space-between;align-items:center}
-.kpi-icon{
-  width:34px;height:34px;border-radius:10px;
-  background:#20291a;color:var(--lime);display:grid;place-items:center;
-}
-.panel-head{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:12px;margin-bottom:16px;flex-wrap:wrap;
-}
-.panel-head p{margin:5px 0 0;color:var(--muted);font-size:11px}
-.table-wrap{width:100%;overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:620px}
-th{
-  text-align:left;color:#778075;font-size:10px;
-  font-weight:800;text-transform:uppercase;letter-spacing:.8px;
-  padding:11px 10px;border-bottom:1px solid var(--line);
-  white-space:nowrap;
-}
-td{
-  padding:13px 10px;border-bottom:1px solid #202520;
-  font-size:12px;vertical-align:middle;
-}
+.stat{padding:19px;min-width:0}
+.stat-label{font-size:12px;color:var(--muted);margin-bottom:12px}
+.stat-value{font-family:'Space Grotesk';font-size:27px;font-weight:700;overflow-wrap:anywhere}
+.stat-foot{font-size:11px;color:var(--muted);margin-top:7px}
+.panel{padding:19px;margin-bottom:16px;min-width:0}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.panel-head h3{font-family:'Space Grotesk';font-size:15px;margin:0}
+.panel-head small{font-size:11px;color:var(--muted)}
+.two-col{grid-template-columns:1fr 1fr}
+.three-col{grid-template-columns:repeat(3,1fr)}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:650px;font-size:12px}
+th{text-align:left;color:var(--muted);font-weight:600;font-size:10px;text-transform:uppercase;letter-spacing:.8px;padding:12px;border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:13px 12px;border-bottom:1px solid #20261f;vertical-align:middle}
 tr:last-child td{border-bottom:0}
-td strong{font-weight:700}
-.status{
-  display:inline-flex;align-items:center;gap:5px;
-  border-radius:30px;padding:5px 9px;font-size:10px;
-  font-weight:800;background:#252a24;color:#c4ccc1;
-  white-space:nowrap;
+td small{display:block;color:var(--muted);margin-top:4px}
+.empty{padding:25px;text-align:center;color:var(--muted);font-size:12px}
+.btn{
+  border:1px solid var(--border);background:var(--panel2);color:var(--text);
+  padding:9px 13px;border-radius:9px;font-size:12px;font-weight:700;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
 }
-.status.success{background:#153323;color:#73e3a3}
-.status.warning{background:#392c17;color:#ffca73}
-.status.danger{background:#3c2020;color:#ff8989}
-.status.info{background:#192d40;color:#8dc9ff}
-.status.neutral{background:#282b28;color:#c4ccc1}
-.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}
-.toolbar input{max-width:260px}
-.toolbar select{max-width:180px}
-.metric-row{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
-  margin-bottom:16px;
-}
-.metric-box{background:#0c100c;border:1px solid var(--line);padding:14px;border-radius:12px}
-.metric-box strong{display:block;font-family:"Space Grotesk";font-size:23px;margin-top:6px}
-.metric-box span{font-size:10px;color:var(--muted)}
-.notice{
-  padding:12px 14px;border-radius:10px;background:#211d12;
-  border:1px solid #51401d;color:#e9c57f;font-size:11px;line-height:1.6;
-  margin-bottom:15px;
-}
-.notice-green{background:#12241a;border-color:#234b31;color:#9be4b6}
-.notice-red{background:#2a1717;border-color:#633333;color:#ffaaaa}
-.empty{padding:30px 15px;text-align:center;color:var(--muted);font-size:12px}
-.loading{padding:22px;color:var(--muted);font-size:12px}
-.error-text{color:#ff9292;font-size:11px;line-height:1.5}
+.btn:hover{border-color:var(--lime)}
+.btn.primary{background:var(--lime);color:#10140b;border-color:var(--lime)}
+.btn.danger{color:var(--red);border-color:#603333}
+.btn.success{color:var(--green);border-color:#315b40}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.small{padding:6px 9px;font-size:11px}
 .actions{display:flex;gap:6px;flex-wrap:wrap}
-.split{display:flex;justify-content:space-between;gap:12px;align-items:center}
-.search{max-width:260px}
-.section-gap{margin-top:16px}
-.mobile-overlay{display:none}
-.modal-backdrop{
-  position:fixed;inset:0;background:#000b;z-index:60;
-  display:none;align-items:center;justify-content:center;padding:18px;
+.badge{
+  display:inline-flex;padding:5px 8px;border-radius:20px;font-size:10px;
+  font-weight:700;background:#242a22;color:#c5d0bd;white-space:nowrap;
 }
-.modal-backdrop.show{display:flex}
-.modal{
-  width:100%;max-width:600px;max-height:90vh;overflow:auto;
-  background:var(--panel);border:1px solid var(--line);
-  border-radius:18px;padding:20px;
+.badge.green{background:#173426;color:var(--green)}
+.badge.yellow{background:#382c16;color:var(--orange)}
+.badge.red{background:#3a2020;color:var(--red)}
+.badge.blue{background:#1c2b3c;color:var(--blue)}
+.badge.lime{background:#283a17;color:var(--lime)}
+.muted{color:var(--muted)}
+.search-row{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}
+.field{
+  background:#0b0e0b;border:1px solid var(--border);border-radius:9px;
+  color:var(--text);padding:10px 12px;font-size:12px;min-width:0;
 }
-.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
-.modal-body{line-height:1.6}
-.modal iframe{width:100%;height:65vh;border:0;background:white;border-radius:8px}
+.field:focus{outline:none;border-color:var(--lime)}
+.search-row .field{flex:1;min-width:150px}
+select.field{cursor:pointer}
+.note{
+  border:1px solid #4a3b1d;background:#211b10;color:#e9c987;
+  padding:12px 14px;border-radius:10px;font-size:12px;line-height:1.6;margin-bottom:15px;
+}
+.info-note{
+  border:1px solid #294333;background:#101d15;color:#b7d8c0;
+  padding:12px 14px;border-radius:10px;font-size:12px;line-height:1.6;margin-bottom:15px;
+}
+.error-note{
+  border:1px solid #603333;background:#241313;color:#ffb2b2;
+  padding:12px 14px;border-radius:10px;font-size:12px;line-height:1.6;margin-bottom:15px;
+}
+.breakdown{display:flex;flex-direction:column;gap:10px}
+.break-row{display:flex;justify-content:space-between;gap:12px;font-size:12px}
+.bar{height:7px;background:#242b22;border-radius:10px;overflow:hidden;margin-top:7px}
+.bar span{display:block;height:100%;background:var(--lime);border-radius:10px}
+.login-screen{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;
+}
+.login-card{
+  width:100%;max-width:420px;background:var(--panel);border:1px solid var(--border);
+  border-radius:20px;padding:30px;
+}
+.login-card img{width:60px;height:60px;object-fit:contain;border-radius:12px}
+.login-card h1{font-family:'Space Grotesk';font-size:24px;margin:20px 0 6px}
+.login-card p{color:var(--muted);font-size:13px;line-height:1.5}
+.login-card .field{width:100%;margin:7px 0}
+.login-card .btn{width:100%;margin-top:12px;padding:12px}
 .toast{
   position:fixed;right:20px;bottom:20px;z-index:100;
-  background:#202820;border:1px solid #42543a;color:white;
-  padding:13px 17px;border-radius:12px;max-width:360px;
-  box-shadow:0 12px 40px #0008;font-size:12px;display:none;
+  max-width:360px;background:#20271d;border:1px solid #45523e;
+  color:var(--text);padding:13px 16px;border-radius:10px;font-size:12px;
+  box-shadow:0 10px 35px #0008;
 }
-.toast.show{display:block}
-.footer-note{color:#677065;font-size:10px;margin-top:22px;line-height:1.6}
+.modal-backdrop{
+  position:fixed;inset:0;background:#000b;z-index:90;
+  display:flex;align-items:center;justify-content:center;padding:15px;
+}
+.modal{
+  width:100%;max-width:650px;max-height:90vh;overflow:auto;
+  background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:20px;
+}
+.modal h3{font-family:'Space Grotesk';margin:0 0 14px}
+.modal iframe,.modal img{width:100%;height:65vh;border:0;border-radius:9px;background:#fff;object-fit:contain}
+.modal textarea{width:100%;min-height:90px;resize:vertical}
+.mobile-menu{display:none}
 @media(max-width:1100px){
-  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .three-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:760px){
-  .sidebar{transform:translateX(-100%);transition:.25s;width:255px}
+  .sidebar{width:270px;transform:translateX(-100%);transition:.25s}
   .sidebar.open{transform:translateX(0)}
-  .mobile-overlay.show{display:block;position:fixed;inset:0;background:#0009;z-index:15}
-  .main{margin-left:0}
+  .main{margin-left:0;width:100%}
+  .topbar{padding:0 16px}
   .mobile-menu{display:inline-flex}
-  .topbar{padding:12px 15px}
-  .content{padding:19px 14px}
-  .topbar-title{font-size:12px}
-  .two-grid,.three-grid{grid-template-columns:1fr}
-  .metric-row{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .page-head{margin-bottom:17px}
-  h1{font-size:23px}
+  .content{padding:20px 14px 40px}
+  .two-col,.three-col{grid-template-columns:1fr}
+  .page-heading h2{font-size:21px}
+  .topbar h1{font-size:15px}
+  .top-actions .desktop-only{display:none}
 }
 @media(max-width:420px){
-  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-  .panel{padding:14px}
-  .kpi-value{font-size:24px}
-  .top-actions .btn{padding:8px;font-size:10px}
+  .stats{grid-template-columns:1fr 1fr;gap:9px}
+  .stat{padding:13px}
+  .stat-value{font-size:21px}
+  .stat-label{font-size:10px}
 }
 </style>
 </head>
 
 <body>
 
-<!-- LOGIN -->
-<div id="loginScreen" class="login-wrap">
+<div id="loginScreen" class="login-screen hidden">
   <div class="login-card">
-    <img src="assets/images/zep-logo.jpeg" class="logo" alt="Zep Swipe">
-    <div class="eyebrow">Zep Swipe / Administration</div>
-    <h1>Founder access.</h1>
-    <p class="muted">Sign in with your authorised administrator account.</p>
-
+    <img src="assets/images/zep-logo.jpeg" alt="Zep Swipe">
+    <h1>Founder access</h1>
+    <p>Sign in through your founder account to access the administration dashboard.</p>
     <form id="loginForm">
-      <div class="field">
-        <label>Email address</label>
-        <input id="loginEmail" type="email" autocomplete="username" required placeholder="Admin email">
-      </div>
-      <div class="field">
-        <label>Password</label>
-        <input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Password">
-      </div>
-      <button id="loginButton" class="btn btn-primary" type="submit">Sign in to dashboard</button>
-      <div id="loginError" class="login-error"></div>
+      <input id="loginEmail" class="field" type="email" placeholder="Email address" required autocomplete="username">
+      <input id="loginPassword" class="field" type="password" placeholder="Password" required autocomplete="current-password">
+      <button class="btn primary" type="submit">Sign in</button>
     </form>
-    <p class="footer-note">DISCOVER. EARN. CONNECT. BUILD.<br>Opportunity Moves.</p>
+    <p id="loginError"></p>
   </div>
 </div>
 
-<!-- APPLICATION -->
 <div id="app" class="app hidden">
-
-  <div id="mobileOverlay" class="mobile-overlay"></div>
-
-  <aside id="sidebar" class="sidebar">
+  <aside class="sidebar" id="sidebar">
     <div class="brand">
-      <img src="assets/images/zep-logo.jpeg" alt="Zep Swipe">
-      <div>
-        <div class="brand-name">zep swipe</div>
-        <div class="brand-sub">FOUNDER CONTROL</div>
-      </div>
+      <img src="assets/images/zep-logo.jpeg" alt="Zep Swipe logo">
+      <div><strong>ZEP SWIPE</strong><small>FOUNDER CONTROL</small></div>
     </div>
 
-    <div class="nav-label">COMMAND CENTRE</div>
-    <button class="nav-btn active" data-page="overview"><span class="nav-icon">◈</span> Overview</button>
-    <button class="nav-btn" data-page="users"><span class="nav-icon">♙</span> Users & Accounts</button>
-    <button class="nav-btn" data-page="verification"><span class="nav-icon">✓</span> Verification Centre</button>
+    <div class="nav-label">Platform</div>
+    <button class="nav-btn active" data-page="overview"><i data-lucide="layout-dashboard"></i> Overview</button>
+    <button class="nav-btn" data-page="users"><i data-lucide="users"></i> Users & Accounts</button>
+    <button class="nav-btn" data-page="verification"><i data-lucide="shield-check"></i> Verification Centre</button>
 
-    <div class="nav-label">ECOSYSTEM</div>
-    <button class="nav-btn" data-page="marketplace"><span class="nav-icon">▦</span> Marketplace</button>
-    <button class="nav-btn" data-page="business"><span class="nav-icon">▣</span> Business Hub</button>
-    <button class="nav-btn" data-page="mobility"><span class="nav-icon">↗</span> Mobility & Rewards</button>
+    <div class="nav-label">Operations</div>
+    <button class="nav-btn" data-page="marketplace"><i data-lucide="store"></i> Marketplace</button>
+    <button class="nav-btn" data-page="business"><i data-lucide="building-2"></i> Business Hub</button>
+    <button class="nav-btn" data-page="mobility"><i data-lucide="car-front"></i> Mobility & Rewards</button>
 
-    <div class="nav-label">OPERATIONS</div>
-    <button class="nav-btn" data-page="finance"><span class="nav-icon">R</span> Finance & Payouts</button>
-    <button class="nav-btn" data-page="growth"><span class="nav-icon">⌁</span> Growth & Analytics</button>
-    <button class="nav-btn" data-page="audit"><span class="nav-icon">▤</span> Admin Activity</button>
+    <div class="nav-label">Management</div>
+    <button class="nav-btn" data-page="finance"><i data-lucide="wallet"></i> Finance & Payouts</button>
+    <button class="nav-btn" data-page="growth"><i data-lucide="chart-no-axes-combined"></i> Growth & Analytics</button>
+    <button class="nav-btn" data-page="audit"><i data-lucide="clipboard-list"></i> Admin Activity</button>
 
     <div class="sidebar-bottom">
-      <div class="admin-chip">
-        <div class="avatar" id="adminInitial">A</div>
-        <div style="min-width:0">
-          <strong id="adminName" style="display:block;font-size:11px">Administrator</strong>
-          <span class="muted small">Verified admin session</span>
-        </div>
-      </div>
-      <button class="nav-btn" id="refreshButton"><span class="nav-icon">⟳</span> Refresh data</button>
-      <button class="nav-btn" id="logoutButton"><span class="nav-icon">↪</span> Sign out</button>
+      <div class="admin-chip" id="adminEmail">Checking admin...</div>
+      <button class="nav-btn" id="logoutBtn"><i data-lucide="log-out"></i> Sign out</button>
     </div>
   </aside>
 
   <main class="main">
     <header class="topbar">
-      <div class="topbar-left">
-        <button class="btn mobile-menu" id="menuButton">☰</button>
-        <div>
-          <div class="topbar-title" id="topbarTitle">Founder Overview</div>
-          <div class="muted small">Zep Swipe Administration</div>
-        </div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <button class="btn mobile-menu" id="menuBtn"><i data-lucide="menu"></i></button>
+        <h1 id="topTitle">Founder Overview</h1>
       </div>
       <div class="top-actions">
-        <span class="status success">● Admin session</span>
-        <button class="btn" id="topRefresh">Refresh</button>
+        <span class="muted desktop-only" style="font-size:11px"><span class="status-dot"></span>Admin session</span>
+        <button class="btn" id="refreshBtn"><i data-lucide="refresh-cw"></i> Refresh</button>
       </div>
     </header>
 
@@ -337,539 +255,352 @@ td strong{font-weight:700}
 
       <!-- OVERVIEW -->
       <section class="page active" id="page-overview">
-        <div class="page-head">
-          <div>
-            <div class="eyebrow">Command centre</div>
-            <h1>Founder overview</h1>
-            <p>Live platform data from your Supabase database.</p>
-          </div>
-          <span class="muted small" id="lastUpdated">Not refreshed yet</span>
+        <div class="page-heading">
+          <div><h2>Founder overview</h2><p>Monitor platform activity, operations and financial controls.</p></div>
         </div>
 
-        <div class="grid kpi-grid">
+        <div class="grid stats">
+          <div class="stat"><div class="stat-label">Total accounts</div><div class="stat-value" id="kUsers">—</div><div class="stat-foot">Registered profiles</div></div>
+          <div class="stat"><div class="stat-label">Verified accounts</div><div class="stat-value" id="kVerified">—</div><div class="stat-foot">Approved verification</div></div>
+          <div class="stat"><div class="stat-label">Active services</div><div class="stat-value" id="kServices">—</div><div class="stat-foot">Published marketplace services</div></div>
+          <div class="stat"><div class="stat-label">Published deals</div><div class="stat-value" id="kDeals">—</div><div class="stat-foot">Live business offers</div></div>
+        </div>
+
+        <div class="grid two-col">
           <div class="panel">
-            <div class="kpi-top"><span class="kpi-label">Total users</span><span class="kpi-icon">♙</span></div>
-            <div class="kpi-value" id="kpiUsers">—</div>
-            <div class="kpi-note">Registered profiles</div>
+            <div class="panel-head"><h3>Account distribution</h3><small>By profile role</small></div>
+            <div id="roleBreakdown" class="breakdown"><div class="empty">Loading account data...</div></div>
           </div>
           <div class="panel">
-            <div class="kpi-top"><span class="kpi-label">Verified accounts</span><span class="kpi-icon">✓</span></div>
-            <div class="kpi-value" id="kpiVerified">—</div>
-            <div class="kpi-note">Approved profile verification</div>
-          </div>
-          <div class="panel">
-            <div class="kpi-top"><span class="kpi-label">Active services</span><span class="kpi-icon">▦</span></div>
-            <div class="kpi-value" id="kpiServices">—</div>
-            <div class="kpi-note">Published marketplace services</div>
-          </div>
-          <div class="panel">
-            <div class="kpi-top"><span class="kpi-label">Published deals</span><span class="kpi-icon">◇</span></div>
-            <div class="kpi-value" id="kpiDeals">—</div>
-            <div class="kpi-note">Live business offers</div>
+            <div class="panel-head"><h3>Items requiring attention</h3><small>Current queues</small></div>
+            <div class="breakdown" id="attentionList"><div class="empty">Loading...</div></div>
           </div>
         </div>
 
-        <div class="grid two-grid">
-          <div class="panel">
-            <div class="panel-head">
-              <div><h3>Platform accounts</h3><p>Account distribution by role</p></div>
-            </div>
-            <div id="roleBreakdown" class="loading">Loading account data...</div>
-          </div>
-          <div class="panel">
-            <div class="panel-head">
-              <div><h3>Pending operations</h3><p>Items requiring attention</p></div>
-            </div>
-            <div id="pendingSummary" class="loading">Loading operational data...</div>
-          </div>
-        </div>
-
-        <div class="panel section-gap">
-          <div class="panel-head">
-            <div><h3>Recent registrations</h3><p>Latest accounts created</p></div>
-            <button class="btn btn-small" data-goto="users">View users</button>
-          </div>
-          <div id="recentUsers" class="loading">Loading...</div>
+        <div class="panel">
+          <div class="panel-head"><h3>Recent registrations</h3><small>Latest accounts</small></div>
+          <div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Joined</th></tr></thead><tbody id="recentUsers"></tbody></table></div>
         </div>
       </section>
 
       <!-- USERS -->
       <section class="page" id="page-users">
-        <div class="page-head">
-          <div><div class="eyebrow">Accounts</div><h1>Users & accounts</h1><p>Review registered students, customers and businesses.</p></div>
-          <button class="btn" data-reload="users">Refresh users</button>
-        </div>
+        <div class="page-heading"><div><h2>Users & Accounts</h2><p>Review registered students, customers and businesses.</p></div></div>
         <div class="panel">
-          <div class="toolbar">
-            <input id="userSearch" placeholder="Search name or email...">
-            <select id="userRole">
-              <option value="">All roles</option>
-              <option value="student">Students</option>
-              <option value="customer">Customers</option>
-              <option value="business">Businesses</option>
-              <option value="admin">Administrators</option>
+          <div class="search-row">
+            <input class="field" id="userSearch" placeholder="Search name or email...">
+            <select class="field" id="roleFilter">
+              <option value="">All roles</option><option value="student">Students</option>
+              <option value="customer">Customers</option><option value="business">Businesses</option><option value="admin">Admins</option>
             </select>
           </div>
-          <div id="usersTable" class="loading">Loading users...</div>
+          <div class="table-wrap"><table><thead><tr><th>Account</th><th>Role</th><th>Verification</th><th>Joined</th><th>Profile ID</th></tr></thead><tbody id="usersTable"></tbody></table></div>
         </div>
       </section>
 
       <!-- VERIFICATION -->
       <section class="page" id="page-verification">
-        <div class="page-head">
-          <div><div class="eyebrow">Trust and safety</div><h1>Verification centre</h1><p>Review uploaded documents and make controlled verification decisions.</p></div>
-          <button class="btn" data-reload="verification">Refresh queue</button>
+        <div class="page-heading"><div><h2>Verification Centre</h2><p>Review submitted documents. Uploading a document never automatically verifies an account.</p></div></div>
+        <div class="note">Documents should remain in private Supabase Storage. Preview links are generated through the admin-document-url Edge Function and should expire quickly.</div>
+        <div class="grid stats">
+          <div class="stat"><div class="stat-label">Pending reviews</div><div class="stat-value" id="vPending">—</div></div>
+          <div class="stat"><div class="stat-label">Approved</div><div class="stat-value" id="vApproved">—</div></div>
+          <div class="stat"><div class="stat-label">Rejected</div><div class="stat-value" id="vRejected">—</div></div>
+          <div class="stat"><div class="stat-label">Total submissions</div><div class="stat-value" id="vTotal">—</div></div>
         </div>
-        <div class="notice">Uploading a document does not verify an account. Approval and rejection must be processed through the secure admin-review-verification Edge Function. Private documents must never be made public.</div>
         <div class="panel">
-          <div class="toolbar">
-            <select id="verificationFilter">
-              <option value="">All statuses</option>
-              <option value="pending">Pending</option>
-              <option value="approved">Approved</option>
-              <option value="rejected">Rejected</option>
-            </select>
-          </div>
-          <div id="verificationTable" class="loading">Loading verification queue...</div>
+          <div class="table-wrap"><table><thead><tr><th>Account</th><th>Role</th><th>Document</th><th>Submitted</th><th>Status</th><th>Actions</th></tr></thead><tbody id="verificationTable"></tbody></table></div>
         </div>
       </section>
 
       <!-- MARKETPLACE -->
       <section class="page" id="page-marketplace">
-        <div class="page-head">
-          <div><div class="eyebrow">Marketplace operations</div><h1>Marketplace</h1><p>Monitor services, customer jobs and business deals.</p></div>
-          <button class="btn" data-reload="marketplace">Refresh marketplace</button>
-        </div>
-        <div class="grid kpi-grid">
-          <div class="panel"><div class="kpi-label">Total services</div><div class="kpi-value" id="marketServices">—</div></div>
-          <div class="panel"><div class="kpi-label">Customer jobs</div><div class="kpi-value" id="marketJobs">—</div></div>
-          <div class="panel"><div class="kpi-label">Business deals</div><div class="kpi-value" id="marketDeals">—</div></div>
-          <div class="panel"><div class="kpi-label">Published services</div><div class="kpi-value" id="marketActiveServices">—</div></div>
+        <div class="page-heading"><div><h2>Marketplace</h2><p>Monitor student services, customer jobs and business deals.</p></div></div>
+        <div class="grid stats">
+          <div class="stat"><div class="stat-label">Services</div><div class="stat-value" id="mServices">—</div></div>
+          <div class="stat"><div class="stat-label">Customer jobs</div><div class="stat-value" id="mJobs">—</div></div>
+          <div class="stat"><div class="stat-label">Published deals</div><div class="stat-value" id="mDeals">—</div></div>
+          <div class="stat"><div class="stat-label">Pending review</div><div class="stat-value" id="mPending">—</div></div>
         </div>
         <div class="panel">
-          <div class="panel-head"><div><h3>Marketplace services</h3><p>Student service listings</p></div></div>
-          <div id="servicesTable" class="loading">Loading services...</div>
+          <div class="panel-head"><h3>Student services</h3></div>
+          <div class="table-wrap"><table><thead><tr><th>Service</th><th>Provider ID</th><th>Price</th><th>Status</th><th>Created</th></tr></thead><tbody id="servicesTable"></tbody></table></div>
         </div>
-        <div class="panel section-gap">
-          <div class="panel-head"><div><h3>Customer jobs</h3><p>Jobs submitted by customers</p></div></div>
-          <div id="jobsTable" class="loading">Loading jobs...</div>
+        <div class="panel">
+          <div class="panel-head"><h3>Customer jobs</h3></div>
+          <div class="table-wrap"><table><thead><tr><th>Job</th><th>Customer ID</th><th>Location</th><th>Budget</th><th>Status</th></tr></thead><tbody id="jobsTable"></tbody></table></div>
         </div>
-        <div class="panel section-gap">
-          <div class="panel-head"><div><h3>Business deals</h3><p>Deals and coupons submitted by businesses</p></div></div>
-          <div id="dealsTable" class="loading">Loading deals...</div>
+        <div class="panel">
+          <div class="panel-head"><h3>Business deals</h3></div>
+          <div class="table-wrap"><table><thead><tr><th>Deal</th><th>Business ID</th><th>Offer</th><th>Status</th><th>Created</th></tr></thead><tbody id="dealsTable"></tbody></table></div>
         </div>
       </section>
 
       <!-- BUSINESS -->
       <section class="page" id="page-business">
-        <div class="page-head">
-          <div><div class="eyebrow">Business growth</div><h1>Business Hub</h1><p>Monitor business accounts and subscription records.</p></div>
-          <button class="btn" data-reload="business">Refresh businesses</button>
+        <div class="page-heading"><div><h2>Business Hub</h2><p>Monitor business accounts, deals and subscription records.</p></div></div>
+        <div class="note">The 30-day trial should begin when the first deal is approved and published, not when a business registers. Subscription billing must be managed by secure backend functions and verified Paystack webhooks.</div>
+        <div class="grid stats">
+          <div class="stat"><div class="stat-label">Business accounts</div><div class="stat-value" id="bAccounts">—</div></div>
+          <div class="stat"><div class="stat-label">Published deals</div><div class="stat-value" id="bDeals">—</div></div>
+          <div class="stat"><div class="stat-label">Trial subscriptions</div><div class="stat-value" id="bTrials">—</div></div>
+          <div class="stat"><div class="stat-label">Paid subscriptions</div><div class="stat-value" id="bPaid">—</div></div>
         </div>
-        <div class="notice">The 30-day trial begins when the first deal is approved and published, not when a business account is registered. Subscription billing must be confirmed by your secure Paystack webhook.</div>
         <div class="panel">
-          <div class="panel-head"><div><h3>Business accounts</h3><p>Registered businesses</p></div></div>
-          <div id="businessesTable" class="loading">Loading businesses...</div>
+          <div class="panel-head"><h3>Business directory</h3></div>
+          <div class="table-wrap"><table><thead><tr><th>Business</th><th>Owner</th><th>Location</th><th>Created</th></tr></thead><tbody id="businessTable"></tbody></table></div>
         </div>
-        <div class="panel section-gap">
-          <div class="panel-head"><div><h3>Business subscriptions</h3><p>Trial and recurring billing records</p></div></div>
-          <div id="subscriptionsTable" class="loading">Loading subscriptions...</div>
+        <div class="panel">
+          <div class="panel-head"><h3>Business subscriptions</h3></div>
+          <div class="table-wrap"><table><thead><tr><th>Subscription ID</th><th>Business ID</th><th>Trial start</th><th>Trial end</th><th>Status</th></tr></thead><tbody id="subscriptionsTable"></tbody></table></div>
         </div>
       </section>
 
       <!-- MOBILITY -->
       <section class="page" id="page-mobility">
-        <div class="page-head">
-          <div><div class="eyebrow">Cartrack partnership</div><h1>Mobility & rewards</h1><p>Track enquiries, qualified leads, confirmed subscriptions and Takealot vouchers separately.</p></div>
-          <button class="btn" data-reload="mobility">Refresh mobility</button>
+        <div class="page-heading"><div><h2>Mobility & Rewards</h2><p>Track Cartrack enquiries, qualified leads, confirmed subscriptions and voucher fulfilment separately.</p></div></div>
+        <div class="note">An enquiry is not a qualified lead. A qualified lead is not a confirmed subscription. A specialist call is not proof of a sale. The R250 Takealot voucher can only be approved after subscription verification and issued after the voucher reference is recorded.</div>
+
+        <div class="grid stats">
+          <div class="stat"><div class="stat-label">Total enquiries</div><div class="stat-value" id="mobEnquiries">—</div><div class="stat-foot">Records in mobility_leads</div></div>
+          <div class="stat"><div class="stat-label">Qualified leads</div><div class="stat-value" id="mobQualified">—</div><div class="stat-foot">Explicit qualified status only</div></div>
+          <div class="stat"><div class="stat-label">Confirmed subscriptions</div><div class="stat-value" id="mobConfirmed">—</div><div class="stat-foot">Verified subscription records</div></div>
+          <div class="stat"><div class="stat-label">Vouchers issued</div><div class="stat-value" id="mobIssued">—</div><div class="stat-foot">R250 vouchers marked issued</div></div>
         </div>
 
-        <div class="notice">A mobility enquiry is not a qualified lead or a confirmed Cartrack subscription. A specialist call is not proof of a sale. Voucher approval requires independent subscription verification. The reward is a R250 Takealot voucher, not cash.</div>
-
-        <div class="grid kpi-grid">
-          <div class="panel"><div class="kpi-label">Total enquiries</div><div class="kpi-value" id="mobEnquiries">—</div><div class="kpi-note">All submitted mobility leads</div></div>
-          <div class="panel"><div class="kpi-label">Qualified leads</div><div class="kpi-value" id="mobQualified">—</div><div class="kpi-note">Explicitly qualified records</div></div>
-          <div class="panel"><div class="kpi-label">Confirmed subscriptions</div><div class="kpi-value" id="mobSubscriptions">—</div><div class="kpi-note">Independently verified rewards</div></div>
-          <div class="panel"><div class="kpi-label">Specialist outcomes</div><div class="kpi-value" id="mobOutcomes">—</div><div class="kpi-note">Recorded specialist results</div></div>
+        <div class="grid stats">
+          <div class="stat"><div class="stat-label">Pending voucher review</div><div class="stat-value" id="mobPending">—</div></div>
+          <div class="stat"><div class="stat-label">Voucher approved</div><div class="stat-value" id="mobApproved">—</div></div>
+          <div class="stat"><div class="stat-label">Specialist outcomes</div><div class="stat-value" id="mobOutcomes">—</div></div>
+          <div class="stat"><div class="stat-label">Potential voucher value</div><div class="stat-value" id="mobValue">—</div><div class="stat-foot">Issued vouchers × R250</div></div>
         </div>
 
-        <div class="grid three-grid">
-          <div class="panel"><div class="kpi-label">Vouchers approved</div><div class="kpi-value" id="mobApproved">—</div></div>
-          <div class="panel"><div class="kpi-label">Vouchers issued</div><div class="kpi-value" id="mobIssued">—</div></div>
-          <div class="panel"><div class="kpi-label">Issued voucher value</div><div class="kpi-value" id="mobVoucherValue">—</div><div class="kpi-note">ZAR value of issued rewards</div></div>
+        <div class="panel">
+          <div class="panel-head"><h3>Mobility lead pipeline</h3><small>Enquiries and qualification</small></div>
+          <div class="table-wrap"><table><thead><tr><th>Lead</th><th>Contact</th><th>Vehicle</th><th>Qualification</th><th>Source</th><th>Created</th></tr></thead><tbody id="mobilityLeadsTable"></tbody></table></div>
         </div>
 
-        <div class="panel section-gap">
-          <div class="panel-head"><div><h3>Mobility enquiries</h3><p>Lead qualification and ownership</p></div></div>
-          <div id="mobilityLeadsTable" class="loading">Loading mobility enquiries...</div>
+        <div class="panel">
+          <div class="panel-head"><h3>Specialist outcomes</h3><small>Follow-up activity is not a confirmed sale</small></div>
+          <div class="table-wrap"><table><thead><tr><th>Lead ID</th><th>Specialist</th><th>Outcome</th><th>Notes</th><th>Outcome date</th></tr></thead><tbody id="mobilityOutcomesTable"></tbody></table></div>
         </div>
 
-        <div class="panel section-gap">
-          <div class="panel-head"><div><h3>Specialist outcomes</h3><p>Follow-up results, not automatically sales</p></div></div>
-          <div id="mobilityOutcomesTable" class="loading">Loading specialist outcomes...</div>
-        </div>
-
-        <div class="panel section-gap">
-          <div class="panel-head"><div><h3>R250 Takealot voucher control</h3><p>Verify, approve and issue rewards</p></div></div>
-          <div id="mobilityRewardsTable" class="loading">Loading mobility rewards...</div>
+        <div class="panel">
+          <div class="panel-head"><h3>R250 Takealot voucher controls</h3><small>Admin-only actions</small></div>
+          <div class="table-wrap"><table><thead><tr><th>Reward</th><th>Lead ID</th><th>Subscription</th><th>Verification</th><th>Voucher status</th><th>Actions</th></tr></thead><tbody id="mobilityRewardsTable"></tbody></table></div>
         </div>
       </section>
 
       <!-- FINANCE -->
       <section class="page" id="page-finance">
-        <div class="page-head">
-          <div><div class="eyebrow">Financial operations</div><h1>Finance & payouts</h1><p>Review student balances, withdrawal requests and transfer outcomes.</p></div>
-          <button class="btn" data-reload="finance">Refresh finance</button>
+        <div class="page-heading"><div><h2>Finance & Payouts</h2><p>Review wallet balances, withdrawal requests and Paystack transfer status.</p></div></div>
+        <div class="note">A withdrawal request or admin approval is not proof that money was paid. Transfers must be initiated securely by the backend. Only a verified Paystack webhook can mark a transfer successful. Never put your Paystack secret key in this HTML file.</div>
+        <div class="grid stats">
+          <div class="stat"><div class="stat-label">Pending requests</div><div class="stat-value" id="fPending">—</div></div>
+          <div class="stat"><div class="stat-label">Processing transfers</div><div class="stat-value" id="fProcessing">—</div></div>
+          <div class="stat"><div class="stat-label">Successful transfers</div><div class="stat-value" id="fSuccess">—</div></div>
+          <div class="stat"><div class="stat-label">Failed transfers</div><div class="stat-value" id="fFailed">—</div></div>
         </div>
 
-        <div class="notice notice-red">
-          IMPORTANT: Approving a withdrawal is not paying it. Initiating a Paystack transfer is not proof of payment. Only a verified Paystack confirmation processed by the secure backend may mark a withdrawal successful.
+        <div class="panel">
+          <div class="panel-head"><h3>Withdrawal requests</h3><small>Paystack transfer lifecycle</small></div>
+          <div class="table-wrap"><table><thead><tr><th>Student</th><th>Amount</th><th>Request date</th><th>Transfer status</th><th>Reference</th><th>Actions</th></tr></thead><tbody id="withdrawalsTable"></tbody></table></div>
         </div>
 
-        <div class="grid kpi-grid">
-          <div class="panel"><div class="kpi-label">Pending withdrawals</div><div class="kpi-value" id="finPending">—</div></div>
-          <div class="panel"><div class="kpi-label">Processing transfers</div><div class="kpi-value" id="finProcessing">—</div></div>
-          <div class="panel"><div class="kpi-label">Successful payouts</div><div class="kpi-value" id="finSuccessful">—</div></div>
-          <div class="panel"><div class="kpi-label">Failed transfers</div><div class="kpi-value" id="finFailed">—</div></div>
+        <div class="panel">
+          <div class="panel-head"><h3>Student payout accounts</h3><small>Masked details only</small></div>
+          <div class="table-wrap"><table><thead><tr><th>User ID</th><th>Bank</th><th>Account name</th><th>Account ending</th><th>Verification</th></tr></thead><tbody id="payoutAccountsTable"></tbody></table></div>
         </div>
 
-        <div class="grid three-grid">
-          <div class="panel"><div class="kpi-label">Pending amount</div><div class="kpi-value" id="finPendingAmount">—</div></div>
-          <div class="panel"><div class="kpi-label">Processing amount</div><div class="kpi-value" id="finProcessingAmount">—</div></div>
-          <div class="panel"><div class="kpi-label">Successful amount</div><div class="kpi-value" id="finSuccessfulAmount">—</div></div>
+        <div class="panel">
+          <div class="panel-head"><h3>Student wallet balances</h3></div>
+          <div class="table-wrap"><table><thead><tr><th>User ID</th><th>Available</th><th>Pending</th><th>Month net</th></tr></thead><tbody id="walletsTable"></tbody></table></div>
         </div>
 
-        <div class="panel section-gap">
-          <div class="panel-head"><div><h3>Withdrawal requests</h3><p>Paystack transfer status and masked payout account</p></div></div>
-          <div id="withdrawalsTable" class="loading">Loading withdrawals...</div>
-        </div>
-
-        <div class="panel section-gap">
-          <div class="panel-head"><div><h3>Student wallets</h3><p>Available and pending balances</p></div></div>
-          <div id="walletsTable" class="loading">Loading wallets...</div>
-        </div>
-
-        <div class="panel section-gap">
-          <div class="panel-head"><div><h3>Wallet transactions</h3><p>Ledger records</p></div></div>
-          <div id="transactionsTable" class="loading">Loading transactions...</div>
+        <div class="panel">
+          <div class="panel-head"><h3>Wallet transactions</h3></div>
+          <div class="table-wrap"><table><thead><tr><th>User ID</th><th>Type</th><th>Direction</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead><tbody id="transactionsTable"></tbody></table></div>
         </div>
       </section>
 
       <!-- GROWTH -->
       <section class="page" id="page-growth">
-        <div class="page-head">
-          <div><div class="eyebrow">Performance</div><h1>Growth & analytics</h1><p>Metrics from recorded marketplace and mobility activity.</p></div>
-          <button class="btn" data-reload="growth">Refresh analytics</button>
+        <div class="page-heading"><div><h2>Growth & Analytics</h2><p>Use recorded platform data. Missing tracking data is shown as unavailable, not estimated.</p></div></div>
+        <div class="grid stats">
+          <div class="stat"><div class="stat-label">Total users</div><div class="stat-value" id="gUsers">—</div></div>
+          <div class="stat"><div class="stat-label">Student accounts</div><div class="stat-value" id="gStudents">—</div></div>
+          <div class="stat"><div class="stat-label">Business accounts</div><div class="stat-value" id="gBusinesses">—</div></div>
+          <div class="stat"><div class="stat-label">Mobility enquiries</div><div class="stat-value" id="gMobility">—</div></div>
         </div>
-        <div class="notice">Only metrics supported by actual database records are displayed. This page does not estimate revenue, Cartrack commission, acquisition cost or retention without dedicated source data.</div>
-        <div class="grid two-grid">
-          <div class="panel"><div class="kpi-label">Registered users</div><div class="kpi-value" id="growthUsers">—</div></div>
-          <div class="panel"><div class="kpi-label">Verified profiles</div><div class="kpi-value" id="growthVerified">—</div></div>
-          <div class="panel"><div class="kpi-label">Mobility enquiries</div><div class="kpi-value" id="growthMobility">—</div></div>
-          <div class="panel"><div class="kpi-label">Confirmed subscriptions</div><div class="kpi-value" id="growthSubs">—</div></div>
-        </div>
-        <div class="panel section-gap">
-          <h3>Growth data requirements</h3>
-          <p class="muted">To report campus acquisition and commercial performance accurately, maintain dedicated campaign attribution, referral, confirmed-sale, commission and retention records. Do not treat a registration or lead as revenue.</p>
+        <div class="panel">
+          <div class="panel-head"><h3>Data availability</h3></div>
+          <div id="dataHealth" class="breakdown"></div>
         </div>
       </section>
 
       <!-- AUDIT -->
       <section class="page" id="page-audit">
-        <div class="page-head">
-          <div><div class="eyebrow">Accountability</div><h1>Admin activity</h1><p>Administrative actions recorded in your audit log.</p></div>
-          <button class="btn" data-reload="audit">Refresh audit log</button>
-        </div>
-        <div class="notice">Audit records are sensitive. The existing administrator-only SELECT policy remains in place. Changes made through the database audit triggers are recorded automatically for the covered tables.</div>
+        <div class="page-heading"><div><h2>Admin Activity</h2><p>Review recorded administration actions and state changes.</p></div></div>
+        <div class="info-note">This dashboard reads from <strong>admin_audit_log</strong>. Secure backend functions should write audit entries whenever an administrator reviews verification, approves a voucher, initiates a transfer or changes a reward status.</div>
         <div class="panel">
-          <div class="toolbar"><input id="auditSearch" placeholder="Search action or entity..."></div>
-          <div id="auditTable" class="loading">Loading audit history...</div>
+          <div class="panel-head"><h3>Activity history</h3><small>Latest records first</small></div>
+          <div class="table-wrap"><table><thead><tr><th>Time</th><th>Administrator</th><th>Action</th><th>Entity</th><th>Reason</th><th>Reference</th></tr></thead><tbody id="auditTable"></tbody></table></div>
         </div>
       </section>
-
-      <div class="footer-note">
-        ZEP SWIPE · ZUKMA NETWORK · DISCOVER. EARN. CONNECT. BUILD.<br>
-        Founder administration interface. Financial and verification actions are subject to secure backend validation.
-      </div>
 
     </div>
   </main>
 </div>
 
-<!-- MODAL -->
-<div class="modal-backdrop" id="modalBackdrop">
+<div id="modalBackdrop" class="modal-backdrop hidden">
   <div class="modal">
-    <div class="modal-head">
-      <h3 id="modalTitle">Details</h3>
-      <button class="btn btn-small" id="modalClose">Close</button>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px">
+      <h3 id="modalTitle">Preview</h3>
+      <button class="btn" id="closeModal">Close</button>
     </div>
-    <div class="modal-body" id="modalBody"></div>
+    <div id="modalBody"></div>
   </div>
 </div>
 
-<div class="toast" id="toast"></div>
+<div id="toast" class="toast hidden"></div>
 
 <script>
-/* ==========================================================
+/* =========================================================
    ZEP SWIPE FOUNDER DASHBOARD
-   Supabase project configuration
-   ========================================================== */
+   Replace YOUR_SUPABASE_ANON_KEY with your public anon key.
+   NEVER use the service_role key or Paystack secret here.
+========================================================= */
 
 const SUPABASE_URL = "https://qhwjtdsbkjfdgwevemiv.supabase.co";
-const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFod2p0ZHNia2pmZGd3ZXZlbWl2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg1MTM2ODQsImV4cCI6MjEwNDA4OTY4NH0.BauF1Ef7dDUu3JRFSwl4WX3-8AYnIAcEC0nk58ryJTo";
+const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
 
-const supabase = window.supabase.createClient(
+const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
-  SUPABASE_ANON_KEY
+  SUPABASE_ANON_KEY,
+  {
+    auth: {
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: true
+    }
+  }
 );
 
-let currentUser = null;
-let currentProfile = null;
-let cachedUsers = [];
-let cachedWithdrawals = [];
-let cachedMobilityRewards = [];
-let cachedVerifications = [];
-let currentPage = "overview";
-
 const $ = id => document.getElementById(id);
+const money = (value, currency="ZAR") =>
+  new Intl.NumberFormat("en-ZA",{style:"currency",currency}).format(Number(value||0));
 
-const EDGE_FUNCTIONS = {
-  verificationReview: "admin-review-verification",
-  documentUrl: "admin-document-url",
-  processPayout: "admin-process-payout",
-  reviewWithdrawal: "admin-review-withdrawal"
-};
+const dateText = value => value
+  ? new Date(value).toLocaleString("en-ZA",{dateStyle:"medium",timeStyle:"short"})
+  : "—";
 
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#039;"
-  }[char]));
+const shortId = value => value ? String(value).slice(0,8)+"…" : "—";
+const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+
+let currentUser = null;
+let allUsers = [];
+let dataHealth = {};
+
+function toast(message){
+  $("toast").textContent = message;
+  $("toast").classList.remove("hidden");
+  setTimeout(()=>$("toast").classList.add("hidden"),4500);
 }
 
-function money(value, currency="ZAR") {
-  const number = Number(value || 0);
-  return new Intl.NumberFormat("en-ZA", {
-    style:"currency",
-    currency:currency || "ZAR",
-    maximumFractionDigits:2
-  }).format(number);
+function setText(id,value){
+  if($(id)) $(id).textContent = value ?? "—";
 }
 
-function dateFormat(value) {
-  if (!value) return "—";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "—";
-  return date.toLocaleString("en-ZA", {
-    dateStyle:"medium",
-    timeStyle:"short"
-  });
+function setRows(id,rows,emptyText="No records found"){
+  const el = $(id);
+  if(!el) return;
+  el.innerHTML = rows && rows.length ? rows.join("") :
+    `<tr><td colspan="12" class="empty">${esc(emptyText)}</td></tr>`;
 }
 
-function normaliseRole(role) {
-  const value = String(role || "").toLowerCase().trim();
-  if (["provider","student_provider","student-provider"].includes(value)) return "student";
-  return value;
+function statusBadge(status){
+  const s = String(status||"unknown").toLowerCase();
+  let cls = "badge";
+  if(["approved","verified","success","successful","completed","issued","published","active"].includes(s)) cls+=" green";
+  else if(["pending","processing","under_review","verification_pending","voucher_approved"].includes(s)) cls+=" yellow";
+  else if(["rejected","failed","cancelled","declined"].includes(s)) cls+=" red";
+  else if(["qualified","contacted","specialist_contacted"].includes(s)) cls+=" blue";
+  return `<span class="${cls}">${esc(status||"Unknown")}</span>`;
 }
 
-function statusClass(status) {
-  const s = String(status || "").toLowerCase();
-  if (["approved","verified","success","successful","completed","paid","active","published","voucher_issued"].includes(s)) return "success";
-  if (["pending","processing","requested","initiated","voucher_approved","under_review"].includes(s)) return "warning";
-  if (["failed","rejected","declined","cancelled","suspended"].includes(s)) return "danger";
-  if (["qualified","subscription_verified","specialist_contacted"].includes(s)) return "info";
-  return "neutral";
+function unavailableLabel(name){
+  return `<span class="badge red">Unavailable</span><small>${esc(name)}</small>`;
 }
 
-function statusBadge(status) {
-  return `<span class="status ${statusClass(status)}">${escapeHTML(status || "unknown")}</span>`;
-}
+/* ---------------- AUTHENTICATION ---------------- */
 
-function showToast(message, duration=4500) {
-  const toast = $("toast");
-  toast.textContent = message;
-  toast.classList.add("show");
-  setTimeout(() => toast.classList.remove("show"), duration);
-}
+async function requireAdmin(){
+  const {data:{session},error} = await supabaseClient.auth.getSession();
 
-function showModal(title, html) {
-  $("modalTitle").textContent = title;
-  $("modalBody").innerHTML = html;
-  $("modalBackdrop").classList.add("show");
-}
-
-function closeModal() {
-  $("modalBackdrop").classList.remove("show");
-  $("modalBody").innerHTML = "";
-}
-
-function setLoading(id, message="Loading...") {
-  const element = $(id);
-  if (element) element.innerHTML = `<div class="loading">${escapeHTML(message)}</div>`;
-}
-
-function renderError(id, error, context="Data unavailable") {
-  console.error(context, error);
-  const element = $(id);
-  if (!element) return;
-  element.innerHTML = `
-    <div class="empty">
-      <div class="error-text">${escapeHTML(context)}</div>
-      <div class="muted small" style="margin-top:7px">
-        ${escapeHTML(error?.message || "Check table name, permissions and RLS policies.")}
-      </div>
-    </div>`;
-}
-
-function renderEmpty(id, message="No records found.") {
-  const element = $(id);
-  if (element) element.innerHTML = `<div class="empty">${escapeHTML(message)}</div>`;
-}
-
-function renderTable(id, columns, rows, emptyMessage="No records found.") {
-  const element = $(id);
-  if (!element) return;
-
-  if (!rows || !rows.length) {
-    renderEmpty(id, emptyMessage);
-    return;
+  if(error || !session){
+    $("app").classList.add("hidden");
+    $("loginScreen").classList.remove("hidden");
+    return false;
   }
 
-  element.innerHTML = `
-    <div class="table-wrap">
-      <table>
-        <thead><tr>${columns.map(c => `<th>${escapeHTML(c.label)}</th>`).join("")}</tr></thead>
-        <tbody>
-          ${rows.map(row => `
-            <tr>
-              ${columns.map(c => `<td>${c.render ? c.render(row) : escapeHTML(row[c.key] ?? "—")}</td>`).join("")}
-            </tr>
-          `).join("")}
-        </tbody>
-      </table>
-    </div>`;
-}
+  currentUser = session.user;
 
-async function fetchRows(table, options={}) {
-  let query = supabase.from(table).select(options.select || "*");
-
-  if (options.order) {
-    query = query.order(options.order, {ascending:options.ascending ?? false});
-  }
-
-  if (options.limit) query = query.limit(options.limit);
-
-  if (options.filters) {
-    options.filters.forEach(filter => {
-      query = query[filter.method](...filter.args);
-    });
-  }
-
-  const {data,error} = await query;
-  if (error) throw error;
-  return data || [];
-}
-
-async function fetchOne(table, id) {
-  const {data,error} = await supabase
-    .from(table).select("*").eq("id",id).maybeSingle();
-  if (error) throw error;
-  return data;
-}
-
-/* ==========================================================
-   AUTHENTICATION AND ADMIN CHECK
-   ========================================================== */
-
-$("loginForm").addEventListener("submit", async event => {
-  event.preventDefault();
-  $("loginError").textContent = "";
-  $("loginButton").disabled = true;
-  $("loginButton").textContent = "Signing in...";
-
-  try {
-    const {data,error} = await supabase.auth.signInWithPassword({
-      email:$("loginEmail").value.trim(),
-      password:$("loginPassword").value
-    });
-
-    if (error) throw error;
-    await verifyAdmin(data.user);
-
-  } catch(error) {
-    $("loginError").textContent = error.message || "Unable to sign in.";
-    await supabase.auth.signOut();
-  } finally {
-    $("loginButton").disabled = false;
-    $("loginButton").textContent = "Sign in to dashboard";
-  }
-});
-
-async function verifyAdmin(user) {
-  if (!user) throw new Error("No authenticated user.");
-
-  const {data,error} = await supabase
+  const {data:profile,error:profileError} = await supabaseClient
     .from("profiles")
-    .select("id,email,full_name,role,is_verified,verification_status")
-    .eq("id",user.id)
-    .single();
+    .select("id,email,role,full_name")
+    .eq("id",currentUser.id)
+    .maybeSingle();
 
-  if (error) throw error;
-
-  if (normaliseRole(data.role) !== "admin") {
-    await supabase.auth.signOut();
-    throw new Error("Access denied. This account is not an administrator.");
+  if(profileError || !profile || String(profile.role).toLowerCase()!=="admin"){
+    await supabaseClient.auth.signOut();
+    $("loginScreen").classList.remove("hidden");
+    $("app").classList.add("hidden");
+    $("loginError").textContent = "Access denied. This account is not an administrator.";
+    return false;
   }
-
-  currentUser = user;
-  currentProfile = data;
 
   $("loginScreen").classList.add("hidden");
   $("app").classList.remove("hidden");
+  $("adminEmail").textContent = profile.email || currentUser.email || "Administrator";
 
-  const name = data.full_name || data.email || "Administrator";
-  $("adminName").textContent = name;
-  $("adminInitial").textContent = name.charAt(0).toUpperCase();
-
-  await loadPage("overview");
+  return true;
 }
 
-async function checkExistingSession() {
-  const {data,error} = await supabase.auth.getSession();
-  if (error) return;
+$("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  $("loginError").textContent = "Signing in...";
 
-  if (data.session?.user) {
-    try {
-      await verifyAdmin(data.session.user);
-    } catch(error) {
-      $("loginError").textContent = error.message || "Admin access required.";
-      $("loginScreen").classList.remove("hidden");
-      $("app").classList.add("hidden");
-    }
+  const {error} = await supabaseClient.auth.signInWithPassword({
+    email:$("loginEmail").value.trim(),
+    password:$("loginPassword").value
+  });
+
+  if(error){
+    $("loginError").textContent = error.message;
+    return;
   }
-}
 
-$("logoutButton").addEventListener("click", async () => {
-  await supabase.auth.signOut();
-  currentUser = null;
-  currentProfile = null;
-  $("app").classList.add("hidden");
-  $("loginScreen").classList.remove("hidden");
-});
-
-supabase.auth.onAuthStateChange((event, session) => {
-  if (event === "SIGNED_OUT") {
-    $("app").classList.add("hidden");
-    $("loginScreen").classList.remove("hidden");
+  const ok = await requireAdmin();
+  if(ok){
+    toast("Admin session verified.");
+    await loadDashboard();
   }
 });
 
-/* ==========================================================
-   NAVIGATION
-   ========================================================== */
+$("logoutBtn").addEventListener("click",async()=>{
+  await supabaseClient.auth.signOut();
+  window.location.href = "founder.html";
+});
+
+supabaseClient.auth.onAuthStateChange((event,session)=>{
+  if(event==="SIGNED_OUT"){
+    window.location.href="founder.html";
+  }
+});
+
+/* ---------------- NAVIGATION ---------------- */
 
 const pageTitles = {
   overview:"Founder Overview",
@@ -883,809 +614,588 @@ const pageTitles = {
   audit:"Admin Activity"
 };
 
-document.querySelectorAll(".nav-btn[data-page]").forEach(button => {
-  button.addEventListener("click", () => loadPage(button.dataset.page));
+document.querySelectorAll(".nav-btn[data-page]").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    const page=btn.dataset.page;
+    document.querySelectorAll(".nav-btn[data-page]").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+    $("page-"+page).classList.add("active");
+    $("topTitle").textContent=pageTitles[page]||"Founder Dashboard";
+    $("sidebar").classList.remove("open");
+    loadPage(page);
+  });
 });
 
-document.querySelectorAll("[data-goto]").forEach(button => {
-  button.addEventListener("click", () => loadPage(button.dataset.goto));
+$("menuBtn").addEventListener("click",()=>$("sidebar").classList.toggle("open"));
+$("refreshBtn").addEventListener("click",async()=>{
+  toast("Refreshing dashboard...");
+  await loadDashboard();
 });
 
-$("menuButton").addEventListener("click", () => {
-  $("sidebar").classList.toggle("open");
-  $("mobileOverlay").classList.toggle("show");
-});
+async function loadPage(page){
+  if(page==="overview") await loadOverview();
+  if(page==="users") await loadUsers();
+  if(page==="verification") await loadVerifications();
+  if(page==="marketplace") await loadMarketplace();
+  if(page==="business") await loadBusiness();
+  if(page==="mobility") await loadMobility();
+  if(page==="finance") await loadFinance();
+  if(page==="growth") await loadGrowth();
+  if(page==="audit") await loadAudit();
+}
 
-$("mobileOverlay").addEventListener("click", () => {
-  $("sidebar").classList.remove("open");
-  $("mobileOverlay").classList.remove("show");
-});
+/* ---------------- DATA HELPERS ---------------- */
 
-$("modalClose").addEventListener("click", closeModal);
-$("modalBackdrop").addEventListener("click", event => {
-  if (event.target === $("modalBackdrop")) closeModal();
-});
+async function getRows(table,columns="*",options={}){
+  let query=supabaseClient.from(table).select(columns);
+  if(options.order) query=query.order(options.order,{ascending:!!options.ascending});
+  if(options.limit) query=query.limit(options.limit);
+  if(options.eq) query=query.eq(options.eq[0],options.eq[1]);
 
-$("refreshButton").addEventListener("click", () => refreshCurrentPage());
-$("topRefresh").addEventListener("click", () => refreshCurrentPage());
+  const {data,error}=await query;
+  if(error){
+    dataHealth[table]=error.message;
+    return {data:null,error};
+  }
+  dataHealth[table]="Available";
+  return {data:data||[],error:null};
+}
 
-document.querySelectorAll("[data-reload]").forEach(button => {
-  button.addEventListener("click", () => loadPage(button.dataset.reload));
-});
+async function getCount(table,filters=[]){
+  let query=supabaseClient.from(table).select("*",{count:"exact",head:true});
+  filters.forEach(([column,value])=>query=query.eq(column,value));
+  const {count,error}=await query;
+  if(error){
+    dataHealth[table]=error.message;
+    return null;
+  }
+  dataHealth[table]="Available";
+  return count??0;
+}
 
-async function loadPage(page) {
-  if (!pageTitles[page]) return;
-  currentPage = page;
+function renderUnavailable(id,message){
+  setRows(id,[],`Data unavailable: ${message}`);
+}
 
-  document.querySelectorAll(".page").forEach(section => section.classList.remove("active"));
-  $("page-" + page).classList.add("active");
+async function invokeAdminFunction(functionName,body){
+  const {data:{session}}=await supabaseClient.auth.getSession();
+  if(!session) throw new Error("Your session has expired. Please sign in again.");
 
-  document.querySelectorAll(".nav-btn[data-page]").forEach(button => {
-    button.classList.toggle("active", button.dataset.page === page);
+  const {data,error}=await supabaseClient.functions.invoke(functionName,{
+    body,
+    headers:{Authorization:`Bearer ${session.access_token}`}
   });
 
-  $("topbarTitle").textContent = pageTitles[page];
-  $("sidebar").classList.remove("open");
-  $("mobileOverlay").classList.remove("show");
-
-  await refreshCurrentPage();
-}
-
-async function refreshCurrentPage() {
-  if (!currentUser) return;
-
-  try {
-    switch(currentPage) {
-      case "overview": await loadOverview(); break;
-      case "users": await loadUsers(); break;
-      case "verification": await loadVerifications(); break;
-      case "marketplace": await loadMarketplace(); break;
-      case "business": await loadBusiness(); break;
-      case "mobility": await loadMobility(); break;
-      case "finance": await loadFinance(); break;
-      case "growth": await loadGrowth(); break;
-      case "audit": await loadAudit(); break;
-    }
-    $("lastUpdated").textContent = "Updated " + new Date().toLocaleTimeString("en-ZA");
-  } catch(error) {
-    console.error(error);
-    showToast("Some dashboard data could not be loaded. Check the relevant section.");
-  }
-}
-
-/* ==========================================================
-   OVERVIEW
-   ========================================================== */
-
-async function loadOverview() {
-  const tasks = await Promise.allSettled([
-    fetchRows("profiles",{order:"created_at",limit:1000}),
-    fetchRows("services",{order:"created_at",limit:1000}),
-    fetchRows("business_deals",{order:"created_at",limit:1000}),
-    fetchRows("account_verifications",{order:"submitted_at",limit:500}),
-    fetchRows("jobs",{order:"created_at",limit:1000})
-  ]);
-
-  const [usersResult,servicesResult,dealsResult,verificationsResult,jobsResult] = tasks;
-
-  const users = usersResult.status === "fulfilled" ? usersResult.value : null;
-  const services = servicesResult.status === "fulfilled" ? servicesResult.value : null;
-  const deals = dealsResult.status === "fulfilled" ? dealsResult.value : null;
-  const verifications = verificationsResult.status === "fulfilled" ? verificationsResult.value : null;
-  const jobs = jobsResult.status === "fulfilled" ? jobsResult.value : null;
-
-  $("kpiUsers").textContent = users ? users.length : "Unavailable";
-  $("kpiVerified").textContent = users ? users.filter(u => u.is_verified === true).length : "Unavailable";
-  $("kpiServices").textContent = services ? services.filter(s => s.status === "published" || s.status === "active").length : "Unavailable";
-  $("kpiDeals").textContent = deals ? deals.filter(d => d.status === "published" || d.status === "active").length : "Unavailable";
-
-  if (users) {
-    const roles = {};
-    users.forEach(user => {
-      const role = normaliseRole(user.role || "unknown");
-      roles[role] = (roles[role] || 0) + 1;
-    });
-
-    $("roleBreakdown").innerHTML = Object.entries(roles).map(([role,count]) => `
-      <div class="split" style="padding:9px 0;border-bottom:1px solid var(--line)">
-        <span style="text-transform:capitalize">${escapeHTML(role.replaceAll("_"," "))}</span>
-        <strong>${count}</strong>
-      </div>
-    `).join("") || `<div class="empty">No account records.</div>`;
-
-    const recent = [...users].sort((a,b) => new Date(b.created_at || 0) - new Date(a.created_at || 0)).slice(0,7);
-    renderTable("recentUsers",[
-      {label:"Name",render:r=>`<strong>${escapeHTML(r.full_name || "Unnamed user")}</strong>`},
-      {label:"Role",render:r=>escapeHTML(normaliseRole(r.role))},
-      {label:"Created",render:r=>dateFormat(r.created_at)}
-    ],recent);
-  } else {
-    renderError("roleBreakdown",usersResult.reason,"User data unavailable");
-    renderError("recentUsers",usersResult.reason,"Recent users unavailable");
-  }
-
-  const pending = [];
-  if (verifications) pending.push(["Pending verifications",verifications.filter(v=>v.status==="pending").length]);
-  if (services) pending.push(["Pending services",services.filter(s=>s.status==="pending").length]);
-  if (deals) pending.push(["Pending deals",deals.filter(d=>d.status==="pending").length]);
-  if (jobs) pending.push(["Customer jobs",jobs.length]);
-
-  $("pendingSummary").innerHTML = pending.length ? pending.map(([label,count])=>`
-    <div class="split" style="padding:9px 0;border-bottom:1px solid var(--line)">
-      <span class="muted">${escapeHTML(label)}</span><strong>${count}</strong>
-    </div>
-  `).join("") : `<div class="empty">Pending operation data unavailable.</div>`;
-}
-
-/* ==========================================================
-   USERS
-   ========================================================== */
-
-async function loadUsers() {
-  setLoading("usersTable");
-  try {
-    cachedUsers = await fetchRows("profiles",{order:"created_at"});
-    renderUsers();
-  } catch(error) {
-    renderError("usersTable",error,"Could not load profiles");
-  }
-}
-
-function renderUsers() {
-  const search = ($("userSearch").value || "").toLowerCase();
-  const role = $("userRole").value;
-
-  const rows = cachedUsers.filter(user => {
-    const normalized = normaliseRole(user.role);
-    const text = `${user.full_name || ""} ${user.email || ""} ${user.username || ""}`.toLowerCase();
-    return (!search || text.includes(search)) && (!role || normalized === role);
-  });
-
-  renderTable("usersTable",[
-    {label:"User",render:r=>`<strong>${escapeHTML(r.full_name || "Unnamed")}</strong><div class="muted small">${escapeHTML(r.email || "")}</div>`},
-    {label:"Role",render:r=>`<span style="text-transform:capitalize">${escapeHTML(normaliseRole(r.role))}</span>`},
-    {label:"Verification",render:r=>statusBadge(r.verification_status || (r.is_verified ? "approved" : "unverified"))},
-    {label:"University",render:r=>escapeHTML(r.university || "—")},
-    {label:"Joined",render:r=>dateFormat(r.created_at)}
-  ],rows,"No matching accounts.");
-}
-
-$("userSearch").addEventListener("input",renderUsers);
-$("userRole").addEventListener("change",renderUsers);
-
-/* ==========================================================
-   VERIFICATION CENTRE
-   ========================================================== */
-
-async function loadVerifications() {
-  setLoading("verificationTable");
-  try {
-    cachedVerifications = await fetchRows("account_verifications",{order:"submitted_at"});
-    renderVerifications();
-  } catch(error) {
-    renderError("verificationTable",error,"Could not load verification records");
-  }
-}
-
-function renderVerifications() {
-  const filter = $("verificationFilter").value;
-  const rows = cachedVerifications.filter(r => !filter || r.status === filter);
-
-  renderTable("verificationTable",[
-    {label:"Applicant",render:r=>`<strong>${escapeHTML(r.user_id)}</strong>`},
-    {label:"Role",render:r=>escapeHTML(normaliseRole(r.role))},
-    {label:"Document",render:r=>escapeHTML(r.document_type || "—")},
-    {label:"Submitted",render:r=>dateFormat(r.submitted_at)},
-    {label:"Status",render:r=>statusBadge(r.status)},
-    {label:"Actions",render:r=>`
-      <div class="actions">
-        <button class="btn btn-small" data-action="preview-document" data-id="${escapeHTML(r.id)}">Preview</button>
-        ${r.status !== "approved" ? `<button class="btn btn-small btn-primary" data-action="approve-verification" data-id="${escapeHTML(r.id)}">Approve</button>` : ""}
-        ${r.status !== "rejected" ? `<button class="btn btn-small btn-danger" data-action="reject-verification" data-id="${escapeHTML(r.id)}">Reject</button>` : ""}
-      </div>`}
-  ],rows,"No verification records.");
-}
-
-$("verificationFilter").addEventListener("change",renderVerifications);
-
-async function invokeFunction(name,body) {
-  const {data,error} = await supabase.functions.invoke(name,{body});
-  if (error) throw error;
-  if (data?.error) throw new Error(data.error);
+  if(error) throw error;
+  if(data?.error) throw new Error(data.error);
   return data;
 }
 
-async function previewDocument(id) {
-  try {
-    const result = await invokeFunction(EDGE_FUNCTIONS.documentUrl,{verification_id:id});
-    if (!result?.signed_url) throw new Error("The secure document service did not return a signed URL.");
+/* ---------------- OVERVIEW ---------------- */
 
-    const url = result.signed_url;
-    if (!url.startsWith("https://")) throw new Error("Invalid document URL.");
+async function loadOverview(){
+  const [users,verified,services,deals,pendingV,pendingS,pendingD,pendingJ] =
+    await Promise.all([
+      getCount("profiles"),
+      getCount("profiles",[["is_verified",true]]),
+      getCount("services",[["status","active"]]),
+      getCount("business_deals",[["status","published"]]),
+      getCount("account_verifications",[["status","pending"]]),
+      getCount("services",[["status","pending"]]),
+      getCount("business_deals",[["status","pending"]]),
+      getCount("jobs",[["status","pending"]])
+    ]);
 
-    const mime = result.mime_type || "";
-    if (mime.includes("pdf")) {
-      showModal("Private document preview",`<iframe src="${escapeHTML(url)}" title="Verification document"></iframe>`);
-    } else if (mime.startsWith("image/")) {
-      showModal("Private document preview",`<img src="${escapeHTML(url)}" alt="Verification document" style="width:100%;border-radius:10px">`);
-    } else {
-      showModal("Private document",`<p>Document type: ${escapeHTML(mime || "Unknown")}</p><a class="btn btn-primary" href="${escapeHTML(url)}" target="_blank" rel="noopener">Open secure document</a>`);
+  setText("kUsers",users===null?"Unavailable":users);
+  setText("kVerified",verified===null?"Unavailable":verified);
+  setText("kServices",services===null?"Unavailable":services);
+  setText("kDeals",deals===null?"Unavailable":deals);
+
+  const roleRows=await getRows("profiles","role");
+  if(roleRows.data){
+    const roles={};
+    roleRows.data.forEach(r=>{
+      const role=String(r.role||"unknown").toLowerCase();
+      roles[role]=(roles[role]||0)+1;
+    });
+    const total=roleRows.data.length||1;
+    $("roleBreakdown").innerHTML=Object.entries(roles).map(([role,count])=>`
+      <div>
+        <div class="break-row"><span>${esc(role)}</span><strong>${count}</strong></div>
+        <div class="bar"><span style="width:${Math.min(100,count/total*100)}%"></span></div>
+      </div>`).join("")||'<div class="empty">No accounts</div>';
+  }else{
+    $("roleBreakdown").innerHTML=unavailableLabel("profiles");
+  }
+
+  const attention=[
+    ["Pending verifications",pendingV],
+    ["Services awaiting review",pendingS],
+    ["Deals awaiting review",pendingD],
+    ["Jobs awaiting review",pendingJ]
+  ];
+  $("attentionList").innerHTML=attention.map(([label,count])=>`
+    <div class="break-row"><span>${label}</span><strong>${count===null?"Unavailable":count}</strong></div>
+  `).join("");
+
+  const recent=await getRows("profiles","id,email,full_name,role,created_at",{order:"created_at",limit:8});
+  setRows("recentUsers",recent.data?.map(u=>`
+    <tr><td>${esc(u.full_name||"Unnamed")}</td><td>${esc(u.email||"—")}</td>
+    <td>${statusBadge(u.role)}</td><td>${dateText(u.created_at)}</td></tr>`),
+    recent.error?.message||"No recent registrations");
+
+  setText("gUsers",users===null?"Unavailable":users);
+}
+
+/* ---------------- USERS ---------------- */
+
+async function loadUsers(){
+  const result=await getRows("profiles","id,email,full_name,role,is_verified,verification_status,created_at",{order:"created_at"});
+  allUsers=result.data||[];
+  renderUsers();
+}
+
+function renderUsers(){
+  const search=($("userSearch").value||"").toLowerCase();
+  const role=$("roleFilter").value;
+  const filtered=allUsers.filter(u=>{
+    const text=`${u.full_name||""} ${u.email||""}`.toLowerCase();
+    return text.includes(search)&&(!role||String(u.role).toLowerCase()===role);
+  });
+  setRows("usersTable",filtered.map(u=>`
+    <tr>
+      <td><strong>${esc(u.full_name||"Unnamed")}</strong><small>${esc(u.email||"")}</small></td>
+      <td>${statusBadge(u.role)}</td>
+      <td>${statusBadge(u.verification_status|| (u.is_verified?"verified":"unverified"))}</td>
+      <td>${dateText(u.created_at)}</td>
+      <td>${esc(shortId(u.id))}</td>
+    </tr>`),"No matching accounts");
+}
+$("userSearch").addEventListener("input",renderUsers);
+$("roleFilter").addEventListener("change",renderUsers);
+
+/* ---------------- VERIFICATION ---------------- */
+
+async function loadVerifications(){
+  const result=await getRows("account_verifications","*",{order:"submitted_at"});
+  const rows=result.data||[];
+
+  setText("vTotal",result.data?rows.length:"Unavailable");
+  setText("vPending",result.data?rows.filter(x=>x.status==="pending").length:"Unavailable");
+  setText("vApproved",result.data?rows.filter(x=>x.status==="approved").length:"Unavailable");
+  setText("vRejected",result.data?rows.filter(x=>x.status==="rejected").length:"Unavailable");
+
+  const profiles=await getRows("profiles","id,full_name,email");
+  const profileMap={};
+  (profiles.data||[]).forEach(p=>profileMap[p.id]=p);
+
+  setRows("verificationTable",rows.map(v=>{
+    const p=profileMap[v.user_id]||{};
+    return `<tr>
+      <td><strong>${esc(p.full_name||shortId(v.user_id))}</strong><small>${esc(p.email||"")}</small></td>
+      <td>${esc(v.role||"—")}</td>
+      <td>${esc(v.document_type||"—")}</td>
+      <td>${dateText(v.submitted_at||v.created_at)}</td>
+      <td>${statusBadge(v.status)}</td>
+      <td><div class="actions">
+        <button class="btn small" onclick="previewDocument('${esc(v.id)}')">Preview</button>
+        ${v.status==="pending"?`
+          <button class="btn small success" onclick="reviewVerification('${esc(v.id)}','approved')">Approve</button>
+          <button class="btn small danger" onclick="reviewVerification('${esc(v.id)}','rejected')">Reject</button>`:""}
+      </div></td>
+    </tr>`;
+  }),result.error?.message||"No verification submissions");
+}
+
+async function previewDocument(verificationId){
+  try{
+    const result=await invokeAdminFunction("admin-document-url",{verification_id:verificationId});
+    if(!result.signed_url) throw new Error("The backend did not return a signed document URL.");
+
+    $("modalTitle").textContent="Private verification document";
+    const url=result.signed_url;
+    const mime=result.mime_type||"";
+
+    if(mime.includes("image/")){
+      $("modalBody").innerHTML=`<img src="${esc(url)}" alt="Verification document">`;
+    }else{
+      $("modalBody").innerHTML=`<iframe src="${esc(url)}" title="Verification document"></iframe>`;
     }
-  } catch(error) {
-    showToast("Document preview failed: " + error.message);
+    $("modalBackdrop").classList.remove("hidden");
+  }catch(error){
+    toast("Document preview unavailable: "+error.message);
   }
 }
 
-async function reviewVerification(id,status) {
-  const note = prompt("Enter an admin note for this decision:", "");
-  if (note === null) return;
-
-  if (!confirm(`Confirm ${status} for this verification?`)) return;
-
-  try {
-    await invokeFunction(EDGE_FUNCTIONS.verificationReview,{
-      verification_id:id,
-      status,
-      admin_note:note
+async function reviewVerification(id,status){
+  const note=prompt(`Add an admin note for ${status} (optional):`)||"";
+  if(!confirm(`Confirm ${status} for this verification submission?`)) return;
+  try{
+    await invokeAdminFunction("admin-review-verification",{
+      verification_id:id,status,admin_note:note
     });
-    showToast("Verification decision submitted.");
+    toast("Verification review submitted.");
     await loadVerifications();
-  } catch(error) {
-    showToast("Verification action failed: " + error.message);
+    await loadOverview();
+  }catch(error){
+    toast("Verification action failed: "+error.message);
   }
 }
 
-/* ==========================================================
-   MARKETPLACE
-   ========================================================== */
-
-async function loadMarketplace() {
-  const configs = [
-    ["services","servicesTable","created_at"],
-    ["jobs","jobsTable","created_at"],
-    ["business_deals","dealsTable","created_at"]
-  ];
-
-  const results = await Promise.all(configs.map(async ([table,element,order]) => {
-    setLoading(element);
-    try {
-      return {table,data:await fetchRows(table,{order})};
-    } catch(error) {
-      renderError(element,error,`Could not load ${table}`);
-      return {table,error};
-    }
-  }));
-
-  const services = results.find(r=>r.table==="services")?.data;
-  const jobs = results.find(r=>r.table==="jobs")?.data;
-  const deals = results.find(r=>r.table==="business_deals")?.data;
-
-  $("marketServices").textContent = services ? services.length : "Unavailable";
-  $("marketJobs").textContent = jobs ? jobs.length : "Unavailable";
-  $("marketDeals").textContent = deals ? deals.length : "Unavailable";
-  $("marketActiveServices").textContent = services ? services.filter(s=>["published","active"].includes(s.status)).length : "Unavailable";
-
-  if (services) renderTable("servicesTable",[
-    {label:"Service",render:r=>`<strong>${escapeHTML(r.title)}</strong><div class="muted small">${escapeHTML(r.category || "")}</div>`},
-    {label:"Provider",render:r=>escapeHTML(r.provider_id)},
-    {label:"Price",render:r=>money(r.price)},
-    {label:"Status",render:r=>statusBadge(r.status)},
-    {label:"Created",render:r=>dateFormat(r.created_at)}
-  ],services);
-
-  if (jobs) renderTable("jobsTable",[
-    {label:"Job",render:r=>`<strong>${escapeHTML(r.title)}</strong><div class="muted small">${escapeHTML(r.category || "")}</div>`},
-    {label:"Customer",render:r=>escapeHTML(r.customer_id || r.created_by || "—")},
-    {label:"Location",render:r=>escapeHTML(r.location || "—")},
-    {label:"Budget",render:r=>money(r.budget || r.compensation)},
-    {label:"Status",render:r=>statusBadge(r.status)}
-  ],jobs);
-
-  if (deals) renderTable("dealsTable",[
-    {label:"Deal",render:r=>`<strong>${escapeHTML(r.title)}</strong><div class="muted small">${escapeHTML(r.offer || "")}</div>`},
-    {label:"Business ID",render:r=>escapeHTML(r.business_id)},
-    {label:"Claims",render:r=>escapeHTML(r.claims ?? 0)},
-    {label:"Expires",render:r=>dateFormat(r.expires_at)},
-    {label:"Status",render:r=>statusBadge(r.status)}
-  ],deals);
-}
-
-/* ==========================================================
-   BUSINESS HUB
-   ========================================================== */
-
-async function loadBusiness() {
-  setLoading("businessesTable");
-  setLoading("subscriptionsTable");
-
-  try {
-    const businesses = await fetchRows("businesses",{order:"created_at"});
-    renderTable("businessesTable",[
-      {label:"Business",render:r=>`<strong>${escapeHTML(r.business_name)}</strong><div class="muted small">${escapeHTML(r.email || "")}</div>`},
-      {label:"Owner",render:r=>escapeHTML(r.owner_name || "—")},
-      {label:"Location",render:r=>escapeHTML(r.location || "—")},
-      {label:"WhatsApp",render:r=>escapeHTML(r.whatsapp || "—")},
-      {label:"Created",render:r=>dateFormat(r.created_at)}
-    ],businesses);
-  } catch(error) {
-    renderError("businessesTable",error,"Could not load businesses");
-  }
-
-  try {
-    const subscriptions = await fetchRows("business_subscriptions",{order:"created_at"});
-    renderTable("subscriptionsTable",[
-      {label:"Business",render:r=>escapeHTML(r.business_id || r.user_id || "—")},
-      {label:"Status",render:r=>statusBadge(r.status)},
-      {label:"Trial started",render:r=>dateFormat(r.trial_start_at)},
-      {label:"Trial ends",render:r=>dateFormat(r.trial_end_at)},
-      {label:"Next billing",render:r=>dateFormat(r.next_billing_at || r.current_period_end)}
-    ],subscriptions);
-  } catch(error) {
-    renderError("subscriptionsTable",error,"Subscription records unavailable. Check actual table columns and RLS.");
-  }
-}
-
-/* ==========================================================
-   MOBILITY & REWARDS
-   Uses the actual existing tables and reporting views.
-   ========================================================== */
-
-async function loadMobility() {
-  const ids = [
-    "mobilityLeadsTable",
-    "mobilityOutcomesTable",
-    "mobilityRewardsTable"
-  ];
-  ids.forEach(id=>setLoading(id));
-
-  try {
-    const {data,error} = await supabase
-      .from("admin_mobility_dashboard")
-      .select("*")
-      .single();
-
-    if (error) throw error;
-
-    $("mobEnquiries").textContent = data.total_enquiries ?? 0;
-    $("mobQualified").textContent = data.qualified_leads ?? 0;
-    $("mobSubscriptions").textContent = data.confirmed_subscriptions ?? 0;
-    $("mobOutcomes").textContent = data.specialist_outcomes_recorded ?? 0;
-    $("mobApproved").textContent = data.vouchers_approved ?? 0;
-    $("mobIssued").textContent = data.vouchers_issued ?? 0;
-    $("mobVoucherValue").textContent = money(data.issued_voucher_value || 0);
-  } catch(error) {
-    ["mobEnquiries","mobQualified","mobSubscriptions","mobOutcomes","mobApproved","mobIssued","mobVoucherValue"]
-      .forEach(id=>$(id).textContent="Unavailable");
-    console.error("Mobility dashboard view unavailable",error);
-  }
-
-  try {
-    const leads = await fetchRows("admin_mobility_lead_report",{order:"created_at"});
-    renderTable("mobilityLeadsTable",[
-      {label:"Lead",render:r=>`<strong>${escapeHTML(r.full_name || "Unnamed")}</strong><div class="muted small">${escapeHTML(r.phone || "")}</div>`},
-      {label:"Vehicle owner",render:r=>r.vehicle_owner === true ? "Yes" : r.vehicle_owner === false ? "No" : "Unknown"},
-      {label:"Vehicle",render:r=>escapeHTML(r.vehicle_type || "—")},
-      {label:"Qualification",render:r=>statusBadge(r.qualification_status)},
-      {label:"Subscription",render:r=>r.has_confirmed_subscription ? statusBadge("verified") : statusBadge("not confirmed")},
-      {label:"Source",render:r=>escapeHTML(r.source || "—")},
-      {label:"Created",render:r=>dateFormat(r.created_at)}
-    ],leads);
-  } catch(error) {
-    renderError("mobilityLeadsTable",error,"Could not load admin_mobility_lead_report. Check view, columns and RLS.");
-  }
-
-  try {
-    const outcomes = await fetchRows("admin_mobility_outcome_report",{order:"outcome_at"});
-    renderTable("mobilityOutcomesTable",[
-      {label:"Lead",render:r=>`<strong>${escapeHTML(r.lead_name || r.lead_id)}</strong><div class="muted small">${escapeHTML(r.lead_phone || "")}</div>`},
-      {label:"Specialist",render:r=>escapeHTML(r.specialist_name || "—")},
-      {label:"Outcome",render:r=>statusBadge(r.outcome)},
-      {label:"Notes",render:r=>escapeHTML(r.outcome_notes || "—")},
-      {label:"Outcome date",render:r=>dateFormat(r.outcome_at)}
-    ],outcomes);
-  } catch(error) {
-    renderError("mobilityOutcomesTable",error,"Could not load specialist outcome report.");
-  }
-
-  try {
-    cachedMobilityRewards = await fetchRows("admin_mobility_reward_report",{order:"created_at"});
-    renderMobilityRewards();
-  } catch(error) {
-    renderError("mobilityRewardsTable",error,"Could not load mobility reward report.");
-  }
-}
-
-function renderMobilityRewards() {
-  renderTable("mobilityRewardsTable",[
-    {label:"Recipient",render:r=>`<strong>${escapeHTML(r.full_name || r.user_id || "Unknown")}</strong><div class="muted small">${escapeHTML(r.phone || "")}</div>`},
-    {label:"Specialist call",render:r=>r.specialist_call_completed ? statusBadge("completed") : statusBadge("pending")},
-    {label:"Subscription",render:r=>r.subscription_verified ? statusBadge("verified") : statusBadge("not verified")},
-    {label:"Reward",render:r=>money(r.reward_amount,r.currency || "ZAR")},
-    {label:"Status",render:r=>statusBadge(r.status)},
-    {label:"Actions",render:r=>`
-      <div class="actions">
-        ${!r.subscription_verified ? `<button class="btn btn-small" data-action="verify-mobility" data-id="${escapeHTML(r.reward_id)}">Verify subscription</button>` : ""}
-        ${r.subscription_verified && r.status !== "voucher_approved" && r.status !== "voucher_issued" ? `<button class="btn btn-small btn-primary" data-action="approve-voucher" data-id="${escapeHTML(r.reward_id)}">Approve R250</button>` : ""}
-        ${r.status === "voucher_approved" ? `<button class="btn btn-small btn-primary" data-action="issue-voucher" data-id="${escapeHTML(r.reward_id)}">Issue voucher</button>` : ""}
-      </div>`}
-  ],cachedMobilityRewards,"No mobility rewards found.");
-}
-
-async function verifyMobility(id) {
-  const reward = cachedMobilityRewards.find(r=>r.reward_id===id);
-  if (!reward) return;
-
-  if (!reward.specialist_call_completed) {
-    showToast("A specialist call must be completed before subscription verification.");
-    return;
-  }
-
-  if (!confirm("Have you independently confirmed this subscription with the specialist/Cartrack? This will mark it verified.")) return;
-
-  const note = prompt("Record the verification evidence or admin note:");
-  if (note === null) return;
-
-  try {
-    const {data,error} = await supabase.rpc("admin_verify_mobility_subscription",{
-      p_reward_id:id,
-      p_admin_note:note
-    });
-    if (error) throw error;
-    showToast(data?.message || "Subscription verification recorded.");
-    await loadMobility();
-  } catch(error) {
-    showToast("Verification failed: " + error.message);
-  }
-}
-
-async function approveVoucher(id) {
-  const reward = cachedMobilityRewards.find(r=>r.reward_id===id);
-  if (!reward) return;
-
-  if (!reward.subscription_verified || !reward.specialist_call_completed) {
-    showToast("Specialist call and verified subscription are required.");
-    return;
-  }
-
-  if (!confirm("Approve a R250 Takealot voucher for this verified subscription? This does not issue the voucher yet.")) return;
-
-  const note = prompt("Enter approval note:");
-  if (note === null) return;
-
-  try {
-    const {data,error} = await supabase.rpc("admin_approve_mobility_voucher",{
-      p_reward_id:id,
-      p_admin_note:note
-    });
-    if (error) throw error;
-    showToast(data?.message || "R250 voucher approved. It has not been issued yet.");
-    await loadMobility();
-  } catch(error) {
-    showToast("Voucher approval failed: " + error.message);
-  }
-}
-
-async function issueVoucher(id) {
-  const reward = cachedMobilityRewards.find(r=>r.reward_id===id);
-  if (!reward || reward.status !== "voucher_approved") return;
-
-  const reference = prompt("Enter the actual Takealot voucher reference:");
-  if (!reference) return;
-
-  const code = prompt("Enter the actual Takealot voucher code:");
-  if (!code) return;
-
-  if (!confirm("Confirm that this real R250 voucher has been obtained and is ready to issue to the recipient?")) return;
-
-  const note = prompt("Optional issue note:") || "";
-
-  try {
-    const {data,error} = await supabase.rpc("admin_issue_mobility_voucher",{
-      p_reward_id:id,
-      p_voucher_reference:reference,
-      p_voucher_code:code,
-      p_admin_note:note
-    });
-    if (error) throw error;
-    showToast(data?.message || "Voucher issuance recorded.");
-    await loadMobility();
-  } catch(error) {
-    showToast("Voucher issuance failed: " + error.message);
-  }
-}
-
-/* ==========================================================
-   FINANCE & PAYOUTS
-   ========================================================== */
-
-async function loadFinance() {
-  ["withdrawalsTable","walletsTable","transactionsTable"].forEach(id=>setLoading(id));
-
-  try {
-    const {data,error} = await supabase
-      .from("admin_finance_summary")
-      .select("*")
-      .single();
-
-    if (error) throw error;
-
-    $("finPending").textContent = data.pending_withdrawals ?? 0;
-    $("finProcessing").textContent = data.processing_withdrawals ?? 0;
-    $("finSuccessful").textContent = data.successful_withdrawals ?? 0;
-    $("finFailed").textContent = data.failed_withdrawals ?? 0;
-
-    $("finPendingAmount").textContent = money(data.pending_payout_amount || 0);
-    $("finProcessingAmount").textContent = money(data.processing_payout_amount || 0);
-    $("finSuccessfulAmount").textContent = money(data.successful_payout_amount || 0);
-  } catch(error) {
-    ["finPending","finProcessing","finSuccessful","finFailed","finPendingAmount","finProcessingAmount","finSuccessfulAmount"]
-      .forEach(id=>$(id).textContent="Unavailable");
-    console.error("Finance summary unavailable",error);
-  }
-
-  try {
-    cachedWithdrawals = await fetchRows("admin_finance_payout_report",{order:"requested_at"});
-    renderWithdrawals();
-  } catch(error) {
-    renderError("withdrawalsTable",error,"Could not load payout report. Check the finance view and underlying RLS.");
-  }
-
-  try {
-    const wallets = await fetchRows("student_wallets",{order:"updated_at"});
-    renderTable("walletsTable",[
-      {label:"Student",render:r=>escapeHTML(r.user_id)},
-      {label:"Available",render:r=>money(r.available_balance)},
-      {label:"Pending",render:r=>money(r.pending_balance)},
-      {label:"Month net",render:r=>money(r.month_net)},
-      {label:"Updated",render:r=>dateFormat(r.updated_at)}
-    ],wallets);
-  } catch(error) {
-    renderError("walletsTable",error,"Could not load student wallets");
-  }
-
-  try {
-    const transactions = await fetchRows("wallet_transactions",{order:"created_at",limit:100});
-    renderTable("transactionsTable",[
-      {label:"Student",render:r=>escapeHTML(r.user_id)},
-      {label:"Type",render:r=>escapeHTML(r.transaction_type)},
-      {label:"Direction",render:r=>escapeHTML(r.direction)},
-      {label:"Amount",render:r=>money(r.amount)},
-      {label:"Status",render:r=>statusBadge(r.status)},
-      {label:"Description",render:r=>escapeHTML(r.description || "—")},
-      {label:"Date",render:r=>dateFormat(r.created_at)}
-    ],transactions);
-  } catch(error) {
-    renderError("transactionsTable",error,"Could not load wallet transactions");
-  }
-}
-
-function renderWithdrawals() {
-  renderTable("withdrawalsTable",[
-    {label:"Student",render:r=>`<strong>${escapeHTML(r.user_id)}</strong>`},
-    {label:"Amount",render:r=>money(r.amount,r.currency || "ZAR")},
-    {label:"Bank",render:r=>escapeHTML(r.bank_name || "—")},
-    {label:"Account",render:r=>`${escapeHTML(r.account_name || "—")}<div class="muted small">•••• ${escapeHTML(r.account_last4 || "----")}</div>`},
-    {label:"Status",render:r=>statusBadge(r.payout_status)},
-    {label:"Paystack reference",render:r=>escapeHTML(r.paystack_reference || "—")},
-    {label:"Requested",render:r=>dateFormat(r.requested_at)},
-    {label:"Actions",render:r=>{
-      if (r.payout_status === "pending") {
-        return `<div class="actions">
-          <button class="btn btn-small btn-primary" data-action="process-payout" data-id="${escapeHTML(r.withdrawal_id)}">Initiate transfer</button>
-          <button class="btn btn-small btn-danger" data-action="reject-payout" data-id="${escapeHTML(r.withdrawal_id)}">Reject</button>
-        </div>`;
-      }
-      if (r.payout_status === "processing") return `<span class="muted small">Awaiting Paystack confirmation</span>`;
-      if (r.payout_status === "successful") return `<span class="status success">Confirmed</span>`;
-      if (r.payout_status === "failed") return `<span class="status danger">Failed</span>`;
-      return `<span class="muted small">No action</span>`;
-    }}
-  ],cachedWithdrawals,"No withdrawal requests.");
-}
-
-async function processPayout(id) {
-  const request = cachedWithdrawals.find(r=>r.withdrawal_id===id);
-  if (!request) return;
-
-  if (request.payout_status !== "pending") {
-    showToast("Only pending withdrawal requests can be initiated.");
-    return;
-  }
-
-  if (!request.payout_account_verified) {
-    showToast("The student's payout account is not verified.");
-    return;
-  }
-
-  if (!confirm(
-    `Initiate a Paystack transfer of ${money(request.amount,request.currency)}?\n\n`+
-    `Student: ${request.user_id}\n\n`+
-    `This initiates a transfer. It does NOT mark the payment successful.`
-  )) return;
-
-  try {
-    showToast("Submitting transfer request to secure backend...");
-
-    const result = await invokeFunction(EDGE_FUNCTIONS.processPayout,{
-      withdrawal_id:id
-    });
-
-    showToast(
-      result?.message ||
-      "Transfer initiated. Awaiting verified Paystack webhook confirmation."
-    );
-
-    await loadFinance();
-  } catch(error) {
-    showToast("Transfer initiation failed: " + error.message);
-  }
-}
-
-async function rejectPayout(id) {
-  const request = cachedWithdrawals.find(r=>r.withdrawal_id===id);
-  if (!request || request.payout_status !== "pending") return;
-
-  const reason = prompt("Enter the reason for rejecting this withdrawal:");
-  if (!reason) return;
-
-  if (!confirm("Reject this withdrawal request? The secure backend must release reserved funds correctly.")) return;
-
-  try {
-    const result = await invokeFunction(EDGE_FUNCTIONS.reviewWithdrawal,{
-      withdrawal_id:id,
-      status:"rejected",
-      reason
-    });
-    showToast(result?.message || "Withdrawal rejection submitted.");
-    await loadFinance();
-  } catch(error) {
-    showToast("Rejection failed: " + error.message);
-  }
-}
-
-/* ==========================================================
-   GROWTH
-   ========================================================== */
-
-async function loadGrowth() {
-  const results = await Promise.allSettled([
-    fetchRows("profiles"),
-    fetchRows("mobility_leads"),
-    fetchRows("mobility_rewards")
-  ]);
-
-  const [users,mobility,rewards] = results;
-
-  $("growthUsers").textContent = users.status==="fulfilled" ? users.value.length : "Unavailable";
-  $("growthVerified").textContent = users.status==="fulfilled" ? users.value.filter(r=>r.is_verified===true).length : "Unavailable";
-  $("growthMobility").textContent = mobility.status==="fulfilled" ? mobility.value.length : "Unavailable";
-  $("growthSubs").textContent = rewards.status==="fulfilled" ? rewards.value.filter(r=>r.subscription_verified===true).length : "Unavailable";
-}
-
-/* ==========================================================
-   ADMIN AUDIT HISTORY
-   ========================================================== */
-
-async function loadAudit() {
-  setLoading("auditTable");
-
-  try {
-    const rows = await fetchRows("admin_audit_history",{order:"created_at",limit:300});
-    cachedAudit = rows;
-    renderAudit();
-  } catch(error) {
-    renderError("auditTable",error,"Could not load admin audit history. Check admin_audit_history view and admin SELECT policy.");
-  }
-}
-
-let cachedAudit = [];
-
-function renderAudit() {
-  const search = ($("auditSearch").value || "").toLowerCase();
-
-  const rows = cachedAudit.filter(r =>
-    `${r.action || ""} ${r.entity_type || ""} ${r.entity_id || ""} ${r.reason || ""}`.toLowerCase().includes(search)
-  );
-
-  renderTable("auditTable",[
-    {label:"Action",render:r=>`<strong>${escapeHTML(r.action)}</strong>`},
-    {label:"Entity",render:r=>escapeHTML(r.entity_type)},
-    {label:"Entity ID",render:r=>escapeHTML(r.entity_id || "—")},
-    {label:"Administrator",render:r=>escapeHTML(r.actor_user_id || "System")},
-    {label:"Reason",render:r=>escapeHTML(r.reason || "—")},
-    {label:"Date",render:r=>dateFormat(r.created_at)},
-    {label:"Details",render:r=>`<button class="btn btn-small" data-action="audit-details" data-id="${escapeHTML(r.id)}">View</button>`}
-  ],rows,"No audit events recorded.");
-}
-
-$("auditSearch").addEventListener("input",renderAudit);
-
-/* ==========================================================
-   ACTION HANDLER
-   ========================================================== */
-
-document.addEventListener("click", async event => {
-  const button = event.target.closest("[data-action]");
-  if (!button) return;
-
-  const action = button.dataset.action;
-  const id = button.dataset.id;
-
-  if (!id) return;
-
-  button.disabled = true;
-
-  try {
-    switch(action) {
-      case "preview-document":
-        await previewDocument(id);
-        break;
-
-      case "approve-verification":
-        await reviewVerification(id,"approved");
-        break;
-
-      case "reject-verification":
-        await reviewVerification(id,"rejected");
-        break;
-
-      case "verify-mobility":
-        await verifyMobility(id);
-        break;
-
-      case "approve-voucher":
-        await approveVoucher(id);
-        break;
-
-      case "issue-voucher":
-        await issueVoucher(id);
-        break;
-
-      case "process-payout":
-        await processPayout(id);
-        break;
-
-      case "reject-payout":
-        await rejectPayout(id);
-        break;
-
-      case "audit-details": {
-        const record = cachedAudit.find(r=>r.id===id);
-        if (!record) break;
-
-        showModal("Audit record",`
-          <p><strong>Action:</strong> ${escapeHTML(record.action)}</p>
-          <p><strong>Entity:</strong> ${escapeHTML(record.entity_type)}</p>
-          <p><strong>Entity ID:</strong> ${escapeHTML(record.entity_id || "—")}</p>
-          <p><strong>Reason:</strong> ${escapeHTML(record.reason || "—")}</p>
-          <p><strong>Request reference:</strong> ${escapeHTML(record.request_reference || "—")}</p>
-          <p><strong>Date:</strong> ${escapeHTML(dateFormat(record.created_at))}</p>
-          <h4>Previous state</h4>
-          <pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:#080a08;padding:12px;border-radius:8px">${escapeHTML(JSON.stringify(record.previous_state,null,2) || "—")}</pre>
-          <h4>New state</h4>
-          <pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:#080a08;padding:12px;border-radius:8px">${escapeHTML(JSON.stringify(record.new_state,null,2) || "—")}</pre>
-          <h4>Metadata</h4>
-          <pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:#080a08;padding:12px;border-radius:8px">${escapeHTML(JSON.stringify(record.metadata,null,2) || "—")}</pre>
-        `);
-        break;
-      }
-    }
-  } finally {
-    button.disabled = false;
-  }
+$("closeModal").addEventListener("click",()=>$("modalBackdrop").classList.add("hidden"));
+$("modalBackdrop").addEventListener("click",e=>{
+  if(e.target===$("modalBackdrop")) $("modalBackdrop").classList.add("hidden");
 });
 
-/* ==========================================================
-   START
-   ========================================================== */
+/* ---------------- MARKETPLACE ---------------- */
 
-if (SUPABASE_ANON_KEY === "YOUR_SUPABASE_ANON_KEY") {
-  $("loginError").textContent =
-    "Configuration required: replace YOUR_SUPABASE_ANON_KEY with your Supabase anon/publishable key.";
+async function loadMarketplace(){
+  const [services,jobs,deals]=await Promise.all([
+    getRows("services","*",{order:"created_at",limit:100}),
+    getRows("jobs","*",{order:"created_at",limit:100}),
+    getRows("business_deals","*",{order:"created_at",limit:100})
+  ]);
+
+  const s=services.data||[],j=jobs.data||[],d=deals.data||[];
+  setText("mServices",services.data?s.length:"Unavailable");
+  setText("mJobs",jobs.data?j.length:"Unavailable");
+  setText("mDeals",deals.data?d.filter(x=>x.status==="published").length:"Unavailable");
+  setText("mPending",services.data&&jobs.data&&deals.data
+    ?[...s,...j,...d].filter(x=>x.status==="pending").length:"Unavailable");
+
+  setRows("servicesTable",s.map(x=>`
+    <tr><td><strong>${esc(x.title)}</strong><small>${esc(x.category||"")}</small></td>
+    <td>${esc(shortId(x.provider_id))}</td><td>${money(x.price)}</td>
+    <td>${statusBadge(x.status)}</td><td>${dateText(x.created_at)}</td></tr>`),services.error?.message);
+
+  setRows("jobsTable",j.map(x=>`
+    <tr><td><strong>${esc(x.title)}</strong><small>${esc(x.category||"")}</small></td>
+    <td>${esc(shortId(x.customer_id||x.created_by))}</td>
+    <td>${esc(x.location||"—")}</td><td>${money(x.budget)}</td>
+    <td>${statusBadge(x.status)}</td></tr>`),jobs.error?.message);
+
+  setRows("dealsTable",d.map(x=>`
+    <tr><td><strong>${esc(x.title)}</strong><small>${esc(x.category||"")}</small></td>
+    <td>${esc(shortId(x.business_id))}</td><td>${esc(x.offer||"—")}</td>
+    <td>${statusBadge(x.status)}</td><td>${dateText(x.created_at)}</td></tr>`),deals.error?.message);
 }
 
-checkExistingSession();
+/* ---------------- BUSINESS HUB ---------------- */
 
+async function loadBusiness(){
+  const [businesses,deals,subscriptions]=await Promise.all([
+    getRows("businesses","*",{order:"created_at"}),
+    getRows("business_deals","*"),
+    getRows("business_subscriptions","*")
+  ]);
+
+  const b=businesses.data||[],d=deals.data||[],s=subscriptions.data||[];
+  setText("bAccounts",businesses.data?b.length:"Unavailable");
+  setText("bDeals",deals.data?d.filter(x=>x.status==="published").length:"Unavailable");
+
+  const trial=s.filter(x=>String(x.status||"").toLowerCase().includes("trial"));
+  const paid=s.filter(x=>["active","paid","success"].includes(String(x.status||"").toLowerCase()));
+  setText("bTrials",subscriptions.data?trial.length:"Unavailable");
+  setText("bPaid",subscriptions.data?paid.length:"Unavailable");
+
+  setRows("businessTable",b.map(x=>`
+    <tr><td><strong>${esc(x.business_name||"Unnamed business")}</strong><small>${esc(x.email||"")}</small></td>
+    <td>${esc(x.owner_name||"—")}</td><td>${esc(x.location||"—")}</td>
+    <td>${dateText(x.created_at)}</td></tr>`),businesses.error?.message);
+
+  setRows("subscriptionsTable",s.map(x=>`
+    <tr><td>${esc(shortId(x.id))}</td><td>${esc(shortId(x.business_id||x.user_id))}</td>
+    <td>${dateText(x.trial_start_at)}</td><td>${dateText(x.trial_end_at)}</td>
+    <td>${statusBadge(x.status)}</td></tr>`),subscriptions.error?.message);
+}
+
+/* ---------------- MOBILITY ---------------- */
+
+async function loadMobility(){
+  const [leads,rewards,outcomes]=await Promise.all([
+    getRows("mobility_leads","*",{order:"created_at",limit:500}),
+    getRows("mobility_rewards","*",{order:"created_at",limit:500}),
+    getRows("mobility_specialist_outcomes","*",{order:"outcome_at",limit:500})
+  ]);
+
+  const l=leads.data||[],r=rewards.data||[],o=outcomes.data||[];
+
+  // Enquiries = all records in mobility_leads.
+  setText("mobEnquiries",leads.data?l.length:"Unavailable");
+
+  // Qualified = only explicit qualified qualification_status values.
+  const qualified=l.filter(x=>["qualified","qualified_lead"].includes(
+    String(x.qualification_status||"").toLowerCase()
+  ));
+  setText("mobQualified",leads.data?qualified.length:"Unavailable");
+
+  // Confirmed = only records whose subscription_verified flag is true.
+  const confirmed=r.filter(x=>x.subscription_verified===true);
+  setText("mobConfirmed",rewards.data?confirmed.length:"Unavailable");
+
+  const issued=r.filter(x=>String(x.status||"").toLowerCase()==="issued");
+  const approved=r.filter(x=>String(x.status||"").toLowerCase()==="approved");
+  const pending=r.filter(x=>["pending","verification_pending","code_submitted"].includes(
+    String(x.status||"").toLowerCase()
+  ));
+
+  setText("mobIssued",rewards.data?issued.length:"Unavailable");
+  setText("mobPending",rewards.data?pending.length:"Unavailable");
+  setText("mobApproved",rewards.data?approved.length:"Unavailable");
+  setText("mobOutcomes",outcomes.data?o.length:"Unavailable");
+  setText("mobValue",rewards.data?money(issued.length*250):"Unavailable");
+
+  setText("gMobility",leads.data?l.length:"Unavailable");
+
+  setRows("mobilityLeadsTable",l.map(x=>`
+    <tr>
+      <td><strong>${esc(x.full_name||"Unnamed lead")}</strong><small>${esc(shortId(x.id))}</small></td>
+      <td>${esc(x.phone||"—")}<small>${esc(x.email||"")}</small></td>
+      <td>${esc(x.vehicle_type||"—")}<small>${x.vehicle_owner===true?"Owner":x.vehicle_owner===false?"Not owner":"Not stated"} · ${esc(x.vehicle_count??"—")} vehicle(s)</small></td>
+      <td>${statusBadge(x.qualification_status)}</td>
+      <td>${esc(x.source||"—")}</td>
+      <td>${dateText(x.created_at)}</td>
+    </tr>`),leads.error?.message);
+
+  setRows("mobilityOutcomesTable",o.map(x=>`
+    <tr><td>${esc(shortId(x.lead_id))}</td><td>${esc(x.specialist_name||"—")}</td>
+    <td>${statusBadge(x.outcome)}</td><td>${esc(x.outcome_notes||"—")}</td>
+    <td>${dateText(x.outcome_at)}</td></tr>`),outcomes.error?.message);
+
+  setRows("mobilityRewardsTable",r.map(x=>{
+    const canApprove=x.subscription_verified===true &&
+      x.specialist_call_completed===true &&
+      !["approved","issued","redeemed"].includes(String(x.status).toLowerCase());
+
+    const canIssue=String(x.status).toLowerCase()==="approved" &&
+      x.subscription_verified===true;
+
+    return `<tr>
+      <td><strong>${money(x.reward_amount||250)}</strong><small>${esc(x.voucher_provider||"Voucher")}</small></td>
+      <td>${esc(shortId(x.lead_id))}</td>
+      <td>${esc(x.subscription_code||"Not submitted")}</td>
+      <td>${x.subscription_verified?'<span class="badge green">Verified</span>':'<span class="badge yellow">Not verified</span>'}
+        <small>Specialist call: ${x.specialist_call_completed?"Completed":"Not confirmed"}</small>
+      </td>
+      <td>${statusBadge(x.status)}</td>
+      <td><div class="actions">
+        ${canApprove?`<button class="btn small success" onclick="mobilityAction('${esc(x.id)}','approve_voucher')">Approve R250</button>`:""}
+        ${canIssue?`<button class="btn small primary" onclick="issueVoucher('${esc(x.id)}')">Record issuance</button>`:""}
+        ${!canApprove&&!canIssue?'<span class="muted">No action</span>':""}
+      </div></td>
+    </tr>`;
+  }),rewards.error?.message);
+}
+
+async function mobilityAction(rewardId,action){
+  if(action==="approve_voucher" &&
+    !confirm("Confirm that the Cartrack subscription has been independently verified and the specialist call is complete? Approve the R250 voucher?")) return;
+
+  try{
+    await invokeAdminFunction("admin-mobility-action",{
+      reward_id:rewardId,action
+    });
+    toast("Voucher approval submitted to the secure backend.");
+    await loadMobility();
+  }catch(error){
+    toast("Mobility action failed: "+error.message);
+  }
+}
+
+async function issueVoucher(rewardId){
+  const reference=prompt("Enter the Takealot voucher reference or fulfilment reference:");
+  if(!reference || !reference.trim()) return;
+
+  if(!confirm("Confirm that this R250 voucher has actually been issued to the recipient?")) return;
+
+  try{
+    await invokeAdminFunction("admin-mobility-action",{
+      reward_id:rewardId,
+      action:"issue_voucher",
+      voucher_reference:reference.trim()
+    });
+    toast("Voucher issuance recorded by the backend.");
+    await loadMobility();
+  }catch(error){
+    toast("Voucher issuance failed: "+error.message);
+  }
+}
+
+/* ---------------- FINANCE & PAYOUTS ---------------- */
+
+async function loadFinance(){
+  const [withdrawals,accounts,wallets,transactions]=await Promise.all([
+    getRows("student_withdrawal_requests","*",{order:"requested_at",limit:500}),
+    getRows("student_payout_accounts","*",{order:"created_at"}),
+    getRows("student_wallets","*"),
+    getRows("wallet_transactions","*",{order:"created_at",limit:100})
+  ]);
+
+  const w=withdrawals.data||[];
+  const normalise=s=>String(s||"").toLowerCase();
+
+  const pending=w.filter(x=>normalise(x.status)==="pending");
+  const processing=w.filter(x=>normalise(x.status)==="processing");
+  const successful=w.filter(x=>["success","successful","completed"].includes(normalise(x.status)));
+  const failed=w.filter(x=>normalise(x.status)==="failed");
+
+  setText("fPending",withdrawals.data?pending.length:"Unavailable");
+  setText("fProcessing",withdrawals.data?processing.length:"Unavailable");
+  setText("fSuccess",withdrawals.data?successful.length:"Unavailable");
+  setText("fFailed",withdrawals.data?failed.length:"Unavailable");
+
+  setRows("withdrawalsTable",w.map(x=>{
+    const status=normalise(x.status);
+    const canProcess=status==="pending";
+    const canReject=status==="pending";
+
+    return `<tr>
+      <td>${esc(shortId(x.user_id))}</td>
+      <td><strong>${money(x.amount,x.currency||"ZAR")}</strong></td>
+      <td>${dateText(x.requested_at)}</td>
+      <td>${statusBadge(x.status)}</td>
+      <td>${esc(x.paystack_reference||x.paystack_transfer_code||"—")}</td>
+      <td><div class="actions">
+        ${canProcess?`<button class="btn small primary" onclick="processPayout('${esc(x.id)}')">Initiate transfer</button>`:""}
+        ${canReject?`<button class="btn small danger" onclick="rejectPayout('${esc(x.id)}')">Reject</button>`:""}
+        ${!canProcess&&!canReject?'<span class="muted">Awaiting backend status</span>':""}
+      </div></td>
+    </tr>`;
+  }),withdrawals.error?.message);
+
+  setRows("payoutAccountsTable",(accounts.data||[]).map(x=>`
+    <tr><td>${esc(shortId(x.user_id))}</td><td>${esc(x.bank_name||"—")}</td>
+    <td>${esc(x.account_name||"—")}</td><td>${esc(x.account_last4?"•••• "+x.account_last4:"—")}</td>
+    <td>${statusBadge(x.is_verified?"verified":"not verified")}</td></tr>`),accounts.error?.message);
+
+  setRows("walletsTable",(wallets.data||[]).map(x=>`
+    <tr><td>${esc(shortId(x.user_id))}</td>
+    <td>${money(x.available_balance)}</td><td>${money(x.pending_balance)}</td>
+    <td>${money(x.month_net)}</td></tr>`),wallets.error?.message);
+
+  setRows("transactionsTable",(transactions.data||[]).map(x=>`
+    <tr><td>${esc(shortId(x.user_id))}</td><td>${esc(x.transaction_type||"—")}</td>
+    <td>${esc(x.direction||"—")}</td><td>${money(x.amount)}</td>
+    <td>${statusBadge(x.status)}</td><td>${dateText(x.created_at)}</td></tr>`),transactions.error?.message);
+}
+
+async function processPayout(withdrawalId){
+  const confirmed=confirm(
+    "INITIATE PAYSTACK TRANSFER?\n\n" +
+    "This sends a request to the secure backend to initiate the transfer. " +
+    "It does NOT mark the withdrawal as paid. " +
+    "The status must remain processing until a verified Paystack webhook confirms success.\n\nContinue?"
+  );
+  if(!confirmed) return;
+
+  try{
+    const result=await invokeAdminFunction("admin-process-payout",{
+      withdrawal_id:withdrawalId
+    });
+
+    toast(result?.message ||
+      "Transfer initiation submitted. Awaiting verified Paystack webhook confirmation.");
+    await loadFinance();
+  }catch(error){
+    toast("Transfer initiation failed: "+error.message);
+  }
+}
+
+async function rejectPayout(withdrawalId){
+  if(!confirm("Reject this withdrawal request? The backend must release any reserved funds safely.")) return;
+
+  const reason=prompt("Reason for rejection:");
+  if(!reason || !reason.trim()) return;
+
+  try{
+    await invokeAdminFunction("admin-review-withdrawal",{
+      withdrawal_id:withdrawalId,
+      status:"rejected",
+      reason:reason.trim()
+    });
+    toast("Withdrawal rejection submitted.");
+    await loadFinance();
+  }catch(error){
+    toast("Withdrawal rejection failed: "+error.message);
+  }
+}
+
+/* ---------------- GROWTH & DATA HEALTH ---------------- */
+
+async function loadGrowth(){
+  const [users,leads]=await Promise.all([
+    getRows("profiles","id,role"),
+    getRows("mobility_leads","id")
+  ]);
+
+  const p=users.data||[];
+  setText("gUsers",users.data?p.length:"Unavailable");
+  setText("gStudents",users.data?p.filter(x=>x.role==="student").length:"Unavailable");
+  setText("gBusinesses",users.data?p.filter(x=>x.role==="business").length:"Unavailable");
+  setText("gMobility",leads.data?leads.data.length:"Unavailable");
+
+  renderDataHealth();
+}
+
+function renderDataHealth(){
+  const entries=Object.entries(dataHealth);
+  $("dataHealth").innerHTML=entries.length?entries.map(([table,status])=>`
+    <div class="break-row">
+      <span>${esc(table)}</span>
+      ${status==="Available"?'<span class="badge green">Available</span>':`<span class="badge red" title="${esc(status)}">Unavailable</span>`}
+    </div>`).join(""):'<div class="empty">No data checks yet.</div>';
+}
+
+/* ---------------- ADMIN AUDIT HISTORY ---------------- */
+
+async function loadAudit(){
+  const result=await getRows("admin_audit_log","*",{order:"created_at",limit:200});
+  const rows=result.data||[];
+
+  setRows("auditTable",rows.map(x=>`
+    <tr>
+      <td>${dateText(x.created_at)}</td>
+      <td>${esc(shortId(x.actor_user_id))}</td>
+      <td><strong>${esc(x.action)}</strong></td>
+      <td>${esc(x.entity_type)}<small>${esc(x.entity_id||"")}</small></td>
+      <td>${esc(x.reason||"—")}</td>
+      <td>${esc(x.request_reference||"—")}</td>
+    </tr>`),result.error?.message);
+}
+
+/* ---------------- DASHBOARD LOADER ---------------- */
+
+async function loadDashboard(){
+  if(!currentUser){
+    const ok=await requireAdmin();
+    if(!ok) return;
+  }
+
+  dataHealth={};
+  await loadOverview();
+  await loadPage(document.querySelector(".nav-btn[data-page].active")?.dataset.page||"overview");
+  renderDataHealth();
+
+  if(window.lucide) lucide.createIcons();
+}
+
+/* ---------------- STARTUP ---------------- */
+
+(async function init(){
+  if(SUPABASE_ANON_KEY==="YOUR_SUPABASE_ANON_KEY"){
+    $("loginScreen").classList.remove("hidden");
+    $("loginError").textContent="Add your Supabase public anon key in the HTML configuration before signing in.";
+    return;
+  }
+
+  const ok=await requireAdmin();
+  if(ok){
+    await loadDashboard();
+  }
+
+  if(window.lucide) lucide.createIcons();
+})();
 </script>
 </body>
 </html>
