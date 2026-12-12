@@ -1,1812 +1,1032 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070707">
-<meta name="description" content="Your Zep Swipe account dashboard. Discover, earn, connect and build.">
+<meta name="description" content="Manage your Zep Swipe marketplace account, services, jobs, business deals and Mobility Rewards.">
 <title>My Account | Zep Swipe</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-:root{
-  --bg:#070707;--panel:#111311;--panel2:#171a16;--line:#292d27;
-  --lime:#b8ff3b;--text:#f4f5f1;--muted:#92988d;
-  --green:#75e6a2;--yellow:#ffd166;--red:#ff7777;--radius:18px;
+:root {
+  --bg:#070707;
+  --panel:#111311;
+  --panel2:#171a16;
+  --line:#292d27;
+  --lime:#b8ff3b;
+  --text:#f5f7f2;
+  --muted:#92998e;
+  --red:#ff7777;
+  --green:#8fe45a;
+  --radius:18px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;min-height:100vh}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:'DM Sans',sans-serif;min-height:100vh;
+}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
-a{color:inherit;text-decoration:none}
-.topbar{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;background:rgba(7,7,7,.96);backdrop-filter:blur(16px);z-index:20}
-.brand{display:flex;align-items:center;gap:12px;font-family:"Space Grotesk",sans-serif;font-weight:700}
-.brand img{width:42px;height:42px;object-fit:contain;border-radius:10px}
-.brand span{font-size:19px;letter-spacing:-.6px}
-.brand small{display:block;color:var(--muted);font:10px "DM Sans",sans-serif;letter-spacing:2px}
-.top-actions{display:flex;align-items:center;gap:12px}
-.user-chip{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:13px}
-.avatar{width:34px;height:34px;border-radius:50%;object-fit:cover;background:#242820;border:1px solid var(--line)}
-.icon-btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:11px;padding:9px 12px}
-.shell{max-width:1320px;margin:auto;padding:32px 5% 65px}
-.welcome{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:25px}
+a{color:var(--lime);text-decoration:none}
+.shell{width:min(1180px,100%);margin:auto;padding:22px}
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:16px;padding:12px 0 24px;border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:48px;height:48px;object-fit:contain;border-radius:12px}
+.brand strong{font:700 19px 'Space Grotesk';letter-spacing:-.5px}
+.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:1.5px;margin-top:3px}
+.top-actions{display:flex;align-items:center;gap:10px}
+.pill{
+  border:1px solid var(--line);border-radius:999px;padding:8px 13px;
+  color:var(--muted);font-size:12px
+}
+.btn{
+  border:0;border-radius:12px;padding:12px 17px;
+  background:var(--lime);color:#10140a;font-weight:800;
+  transition:.2s;
+}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn.secondary{background:#242820;color:var(--text);border:1px solid var(--line)}
+.btn.danger{background:#351c1c;color:#ffb5b5;border:1px solid #633333}
+.btn.small{padding:8px 12px;font-size:12px}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.hero{padding:30px 0 20px}
 .eyebrow{color:var(--lime);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
-h1,h2,h3{font-family:"Space Grotesk",sans-serif;margin-top:0}
-h1{font-size:clamp(28px,4vw,42px);letter-spacing:-1.7px;margin:8px 0}
-h2{font-size:21px;letter-spacing:-.5px;margin-bottom:7px}
-h3{font-size:16px;margin-bottom:8px}
-p{line-height:1.6}
+h1,h2,h3,p{margin-top:0}
+h1{font:700 clamp(28px,5vw,43px) 'Space Grotesk';letter-spacing:-1.5px;margin:10px 0}
+h2{font:700 22px 'Space Grotesk';letter-spacing:-.5px}
+h3{font:700 16px 'Space Grotesk'}
 .muted{color:var(--muted)}
-.small{font-size:12px}
-.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:23px;align-items:start}
-.sidebar,.panel,.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
-.sidebar{padding:13px;position:sticky;top:88px}
-.nav-label{font-size:10px;color:var(--muted);letter-spacing:1.7px;text-transform:uppercase;padding:12px 10px 8px}
-.nav-btn{display:flex;align-items:center;gap:10px;width:100%;padding:11px;color:#c6c9c1;background:transparent;border:0;border-radius:11px;text-align:left;font-size:13px;margin:2px 0}
-.nav-btn:hover,.nav-btn.active{background:#20271a;color:var(--lime)}
-.nav-btn .ico{width:19px;text-align:center}
-.sidebar-bottom{border-top:1px solid var(--line);margin-top:14px;padding-top:10px}
-.main{min-width:0}
-.section{display:none}
-.section.active{display:block}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
-.stat{padding:17px}
-.stat .label{font-size:12px;color:var(--muted)}
-.stat .value{font:700 26px "Space Grotesk",sans-serif;margin-top:8px;letter-spacing:-1px}
-.stat .hint{font-size:11px;color:var(--muted);margin-top:4px}
-.panel{padding:21px;margin-bottom:16px}
-.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
-.panel-head p{margin:0}
-.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.field{margin-bottom:13px}
-label{display:block;font-size:12px;color:#c8ccc1;margin-bottom:7px}
-input,textarea,select{width:100%;padding:12px 13px;background:#090b09;border:1px solid #30362d;color:var(--text);border-radius:11px;outline:none}
+.smalltext{font-size:12px;color:var(--muted);line-height:1.6}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:22px;margin-top:20px}
+.sidebar{display:flex;flex-direction:column;gap:7px}
+.navbtn{
+  border:1px solid transparent;background:transparent;color:var(--muted);
+  text-align:left;padding:13px 14px;border-radius:12px;font-weight:700
+}
+.navbtn:hover,.navbtn.active{background:#171b13;color:var(--lime);border-color:#303a25}
+.content{min-width:0}
+.panel{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--radius);padding:22px;margin-bottom:17px;
+}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}
+.panel-head h2,.panel-head h3{margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.stat{background:var(--panel2);border:1px solid var(--line);border-radius:15px;padding:16px}
+.stat strong{display:block;font:700 24px 'Space Grotesk';color:var(--lime)}
+.stat span{font-size:12px;color:var(--muted)}
+.field{margin-bottom:14px}
+label{display:block;font-size:12px;color:#cbd0c5;font-weight:700;margin-bottom:7px}
+input,textarea,select{
+  width:100%;background:#090b09;border:1px solid #30352e;
+  border-radius:11px;padding:13px;color:var(--text);outline:none;
+}
 input:focus,textarea:focus,select:focus{border-color:var(--lime)}
 textarea{min-height:100px;resize:vertical}
-input[type=file]{padding:10px;font-size:12px}
-input[type=checkbox]{width:auto;accent-color:var(--lime)}
-.btn{border:0;border-radius:11px;padding:12px 16px;font-weight:800;background:var(--lime);color:#10130b;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:7px}
-.btn:hover{filter:brightness(1.08)}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-.btn.secondary{background:#252a22;color:var(--text);border:1px solid #343a30}
-.btn.danger{background:#3b1d1d;color:#ffaaaa;border:1px solid #673030}
-.btn.small-btn{padding:8px 11px;font-size:11px}
-.actions{display:flex;gap:9px;flex-wrap:wrap}
-.notice{padding:13px 15px;border:1px solid #39442d;background:#171e12;border-radius:12px;color:#d8e7c8;font-size:12px;line-height:1.6;margin-bottom:14px}
-.notice.warning{border-color:#5c4c27;background:#211d12;color:#f4dca1}
-.notice.error{border-color:#633333;background:#241313;color:#ffb4b4}
-.notice.success{border-color:#31563d;background:#102017;color:#b9f0c8}
-.item{display:flex;justify-content:space-between;gap:13px;align-items:flex-start;border-top:1px solid var(--line);padding:14px 0}
-.item:first-child{border-top:0}
-.item-title{font-weight:700;font-size:14px;margin-bottom:5px}
-.item-desc{font-size:12px;color:var(--muted);line-height:1.55}
-.pill{display:inline-block;border:1px solid #3a4035;color:#c4c9bc;background:#1b2018;border-radius:30px;padding:5px 9px;font-size:10px;font-weight:700;text-transform:capitalize;white-space:nowrap}
-.pill.approved,.pill.active,.pill.paid,.pill.completed,.pill.accepted,.pill.verified{color:var(--green);border-color:#31563d}
-.pill.pending,.pill.trialing,.pill.under_review{color:var(--yellow);border-color:#5a4c2a}
-.pill.rejected,.pill.failed,.pill.cancelled{color:#ff9999;border-color:#603333}
-.empty{padding:23px 10px;text-align:center;color:var(--muted);font-size:13px}
-.profile-row{display:flex;align-items:center;gap:16px;margin-bottom:18px}
-.profile-large{width:68px;height:68px;border-radius:50%;object-fit:cover;background:#242820;border:1px solid var(--line)}
-.deal-preview{width:82px;height:70px;border-radius:10px;object-fit:cover;background:#242820}
-.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:50;align-items:center;justify-content:center;padding:16px}
-.modal-backdrop.open{display:flex}
-.modal{width:min(100%,580px);max-height:90vh;overflow:auto;background:#111411;border:1px solid var(--line);border-radius:18px;padding:22px}
-.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.close{background:transparent;border:0;color:var(--muted);font-size:24px}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#eaffd0;color:#10130b;padding:12px 18px;border-radius:12px;font-size:13px;font-weight:700;z-index:100;display:none;max-width:90%}
-.toast.show{display:block}
-.footer{border-top:1px solid var(--line);padding:22px 5%;text-align:center;color:var(--muted);font-size:11px}
-.hidden{display:none!important}
-.chat-layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:12px;min-height:390px}
-.chat-list{border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:430px}
-.chat-person{width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);padding:13px;color:var(--text)}
-.chat-person.active{background:#20271a;color:var(--lime)}
-.chat-window{border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;min-height:390px}
-.chat-heading{padding:13px;border-bottom:1px solid var(--line);font-weight:700}
-.chat-messages{padding:14px;flex:1;overflow:auto;max-height:320px}
-.chat-bubble{max-width:82%;padding:10px 12px;border-radius:12px;background:#242a20;margin:8px 0;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
-.chat-bubble.mine{margin-left:auto;background:#29391b;color:#eaffd0}
-.chat-compose{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
-.chat-compose input{flex:1;min-width:0}
-.reward-amount{font:700 34px "Space Grotesk",sans-serif;color:var(--lime);letter-spacing:-1px}
-.reward-steps{display:grid;gap:9px;margin-top:16px}
-.reward-step{display:flex;align-items:flex-start;gap:10px;padding:11px;background:#0c0f0b;border:1px solid var(--line);border-radius:11px;font-size:12px}
-.reward-step .step-icon{color:var(--lime);font-weight:800}
-@media(max-width:850px){
-  .layout{grid-template-columns:1fr}
-  .sidebar{position:static;display:flex;overflow-x:auto;gap:4px;padding:8px}
-  .nav-label,.sidebar-bottom{display:none}
-  .nav-btn{white-space:nowrap;width:auto;flex:0 0 auto;padding:10px}
-  .nav-btn .ico{display:none}
+input[type=file]{padding:10px}
+.form-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.status{
+  display:inline-flex;align-items:center;border-radius:999px;
+  background:#252a21;color:#d6e6c4;padding:6px 10px;font-size:11px;font-weight:800;
+  text-transform:capitalize
 }
-@media(max-width:600px){
-  .topbar{padding:0 4%;height:62px}
-  .brand img{width:35px;height:35px}
-  .brand span{font-size:16px}
-  .user-chip span{display:none}
-  .shell{padding:23px 4% 45px}
-  .welcome{align-items:flex-start;flex-direction:column}
-  .stats{grid-template-columns:1fr 1fr}
-  .stat:last-child{grid-column:span 2}
-  .stat{padding:13px}
-  .stat .value{font-size:22px}
-  .panel{padding:16px}
-  .grid-2{grid-template-columns:1fr;gap:0}
-  .chat-layout{grid-template-columns:1fr}
-  .chat-list{max-height:160px}
-  .item{gap:8px}
+.status.approved,.status.verified,.status.issued,.status.completed{background:#1d3217;color:#baff85}
+.status.pending,.status.submitted,.status.under_review{background:#332d16;color:#ffe18b}
+.status.rejected,.status.failed{background:#381e1e;color:#ffaaaa}
+.item{
+  padding:15px 0;border-top:1px solid var(--line);
+}
+.item:first-child{border-top:0}
+.item-title{font-weight:800;margin-bottom:5px}
+.item-meta{font-size:12px;color:var(--muted);line-height:1.6}
+.empty{
+  padding:22px;text-align:center;color:var(--muted);
+  border:1px dashed #353a32;border-radius:13px;font-size:13px
+}
+.notice{
+  padding:13px 15px;border-radius:12px;background:#171e12;
+  border:1px solid #344326;color:#dcebcf;font-size:12px;line-height:1.6;margin-bottom:14px
+}
+.notice.warning{background:#241f12;border-color:#57451e;color:#ffe4a4}
+.notice.error{background:#291717;border-color:#603030;color:#ffbebe}
+.notice.success{background:#172317;border-color:#315333;color:#c4f5c1}
+.reward-amount{font:700 35px 'Space Grotesk';color:var(--lime);margin:8px 0}
+.hidden{display:none!important}
+.mobile-nav{display:none}
+#message{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+  z-index:100;background:#20251c;border:1px solid #465638;color:white;
+  border-radius:12px;padding:13px 18px;font-size:13px;max-width:90%;display:none}
+#loading{padding:70px 20px;text-align:center;color:var(--muted)}
+.spinner{width:27px;height:27px;border:3px solid #343a30;border-top-color:var(--lime);
+  border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 14px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.auth-wrap{max-width:460px;margin:60px auto}
+.auth-wrap .panel{padding:28px}
+.footer{padding:25px 0;color:#697064;font-size:11px;text-align:center}
+@media(max-width:760px){
+  .shell{padding:15px}
+  .layout{display:block}
+  .sidebar{display:none}
+  .mobile-nav{
+    display:flex;gap:7px;overflow:auto;padding:12px 0;
+    position:sticky;top:0;background:var(--bg);z-index:20
+  }
+  .mobile-nav .navbtn{white-space:nowrap;padding:10px 13px;font-size:12px}
+  .grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .panel{padding:17px}
+  .topbar{padding-bottom:15px}
+  .pill{display:none}
 }
 </style>
 </head>
 
 <body>
-<header class="topbar">
-  <a class="brand" href="index.html">
-    <img src="assets/images/zep-logo.jpeg" alt="Zep Swipe">
-    <span>ZEP SWIPE<small>DISCOVER. EARN. CONNECT. BUILD.</small></span>
-  </a>
-  <div class="top-actions">
-    <div class="user-chip">
-      <img id="topAvatar" class="avatar" src="assets/images/zep-logo.jpeg" alt="">
-      <span id="topName">Loading account...</span>
-    </div>
-    <button class="icon-btn" id="signOutBtn" type="button">Sign out</button>
-  </div>
-</header>
-
 <div class="shell">
-  <div class="welcome">
-    <div>
-      <div class="eyebrow">Your Zep Swipe dashboard</div>
-      <h1>Welcome back, <span id="welcomeName">...</span></h1>
-      <p class="muted" style="margin:0">Your space to discover opportunities, earn, connect and build.</p>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <img src="assets/images/zep-logo.jpeg" alt="Zep Swipe logo">
+      <span><strong>ZEP SWIPE</strong><small>DISCOVER. EARN. CONNECT. BUILD.</small></span>
+    </a>
+    <div class="top-actions">
+      <span class="pill" id="rolePill">Account</span>
+      <button class="btn secondary small" id="signOutBtn" type="button">Sign out</button>
     </div>
-    <span class="pill" id="roleBadge">Loading role</span>
-  </div>
+  </header>
 
-  <div id="globalMessage"></div>
+  <div id="loading"><div class="spinner"></div>Loading your Zep Swipe account…</div>
 
-  <div class="layout">
-    <aside class="sidebar">
-      <div class="nav-label">Workspace</div>
-      <button class="nav-btn active" data-section="overview"><span class="ico">◫</span>Overview</button>
-      <button class="nav-btn" data-section="profile"><span class="ico">◉</span>My profile</button>
-      <button class="nav-btn student-only" data-section="verification"><span class="ico">✓</span>Verification</button>
-      <button class="nav-btn student-only" data-section="services"><span class="ico">✦</span>My services</button>
-      <button class="nav-btn student-only" data-section="applications"><span class="ico">▤</span>My applications</button>
-      <button class="nav-btn customer-only" data-section="jobs"><span class="ico">＋</span>My jobs</button>
-      <button class="nav-btn business-only" data-section="deals"><span class="ico">◇</span>Business deals</button>
-      <button class="nav-btn business-only" data-section="subscription"><span class="ico">▣</span>Subscription</button>
-      <button class="nav-btn" data-section="chats"><span class="ico">▤</span>In-app chat</button>
-      <button class="nav-btn mobility-nav" data-section="mobility"><span class="ico">🚗</span>Mobility rewards</button>
-      <button class="nav-btn student-only" data-section="wallet"><span class="ico">＄</span>Wallet & payouts</button>
-      <button class="nav-btn" data-section="notifications"><span class="ico">♧</span>Notifications</button>
-      <div class="sidebar-bottom">
-        <button class="nav-btn" data-section="profile">⚙ Account settings</button>
-        <a class="nav-btn" href="index.html">↗ Visit marketplace</a>
-        <a class="nav-btn" href="mobility.html">↗ Zep Mobility</a>
-      </div>
-    </aside>
+  <section id="authScreen" class="auth-wrap hidden">
+    <div class="panel">
+      <div class="eyebrow">Zep Swipe account</div>
+      <h1>Sign in to continue.</h1>
+      <p class="muted">Access your marketplace dashboard and Mobility Rewards.</p>
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginEmail">Email address</label>
+          <input id="loginEmail" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="btn" style="width:100%" type="submit">Sign in</button>
+      </form>
+      <p style="margin:16px 0 0"><button class="btn secondary" id="resetPasswordBtn" type="button">Forgot password?</button></p>
+      <p class="smalltext" style="margin-top:17px">New to Zep Swipe? <a href="auth.html">Create an account</a></p>
+    </div>
+  </section>
 
-    <main class="main">
+  <main id="app" class="hidden">
+    <section class="hero">
+      <div class="eyebrow">Your Zep Swipe dashboard</div>
+      <h1>Welcome, <span id="welcomeName">there</span>.</h1>
+      <p class="muted" id="welcomeText">Your marketplace activity, all in one place.</p>
+    </section>
 
-      <!-- OVERVIEW -->
-      <section class="section active" id="section-overview">
-        <div class="stats">
-          <div class="stat">
-            <div class="label" id="statOneLabel">Account status</div>
-            <div class="value" id="statOne">Active</div>
-            <div class="hint">Your Zep Swipe account</div>
+    <nav class="mobile-nav" aria-label="Account navigation">
+      <button class="navbtn active" data-page="overview">Overview</button>
+      <button class="navbtn" data-page="marketplace">Marketplace</button>
+      <button class="navbtn" data-page="mobility">Mobility Rewards</button>
+      <button class="navbtn" data-page="profile">Profile</button>
+    </nav>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <button class="navbtn active" data-page="overview">Overview</button>
+        <button class="navbtn" data-page="marketplace">Marketplace</button>
+        <button class="navbtn" data-page="mobility">Mobility Rewards</button>
+        <button class="navbtn" data-page="profile">My Profile</button>
+      </aside>
+
+      <div class="content">
+        <!-- OVERVIEW -->
+        <section class="page" id="page-overview">
+          <div class="panel">
+            <div class="panel-head">
+              <div><div class="eyebrow">Account overview</div><h2>Your activity</h2></div>
+              <span class="status" id="verificationBadge">Loading</span>
+            </div>
+            <div class="stats">
+              <div class="stat"><strong id="statServices">—</strong><span>Services listed</span></div>
+              <div class="stat"><strong id="statJobs">—</strong><span>Jobs posted / applied</span></div>
+              <div class="stat"><strong id="statDeals">—</strong><span>Business deals</span></div>
+            </div>
+            <p class="smalltext" id="roleOverview">Your account information will appear here.</p>
           </div>
-          <div class="stat">
-            <div class="label" id="statTwoLabel">Verification</div>
-            <div class="value" id="statTwo">Pending</div>
-            <div class="hint" id="statTwoHint">Account verification status</div>
+
+          <div class="panel">
+            <div class="panel-head"><h2>Recent activity</h2></div>
+            <div id="recentActivity"><div class="empty">Your recent activity will appear here.</div></div>
           </div>
-          <div class="stat">
-            <div class="label" id="statThreeLabel">Wallet balance</div>
-            <div class="value" id="statThree">R0.00</div>
-            <div class="hint">Available balance</div>
+
+          <div class="panel">
+            <div class="panel-head"><h2>Mobility Rewards</h2><span class="status">R250 voucher</span></div>
+            <p class="muted">Have you completed a Cartrack subscription after speaking with a specialist?</p>
+            <p class="smalltext">Submit your subscription code in the Mobility Rewards section. Your claim must be verified before a Takealot voucher can be issued.</p>
+            <button class="btn" type="button" data-goto="mobility">Open Mobility Rewards</button>
           </div>
-        </div>
+        </section>
 
-        <div class="panel">
-          <h2>Your dashboard</h2>
-          <p class="muted small">Your account activity and next steps.</p>
-          <div id="roleWelcome" class="notice">Loading your dashboard...</div>
-          <div class="grid-2">
-            <div class="panel" style="margin:0;background:#0b0d0b">
-              <h3>Marketplace</h3>
-              <p class="muted small">Explore services, student opportunities and business deals.</p>
-              <a class="btn" href="index.html">Explore marketplace</a>
-            </div>
-            <div class="panel" style="margin:0;background:#0b0d0b">
-              <h3>Zep Mobility</h3>
-              <p class="muted small">Explore vehicle-related opportunities and submit an enquiry.</p>
-              <a class="btn secondary" href="mobility.html">Explore Mobility</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-head">
-            <div><h2>Recent notifications</h2><p class="muted small">Updates related to your account.</p></div>
-            <button class="btn secondary small-btn" data-goto="notifications">View all</button>
-          </div>
-          <div id="overviewNotifications"><div class="empty">Loading notifications...</div></div>
-        </div>
-      </section>
-
-      <!-- PROFILE -->
-      <section class="section" id="section-profile">
-        <div class="panel">
-          <h2>My profile</h2>
-          <p class="muted small">Keep your information up to date so people can connect with you.</p>
-          <div class="profile-row">
-            <img id="profileAvatar" class="profile-large" src="assets/images/zep-logo.jpeg" alt="Profile photo">
-            <div>
-              <div style="font-weight:800" id="profileDisplayName">Your name</div>
-              <div class="muted small" id="profileEmail">your@email.com</div>
-              <div class="field" style="margin:9px 0 0">
-                <label for="avatarFile">Change profile photo</label>
-                <input type="file" id="avatarFile" accept="image/png,image/jpeg,image/webp">
-              </div>
-            </div>
-          </div>
-          <form id="profileForm">
-            <div class="grid-2">
-              <div class="field"><label for="fullName">Full name</label><input id="fullName" maxlength="100" required></div>
-              <div class="field"><label for="phone">Phone number</label><input id="phone" maxlength="30"></div>
-              <div class="field"><label for="university">University / institution</label><input id="university" maxlength="150"></div>
-              <div class="field"><label for="username">Username</label><input id="username" maxlength="40"></div>
-            </div>
-            <div class="field"><label for="bio">About you</label><textarea id="bio" maxlength="600" placeholder="Tell the Zep Swipe community a little about yourself..."></textarea></div>
-            <button class="btn" type="submit">Save profile</button>
-          </form>
-        </div>
-        <div class="panel">
-          <h2>Account security</h2>
-          <p class="muted small">A password reset link will be sent to your registered email address.</p>
-          <button class="btn secondary" id="resetPasswordBtn" type="button">Send password reset email</button>
-        </div>
-      </section>
-
-      <!-- STUDENT VERIFICATION -->
-      <section class="section" id="section-verification">
-        <div class="panel">
-          <h2>Student verification</h2>
-          <p class="muted small">Submit proof that you are a current student. Restricted student features may require approval.</p>
-          <div id="verificationStatus" class="notice">Checking verification status...</div>
-          <form id="verificationForm">
-            <div class="field">
-              <label for="documentType">Document type</label>
-              <select id="documentType" required>
-                <option value="">Select document type</option>
-                <option value="student_id">Student ID card</option>
-                <option value="registration_letter">Registration letter</option>
-                <option value="proof_of_registration">Proof of registration</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="verificationFile">Upload student document</label>
-              <input id="verificationFile" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" required>
-              <div class="muted small">Maximum file size: 5MB.</div>
-            </div>
-            <button class="btn" type="submit">Submit for verification</button>
-          </form>
-        </div>
-      </section>
-
-      <!-- STUDENT SERVICES -->
-      <section class="section" id="section-services">
-        <div class="panel">
-          <h2>List a student service</h2>
-          <p class="muted small">Offer a skill or service to customers on Zep Swipe.</p>
-          <div id="studentServiceNotice" class="notice">Your service listing status will appear here.</div>
-          <form id="serviceForm">
-            <div class="grid-2">
-              <div class="field"><label for="serviceTitle">Service title</label><input id="serviceTitle" maxlength="100" required placeholder="e.g. Graphic design"></div>
-              <div class="field"><label for="serviceCategory">Category</label>
-                <select id="serviceCategory" required>
-                  <option value="">Choose category</option>
-                  <option>Design & creative</option><option>Writing & editing</option>
-                  <option>Technology</option><option>Tutoring</option><option>Photography</option>
-                  <option>Marketing</option><option>Events</option><option>Delivery & errands</option><option>Other</option>
-                </select>
-              </div>
-              <div class="field"><label for="servicePrice">Price (ZAR)</label><input id="servicePrice" type="number" min="1" step="0.01" required></div>
-              <div class="field"><label for="serviceDelivery">Delivery time</label><input id="serviceDelivery" maxlength="80" placeholder="e.g. 2 days"></div>
-            </div>
-            <div class="field"><label for="serviceDescription">Description</label><textarea id="serviceDescription" maxlength="1500" required></textarea></div>
-            <button class="btn" type="submit">Submit service</button>
-          </form>
-        </div>
-        <div class="panel">
-          <h2>My service listings</h2>
-          <div id="myServices"><div class="empty">Loading your services...</div></div>
-        </div>
-      </section>
-
-      <!-- STUDENT APPLICATIONS -->
-      <section class="section" id="section-applications">
-        <div class="panel">
-          <h2>My job applications</h2>
-          <p class="muted small">Track the jobs you have applied for. When a customer accepts your application, you can chat with them here.</p>
-          <div id="myApplications"><div class="empty">Loading applications...</div></div>
-        </div>
-      </section>
-
-      <!-- CUSTOMER JOBS -->
-      <section class="section" id="section-jobs">
-        <div class="panel">
-          <h2>Post a job</h2>
-          <p class="muted small">Describe the work you need done and connect with students.</p>
-          <div class="notice warning">Customer identity verification is not required. Card setup is not yet connected on this page. Do not treat a job as card-verified until a secure Paystack backend confirms the payment method.</div>
-          <form id="jobForm">
-            <div class="grid-2">
-              <div class="field"><label for="jobTitle">Job title</label><input id="jobTitle" maxlength="120" required placeholder="e.g. Need a social media designer"></div>
-              <div class="field"><label for="jobCategory">Category</label>
-                <select id="jobCategory" required>
-                  <option value="">Choose category</option>
-                  <option>Design & creative</option><option>Writing & editing</option><option>Technology</option>
-                  <option>Marketing</option><option>Events</option><option>Photography</option><option>Admin support</option><option>Other</option>
-                </select>
-              </div>
-              <div class="field"><label for="jobBudget">Budget (ZAR)</label><input id="jobBudget" type="number" min="0" step="0.01" required></div>
-              <div class="field"><label for="jobLocation">Location</label><input id="jobLocation" maxlength="150" placeholder="e.g. Johannesburg or Remote"></div>
-              <div class="field"><label for="jobDeadline">Deadline</label><input id="jobDeadline" type="date"></div>
-              <div class="field"><label for="jobType">Work type</label>
-                <select id="jobType"><option value="once_off">Once-off</option><option value="part_time">Part-time</option><option value="remote">Remote</option><option value="temporary">Temporary</option></select>
-              </div>
-            </div>
-            <div class="field"><label for="jobDescription">Job description</label><textarea id="jobDescription" maxlength="2000" required placeholder="Explain the work, expected outcome and requirements..."></textarea></div>
-            <button class="btn" type="submit">Submit job for review</button>
-          </form>
-        </div>
-        <div class="panel">
-          <h2>My job listings and applicants</h2>
-          <div id="myJobs"><div class="empty">Loading your jobs...</div></div>
-        </div>
-      </section>
-
-      <!-- BUSINESS DEALS -->
-      <section class="section" id="section-deals">
-        <div class="panel">
-          <h2>Business Hub</h2>
-          <p class="muted small">Publish offers and connect your business with the student community.</p>
-          <div id="businessNotice" class="notice">Business account information will appear here.</div>
-          <form id="dealForm">
-            <div class="grid-2">
-              <div class="field"><label for="dealTitle">Deal title</label><input id="dealTitle" maxlength="120" required placeholder="e.g. 15% student discount"></div>
-              <div class="field"><label for="dealCategory">Category</label>
-                <select id="dealCategory" required>
-                  <option value="">Choose category</option>
-                  <option>Food & dining</option><option>Fashion</option><option>Technology</option>
-                  <option>Health & wellness</option><option>Education</option><option>Transport</option>
-                  <option>Entertainment</option><option>Services</option><option>Other</option>
-                </select>
-              </div>
-              <div class="field"><label for="dealOffer">Offer / discount</label><input id="dealOffer" maxlength="120" required placeholder="e.g. 20% off"></div>
-              <div class="field"><label for="dealExpiry">Expiry date</label><input id="dealExpiry" type="date"></div>
-              <div class="field"><label for="dealLimit">Redemption limit (optional)</label><input id="dealLimit" type="number" min="1" step="1" placeholder="Leave blank for no limit"></div>
-            </div>
-            <div class="field"><label for="dealDescription">Deal description and terms</label><textarea id="dealDescription" maxlength="2000" required placeholder="Explain the offer, conditions and how students can redeem it..."></textarea></div>
-            <div class="field">
-              <label for="dealImage">Deal image (required)</label>
-              <input id="dealImage" type="file" accept="image/jpeg,image/png,image/webp" required>
-              <div class="muted small">JPG, PNG or WebP. Maximum 5MB. Requires the business-deal-images Storage bucket and upload policies.</div>
-            </div>
-            <button class="btn" type="submit">Submit deal for approval</button>
-          </form>
-        </div>
-        <div class="panel">
-          <h2>Your submitted deals</h2>
-          <div id="myDeals"><div class="empty">Loading your deals...</div></div>
-        </div>
-      </section>
-
-      <!-- BUSINESS SUBSCRIPTION -->
-      <section class="section" id="section-subscription">
-        <div class="panel">
-          <h2>Business Hub subscription</h2>
-          <p class="muted small">30-day free trial, then R399 per month.</p>
-          <div class="notice warning">The trial should start when your first deal is approved and published. Paystack recurring billing, consent, reminders and subscription enforcement must be handled by secure backend functions.</div>
-          <div id="subscriptionDetails"><div class="empty">Loading subscription information...</div></div>
-        </div>
-      </section>
-
-      <!-- IN-APP CHAT -->
-      <section class="section" id="section-chats">
-        <div class="panel">
-          <h2>In-app chat</h2>
-          <p class="muted small">Communicate with customers or students about accepted jobs. Conversations are linked to a job.</p>
-          <div class="notice warning">Chat access depends on Supabase Row Level Security policies for chat_conversations and chat_messages. Only conversation participants should be able to read or send messages.</div>
-          <div class="chat-layout">
-            <div class="chat-list" id="chatList"><div class="empty">Loading conversations...</div></div>
-            <div class="chat-window">
-              <div class="chat-heading" id="chatHeading">Select a conversation</div>
-              <div class="chat-messages" id="chatMessages"><div class="empty">Your messages will appear here.</div></div>
-              <form class="chat-compose" id="chatForm">
-                <input id="chatInput" maxlength="2000" placeholder="Write a message..." autocomplete="off" disabled>
-                <button class="btn" id="sendChatBtn" type="submit" disabled>Send</button>
+        <!-- MARKETPLACE -->
+        <section class="page hidden" id="page-marketplace">
+          <div id="studentMarketplace" class="hidden">
+            <div class="panel">
+              <div class="panel-head"><h2>List a student service</h2><span class="status">Student</span></div>
+              <p class="smalltext">Offer your skills to customers on Zep Swipe. Your service may require account verification before it can be published.</p>
+              <form id="serviceForm">
+                <div class="grid">
+                  <div class="field"><label>Service title</label><input name="title" required maxlength="100" placeholder="e.g. Graphic design"></div>
+                  <div class="field"><label>Category</label>
+                    <select name="category" required>
+                      <option value="">Select category</option>
+                      <option>Design</option><option>Writing</option><option>Tutoring</option>
+                      <option>Technology</option><option>Photography</option><option>Marketing</option>
+                      <option>Cleaning</option><option>Events</option><option>Other</option>
+                    </select>
+                  </div>
+                  <div class="field"><label>Price (ZAR)</label><input name="price" type="number" min="1" step="0.01" required></div>
+                  <div class="field"><label>Delivery time</label><input name="delivery_time" placeholder="e.g. 2 days"></div>
+                </div>
+                <div class="field"><label>Description</label><textarea name="description" required maxlength="2000"></textarea></div>
+                <button class="btn" type="submit">Submit service</button>
               </form>
             </div>
+            <div class="panel"><div class="panel-head"><h2>My services</h2></div><div id="myServices"><div class="empty">Loading services…</div></div></div>
+            <div class="panel"><div class="panel-head"><h2>Available jobs</h2></div><div id="availableJobs"><div class="empty">Loading jobs…</div></div></div>
+            <div class="panel"><div class="panel-head"><h2>My applications</h2></div><div id="myApplications"><div class="empty">Loading applications…</div></div></div>
           </div>
-        </div>
-      </section>
 
-      <!-- MOBILITY REWARDS -->
-      <section class="section" id="section-mobility">
-        <div class="panel">
-          <div class="panel-head">
-            <div>
-              <div class="eyebrow">Zep Swipe Mobility</div>
-              <h2>Mobility Rewards</h2>
-              <p class="muted small">Your progress towards a Takealot voucher.</p>
+          <div id="customerMarketplace" class="hidden">
+            <div class="panel">
+              <div class="panel-head"><h2>Post a job</h2><span class="status">Customer</span></div>
+              <p class="smalltext">Describe the work you need done and connect with students who have the right skills.</p>
+              <div class="notice warning">Customer card verification is not connected in this account page. This form does not collect card details or charge you.</div>
+              <form id="jobForm">
+                <div class="grid">
+                  <div class="field"><label>Job title</label><input name="title" required maxlength="120"></div>
+                  <div class="field"><label>Category</label>
+                    <select name="category" required>
+                      <option value="">Select category</option>
+                      <option>Design</option><option>Writing</option><option>Tutoring</option>
+                      <option>Technology</option><option>Photography</option><option>Marketing</option>
+                      <option>Cleaning</option><option>Events</option><option>Other</option>
+                    </select>
+                  </div>
+                  <div class="field"><label>Location</label><input name="location" placeholder="e.g. Johannesburg"></div>
+                  <div class="field"><label>Budget (ZAR)</label><input name="budget" type="number" min="0" step="0.01"></div>
+                </div>
+                <div class="field"><label>Job description</label><textarea name="description" required maxlength="3000"></textarea></div>
+                <button class="btn" type="submit">Submit job</button>
+              </form>
             </div>
-            <span class="pill">Reward programme</span>
+            <div class="panel"><div class="panel-head"><h2>My job listings</h2></div><div id="myJobs"><div class="empty">Loading jobs…</div></div></div>
+            <div class="panel"><div class="panel-head"><h2>Student applications</h2></div><div id="jobApplicants"><div class="empty">Loading applications…</div></div></div>
           </div>
-          <div class="panel" style="background:#0b0e09;margin:0 0 14px">
-            <div class="muted small">Potential qualifying reward</div>
+
+          <div id="businessMarketplace" class="hidden">
+            <div class="panel">
+              <div class="panel-head"><h2>Publish a business deal</h2><span class="status">Business</span></div>
+              <p class="smalltext">Promote your business and offers to the Zep Swipe student community.</p>
+              <div class="notice warning">Business deal publishing may require approved business verification and an active subscription. This page does not activate subscriptions or bypass approval.</div>
+              <form id="dealForm">
+                <div class="grid">
+                  <div class="field"><label>Deal title</label><input name="title" required maxlength="120"></div>
+                  <div class="field"><label>Category</label>
+                    <select name="category" required>
+                      <option value="">Select category</option>
+                      <option>Food & Drink</option><option>Fashion</option><option>Technology</option>
+                      <option>Education</option><option>Health & Beauty</option><option>Entertainment</option>
+                      <option>Transport</option><option>Other</option>
+                    </select>
+                  </div>
+                  <div class="field"><label>Offer / discount</label><input name="offer" required placeholder="e.g. 15% student discount"></div>
+                  <div class="field"><label>Expiry date</label><input name="expires_at" type="date"></div>
+                  <div class="field"><label>Redemption limit (optional)</label><input name="redemption_limit" type="number" min="1"></div>
+                </div>
+                <div class="field"><label>Description and terms</label><textarea name="description" required maxlength="3000"></textarea></div>
+                <div class="field"><label>Deal image (required)</label><input name="image" type="file" accept="image/*" required></div>
+                <button class="btn" type="submit">Submit deal</button>
+              </form>
+            </div>
+            <div class="panel"><div class="panel-head"><h2>My business deals</h2></div><div id="myDeals"><div class="empty">Loading deals…</div></div></div>
+            <div class="panel"><div class="panel-head"><h2>Business subscription</h2></div><div id="businessSubscription"><div class="empty">Subscription information unavailable.</div></div></div>
+          </div>
+        </section>
+
+        <!-- MOBILITY -->
+        <section class="page hidden" id="page-mobility">
+          <div class="panel">
+            <div class="eyebrow">Zep Swipe Mobility Rewards</div>
+            <h2>Complete your Cartrack subscription. Claim your reward.</h2>
             <div class="reward-amount">R250</div>
-            <h3>Takealot voucher</h3>
-            <p class="muted small">A reward may be issued after you complete the qualifying Cartrack subscription process and your subscription is verified.</p>
+            <p class="muted">Takealot voucher reward for eligible, verified Cartrack subscribers.</p>
+            <div class="notice">
+              To qualify, you must submit a Mobility enquiry, complete a call with a Cartrack specialist, subscribe to an eligible service and submit your Cartrack subscription code for verification.
+            </div>
+            <div class="notice warning">
+              Submitting your code does not automatically qualify you for a voucher. Zep Swipe must verify your subscription and eligibility first.
+            </div>
           </div>
-          <div class="notice warning">
-            Submitting a Mobility enquiry alone does not qualify you for the voucher. Eligibility requires a completed specialist call, an eligible Cartrack subscription and submission/verification of your subscription code. Final reward approval is subject to programme terms and verification.
-          </div>
-          <h3>How to qualify</h3>
-          <div class="reward-steps">
-            <div class="reward-step"><span class="step-icon">01</span><div><strong>Submit a Mobility enquiry</strong><br><span class="muted">Provide your details through the Zep Swipe Mobility page.</span></div></div>
-            <div class="reward-step"><span class="step-icon">02</span><div><strong>Complete your specialist call</strong><br><span class="muted">Speak with the Cartrack specialist about available solutions.</span></div></div>
-            <div class="reward-step"><span class="step-icon">03</span><div><strong>Subscribe to an eligible solution</strong><br><span class="muted">Complete the qualifying Cartrack subscription.</span></div></div>
-            <div class="reward-step"><span class="step-icon">04</span><div><strong>Submit your subscription code</strong><br><span class="muted">Provide the code through the approved Zep Swipe reward process.</span></div></div>
-            <div class="reward-step"><span class="step-icon">05</span><div><strong>Receive your voucher after approval</strong><br><span class="muted">Zep Swipe verifies eligibility before issuing the R250 voucher.</span></div></div>
-          </div>
-        </div>
-        <div class="panel">
-          <h2>My Mobility reward status</h2>
-          <p class="muted small">Your reward status will appear here once your Mobility reward records are connected.</p>
-          <div id="mobilityRewardStatus"><div class="empty">Checking your reward records...</div></div>
-          <a class="btn secondary" href="mobility.html">Open Zep Mobility</a>
-        </div>
-      </section>
 
-      <!-- STUDENT WALLET -->
-      <section class="section" id="section-wallet">
-        <div class="panel">
-          <h2>Student wallet</h2>
-          <p class="muted small">Track earnings from eligible completed transactions.</p>
-          <div class="stats">
-            <div class="stat"><div class="label">Available balance</div><div class="value" id="walletAvailable">R0.00</div></div>
-            <div class="stat"><div class="label">Pending balance</div><div class="value" id="walletPending">R0.00</div></div>
-            <div class="stat"><div class="label">Month net</div><div class="value" id="walletMonth">R0.00</div></div>
+          <div class="panel">
+            <div class="panel-head"><h2>Submit your subscription code</h2><span class="status" id="mobilityRoleBadge">Account</span></div>
+            <form id="mobilityForm">
+              <div class="field">
+                <label for="subscriptionCode">Cartrack subscription code</label>
+                <input id="subscriptionCode" name="subscription_code" type="text" maxlength="120" required placeholder="Enter the code provided after subscribing">
+              </div>
+              <div class="field">
+                <label for="specialistCompleted">Have you completed your call with a Cartrack specialist?</label>
+                <select id="specialistCompleted" required>
+                  <option value="">Please select</option>
+                  <option value="yes">Yes, I completed the call</option>
+                  <option value="no">No, not yet</option>
+                </select>
+              </div>
+              <p class="smalltext">Only submit a code belonging to your own Cartrack subscription. Do not enter your bank details, password or payment card information here.</p>
+              <button class="btn" id="mobilitySubmitBtn" type="submit">Submit code for verification</button>
+            </form>
           </div>
-          <div class="notice warning">This page displays wallet records only. Actual bank payouts require secure Paystack recipient setup, a protected transfer function and verified webhooks. No bank account numbers should be stored in this page.</div>
-          <div class="actions">
-            <button class="btn secondary" type="button" id="payoutInfoBtn">Payout information</button>
-            <button class="btn secondary" type="button" id="refreshWalletBtn">Refresh wallet</button>
-          </div>
-        </div>
-        <div class="panel">
-          <h2>Wallet activity</h2>
-          <div id="walletTransactions"><div class="empty">Loading wallet activity...</div></div>
-        </div>
-        <div class="panel">
-          <h2>Payout requests</h2>
-          <div id="payoutRequests"><div class="empty">Loading payout requests...</div></div>
-        </div>
-      </section>
 
-      <!-- NOTIFICATIONS -->
-      <section class="section" id="section-notifications">
-        <div class="panel">
-          <div class="panel-head">
-            <div><h2>Notifications</h2><p class="muted small">Important updates from Zep Swipe.</p></div>
-            <button class="btn secondary small-btn" id="refreshNotificationsBtn" type="button">Refresh</button>
+          <div class="panel">
+            <div class="panel-head"><h2>My reward claims</h2><span class="status">R250 Takealot voucher</span></div>
+            <div id="mobilityClaims"><div class="empty">Loading your Mobility Reward claims…</div></div>
           </div>
-          <div id="allNotifications"><div class="empty">Loading notifications...</div></div>
-        </div>
-      </section>
 
-      <!-- ADMIN -->
-      <section class="section admin-only" id="section-admin">
-        <div class="panel">
-          <h2>Admin workspace</h2>
-          <p class="muted small">Administrative access is controlled by database permissions.</p>
-          <div class="notice warning">This page does not grant admin privileges or implement a complete admin review console. Use secure admin tools or server-side processes to approve students, services, jobs, deals and reward claims.</div>
-        </div>
-      </section>
-    </main>
-  </div>
+          <div class="panel">
+            <h3>How it works</h3>
+            <div class="item"><div class="item-title">1. Submit a Mobility enquiry</div><div class="item-meta">Share your details through the Zep Swipe Mobility page.</div></div>
+            <div class="item"><div class="item-title">2. Speak to a specialist</div><div class="item-meta">Complete your discussion with the Cartrack specialist.</div></div>
+            <div class="item"><div class="item-title">3. Subscribe and submit your code</div><div class="item-meta">Enter your Cartrack subscription code using the form above.</div></div>
+            <div class="item"><div class="item-title">4. Verification and voucher</div><div class="item-meta">After eligibility is verified, Zep Swipe can approve and arrange your R250 Takealot voucher.</div></div>
+          </div>
+        </section>
+
+        <!-- PROFILE -->
+        <section class="page hidden" id="page-profile">
+          <div class="panel">
+            <div class="panel-head"><h2>My profile</h2><span class="status" id="profileRole">Account</span></div>
+            <form id="profileForm">
+              <div class="grid">
+                <div class="field"><label>Full name</label><input id="profileName" name="full_name" maxlength="120"></div>
+                <div class="field"><label>Email</label><input id="profileEmail" type="email" disabled></div>
+                <div class="field"><label>Phone number</label><input id="profilePhone" name="phone" maxlength="40"></div>
+                <div class="field"><label>University / institution</label><input id="profileUniversity" name="university" maxlength="160"></div>
+              </div>
+              <div class="field"><label>About you</label><textarea id="profileBio" name="bio" maxlength="1000"></textarea></div>
+              <button class="btn" type="submit">Save profile</button>
+            </form>
+          </div>
+
+          <div class="panel">
+            <h2>Account verification</h2>
+            <p class="smalltext">Your verification status is displayed below. If verification documents are required, follow the instructions provided by Zep Swipe.</p>
+            <div id="verificationInfo"><div class="empty">Loading verification status…</div></div>
+          </div>
+
+          <div class="panel">
+            <h2>Security</h2>
+            <p class="smalltext">You can request a password reset email for your account.</p>
+            <button class="btn secondary" id="profileResetBtn" type="button">Send password reset email</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">Zep Swipe · Opportunity Moves.</footer>
 </div>
 
-<footer class="footer">© <span id="year"></span> Zep Swipe · Opportunity Moves.</footer>
-
-<!-- Payout information modal -->
-<div class="modal-backdrop" id="payoutModal">
-  <div class="modal">
-    <div class="modal-head"><h2 style="margin:0">Payout information</h2><button class="close" type="button" data-close="payoutModal">×</button></div>
-    <p class="muted small">Bank details must be securely collected and tokenised through a protected server-side Paystack integration.</p>
-    <div class="notice warning">Payout setup is not connected to a verified Paystack recipient-creation function. Do not send bank account details through chat or save them in profile fields.</div>
-    <button class="btn secondary" type="button" data-close="payoutModal">Close</button>
-  </div>
-</div>
-
-<div class="toast" id="toast"></div>
+<div id="message" role="status" aria-live="polite"></div>
 
 <script>
 /* =========================================================
-   ZEP SWIPE ACCOUNT CONFIGURATION
-   Use ONLY your Supabase public anon/publishable key.
-   Never place the service_role key or Paystack secret key here.
+   ZEP SWIPE ACCOUNT
+   Replace the public anon/publishable key below.
+   Never use a Supabase service_role key in browser code.
 ========================================================= */
+
 const SUPABASE_URL = "https://qhwjtdsbkjfdgwevemiv.supabase.co";
-const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFod2p0ZHNia2pmZGd3ZXZlbWl2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg1MTM2ODQsImV4cCI6MjEwNDA4OTY4NH0.BauF1Ef7dDUu3JRFSwl4WX3-8AYnIAcEC0nk58ryJTo";
+const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY";
 
-const PROFILE_BUCKET = "profile-media";
-const VERIFICATION_BUCKET = "account-verification-documents";
-const DEAL_IMAGE_BUCKET = "business-deal-images";
-
-/*
-  IMPORTANT DATABASE EXPECTATIONS
-
-  Existing tables used by this page:
-  profiles, businesses, account_verifications, services, jobs,
-  job_applications, business_deals, business_subscriptions,
-  student_wallets, wallet_transactions,
-  student_withdrawal_requests, notifications,
-  chat_conversations, chat_messages.
-
-  Chat conversations:
-  id, user_one_id, user_two_id, context_type, context_id,
-  created_at, last_message_at.
-
-  Chat messages:
-  id, conversation_id, sender_id, message, read_at, created_at.
-
-  Job application assumption:
-  id, job_id, student_id, status, created_at.
-  Expected statuses: pending, accepted, rejected.
-
-  Mobility reward records:
-  This page will attempt to read mobility_reward_claims with
-  user_id, status, subscription_code, voucher_code,
-  specialist_call_completed, subscription_verified,
-  voucher_issued_at, created_at.
-  If your table uses different names, update this query to
-  match your actual schema. No reward is issued by this page.
-========================================================= */
-
-const { createClient } = supabase;
-const db = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 let currentUser = null;
 let profile = null;
-let business = null;
-let currentRole = "student";
-let activeConversation = null;
-let chatRefreshTimer = null;
+let accountRole = "customer";
+let businessRecord = null;
+let currentPage = "overview";
 
-const $ = id => document.getElementById(id);
-const money = value => "R" + Number(value || 0).toLocaleString("en-ZA", {
-  minimumFractionDigits:2, maximumFractionDigits:2
-});
-const dateText = value => value ? new Date(value).toLocaleDateString("en-ZA") : "Not specified";
+const $ = (id) => document.getElementById(id);
 
-const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, c => ({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
-
-function toast(message){
-  const el = $("toast");
+function notify(message, type="info") {
+  const el = $("message");
   el.textContent = message;
-  el.classList.add("show");
-  setTimeout(() => el.classList.remove("show"), 3500);
+  el.style.display = "block";
+  el.style.borderColor = type === "error" ? "#633" : type === "success" ? "#465638" : "#465638";
+  clearTimeout(notify.timer);
+  notify.timer = setTimeout(() => el.style.display = "none", 4500);
 }
 
-function messageBox(message,type=""){
-  $("globalMessage").innerHTML = `<div class="notice ${type}">${escapeHTML(message)}</div>`;
+function showError(error, fallback="Something went wrong.") {
+  console.error(error);
+  notify(error?.message || fallback, "error");
 }
 
-function setBusy(button,busy,label){
-  if(!button) return;
-  if(busy){
-    button.dataset.oldText = button.textContent;
-    button.disabled = true;
-    button.textContent = label || "Please wait...";
-  }else{
-    button.disabled = false;
-    button.textContent = button.dataset.oldText || label || "Submit";
-  }
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  }[char]));
 }
 
-function normalizeRole(role){
-  const r = String(role || "student").toLowerCase().replace(/-/g,"_");
-  if(["student","student_provider","provider"].includes(r)) return "student";
-  if(r === "customer") return "customer";
-  if(r === "business") return "business";
-  if(["admin","administrator"].includes(r)) return "admin";
-  return "student";
+function formatDate(value) {
+  if (!value) return "Not provided";
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? "Not provided" : date.toLocaleDateString();
 }
 
-function statusPill(status){
-  const s = String(status || "pending").toLowerCase();
-  return `<span class="pill ${escapeHTML(s)}">${escapeHTML(s.replace(/_/g," "))}</span>`;
+function normaliseRole(role) {
+  const value = String(role || "").toLowerCase().trim();
+  if (["student","provider","student_provider","student-provider"].includes(value)) return "student";
+  if (["business","customer","admin"].includes(value)) return value;
+  return "customer";
 }
 
-function showSection(name){
-  document.querySelectorAll(".section").forEach(section => section.classList.remove("active"));
-  const section = $("section-" + name);
-  if(section) section.classList.add("active");
+function statusBadge(status) {
+  const safe = escapeHTML(status || "pending");
+  return `<span class="status ${safe.toLowerCase().replace(/\s+/g,"_")}">${safe.replace(/_/g," ")}</span>`;
+}
 
-  document.querySelectorAll(".nav-btn[data-section]").forEach(button => {
-    button.classList.toggle("active", button.dataset.section === name);
+function setLoading(done=true) {
+  $("loading").classList.toggle("hidden", done);
+}
+
+function showLogin() {
+  setLoading(true);
+  $("app").classList.add("hidden");
+  $("authScreen").classList.remove("hidden");
+  $("signOutBtn").classList.add("hidden");
+}
+
+function showApp() {
+  $("authScreen").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  $("signOutBtn").classList.remove("hidden");
+}
+
+function setPage(page) {
+  currentPage = page;
+  document.querySelectorAll(".page").forEach(el => el.classList.add("hidden"));
+  const target = $("page-" + page);
+  if (target) target.classList.remove("hidden");
+
+  document.querySelectorAll("[data-page]").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.page === page);
   });
-
-  if(name === "chats") loadChats();
-  if(name === "mobility") loadMobilityRewards();
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
-document.querySelectorAll(".nav-btn[data-section]").forEach(button => {
-  button.addEventListener("click",() => showSection(button.dataset.section));
+document.querySelectorAll("[data-page]").forEach(btn => {
+  btn.addEventListener("click", () => setPage(btn.dataset.page));
+});
+document.querySelectorAll("[data-goto]").forEach(btn => {
+  btn.addEventListener("click", () => setPage(btn.dataset.goto));
 });
 
-document.querySelectorAll("[data-goto]").forEach(button => {
-  button.addEventListener("click",() => showSection(button.dataset.goto));
-});
-
-document.querySelectorAll("[data-close]").forEach(button => {
-  button.addEventListener("click",() => $(button.dataset.close).classList.remove("open"));
-});
-
-$("payoutInfoBtn").addEventListener("click",() => $("payoutModal").classList.add("open"));
-$("year").textContent = new Date().getFullYear();
-
-function roleVisibility(){
-  document.querySelectorAll(".student-only").forEach(el => el.classList.toggle("hidden",currentRole !== "student"));
-  document.querySelectorAll(".customer-only").forEach(el => el.classList.toggle("hidden",currentRole !== "customer"));
-  document.querySelectorAll(".business-only").forEach(el => el.classList.toggle("hidden",currentRole !== "business"));
-  document.querySelectorAll(".admin-only").forEach(el => el.classList.toggle("hidden",currentRole !== "admin"));
-
-  $("roleBadge").textContent = currentRole;
-
-  if(currentRole === "admin" && !$("adminNavButton")){
-    const adminButton = document.createElement("button");
-    adminButton.id = "adminNavButton";
-    adminButton.className = "nav-btn";
-    adminButton.dataset.section = "admin";
-    adminButton.textContent = "⚙ Admin workspace";
-    adminButton.addEventListener("click",() => showSection("admin"));
-    document.querySelector(".sidebar").appendChild(adminButton);
-  }
-}
-
-async function getProfile(){
-  const {data,error} = await db.from("profiles")
-    .select("*").eq("id",currentUser.id).maybeSingle();
-
-  if(error) throw error;
-  if(data) return data;
-
-  const initial = {
-    id:currentUser.id,
-    email:currentUser.email,
-    full_name:currentUser.user_metadata?.full_name || currentUser.user_metadata?.name || ""
-  };
-
-  const {data:created,error:createError} = await db.from("profiles")
-    .insert(initial).select("*").single();
-
-  if(createError) throw createError;
-  return created;
-}
-
-function renderProfile(){
-  const name = profile.full_name || currentUser.email?.split("@")[0] || "there";
-
-  $("welcomeName").textContent = name.split(" ")[0];
-  $("topName").textContent = name;
-  $("profileDisplayName").textContent = name;
-  $("profileEmail").textContent = currentUser.email || "";
-
-  $("fullName").value = profile.full_name || "";
-  $("phone").value = profile.phone || "";
-  $("university").value = profile.university || "";
-  $("username").value = profile.username || "";
-  $("bio").value = profile.bio || "";
-
-  const avatar = profile.avatar_url || "assets/images/zep-logo.jpeg";
-  $("topAvatar").src = avatar;
-  $("profileAvatar").src = avatar;
-}
-
-async function loadBusiness(){
-  const {data,error} = await db.from("businesses")
-    .select("*").eq("user_id",currentUser.id).maybeSingle();
-
-  if(error){
-    console.warn("Business profile:",error.message);
-    return null;
-  }
-  business = data;
-  return data;
-}
-
-async function uploadFile(bucket,file,path){
-  const {data,error} = await db.storage.from(bucket).upload(path,file,{
-    upsert:true,
-    contentType:file.type
-  });
-  if(error) throw error;
-  return data.path;
-}
-
-function publicFileUrl(bucket,path){
-  const {data} = db.storage.from(bucket).getPublicUrl(path);
-  return data.publicUrl;
-}
-
-/* STUDENT VERIFICATION */
-async function loadVerification(){
-  if(currentRole !== "student") return;
-
-  const {data,error} = await db.from("account_verifications")
-    .select("id,status,document_type,submitted_at,reviewed_at,admin_note")
-    .eq("user_id",currentUser.id)
-    .order("submitted_at",{ascending:false})
-    .limit(1);
-
-  if(error){
-    $("verificationStatus").textContent = "Could not load verification status. Check account_verifications permissions.";
-    console.warn(error);
-    return;
-  }
-
-  const item = data?.[0];
-
-  if(!item){
-    $("verificationStatus").textContent = "You have not submitted student verification yet.";
-    $("statTwo").textContent = "Not submitted";
-    return;
-  }
-
-  $("verificationStatus").innerHTML =
-    `Your latest submission: ${statusPill(item.status)}<br><br>
-    <span class="small muted">Submitted: ${dateText(item.submitted_at)}
-    ${item.admin_note ? "<br>Admin note: " + escapeHTML(item.admin_note) : ""}</span>`;
-
-  $("statTwo").textContent = item.status || "Pending";
-}
-
-/* STUDENT SERVICES */
-async function loadServices(){
-  if(currentRole !== "student") return;
-
-  const box = $("myServices");
-  const {data,error} = await db.from("services")
-    .select("id,title,category,price,delivery_time,status,created_at")
-    .eq("provider_id",currentUser.id)
-    .order("created_at",{ascending:false});
-
-  if(error){
-    box.innerHTML = `<div class="empty">Could not load services: ${escapeHTML(error.message)}</div>`;
-    return;
-  }
-
-  if(!data?.length){
-    box.innerHTML = '<div class="empty">You have not listed a service yet.</div>';
-    return;
-  }
-
-  box.innerHTML = data.map(service => `
-    <div class="item">
-      <div>
-        <div class="item-title">${escapeHTML(service.title)}</div>
-        <div class="item-desc">${escapeHTML(service.category || "Service")} · ${money(service.price)} · ${escapeHTML(service.delivery_time || "Flexible delivery")}</div>
-      </div>
-      ${statusPill(service.status)}
-    </div>
-  `).join("");
-}
-
-/* STUDENT APPLICATIONS */
-async function loadApplications(){
-  if(currentRole !== "student") return;
-
-  const box = $("myApplications");
-  const {data,error} = await db.from("job_applications")
-    .select("id,status,created_at,job_id")
-    .eq("student_id",currentUser.id)
-    .order("created_at",{ascending:false})
-    .limit(50);
-
-  if(error){
-    box.innerHTML = `<div class="empty">Could not load applications: ${escapeHTML(error.message)}</div>`;
-    return;
-  }
-
-  if(!data?.length){
-    box.innerHTML = '<div class="empty">You have not applied for a job yet.</div>';
-    return;
-  }
-
-  box.innerHTML = data.map(application => `
-    <div class="item">
-      <div>
-        <div class="item-title">Job application</div>
-        <div class="item-desc">Job reference: ${escapeHTML(application.job_id)}<br>Submitted ${dateText(application.created_at)}</div>
-        ${String(application.status).toLowerCase() === "accepted"
-          ? '<div class="small" style="color:var(--green);margin-top:6px">Your application was accepted. Open In-app chat to contact the customer.</div>'
-          : ""}
-      </div>
-      ${statusPill(application.status)}
-    </div>
-  `).join("");
-}
-
-/* CUSTOMER JOBS AND APPLICANTS */
-async function loadJobs(){
-  if(currentRole !== "customer") return;
-
-  const box = $("myJobs");
-  const {data:jobs,error} = await db.from("jobs")
-    .select("id,title,category,budget,status,created_at,deadline")
-    .eq("customer_id",currentUser.id)
-    .order("created_at",{ascending:false});
-
-  if(error){
-    box.innerHTML = `<div class="empty">Could not load jobs: ${escapeHTML(error.message)}</div>`;
-    return;
-  }
-
-  if(!jobs?.length){
-    box.innerHTML = '<div class="empty">You have not posted a job yet.</div>';
-    return;
-  }
-
-  box.innerHTML = "";
-
-  for(const job of jobs){
-    const wrapper = document.createElement("div");
-    wrapper.className = "panel";
-    wrapper.style.background = "#0b0d0b";
-    wrapper.style.marginBottom = "12px";
-
-    wrapper.innerHTML = `
-      <div class="item" style="border:0;padding-top:0">
-        <div>
-          <div class="item-title">${escapeHTML(job.title)}</div>
-          <div class="item-desc">${escapeHTML(job.category || "Job")} · Budget ${money(job.budget)} · Deadline ${dateText(job.deadline)}</div>
-        </div>
-        ${statusPill(job.status)}
-      </div>
-      <div class="small muted" style="margin:8px 0">Applicants</div>
-      <div class="applicant-list"><div class="empty">Loading applicants...</div></div>
-    `;
-
-    box.appendChild(wrapper);
-
-    const applicantBox = wrapper.querySelector(".applicant-list");
-
-    const {data:applications,error:applicationError} = await db.from("job_applications")
-      .select("id,student_id,status,created_at")
-      .eq("job_id",job.id)
-      .order("created_at",{ascending:false});
-
-    if(applicationError){
-      applicantBox.innerHTML = `<div class="empty">Could not load applicants: ${escapeHTML(applicationError.message)}</div>`;
-      continue;
-    }
-
-    if(!applications?.length){
-      applicantBox.innerHTML = '<div class="empty">No applications received yet.</div>';
-      continue;
-    }
-
-    applicantBox.innerHTML = "";
-
-    for(const application of applications){
-      const {data:student} = await db.from("profiles")
-        .select("full_name,username,university,is_verified")
-        .eq("id",application.student_id)
-        .maybeSingle();
-
-      const applicant = document.createElement("div");
-      applicant.className = "item";
-      applicant.innerHTML = `
-        <div>
-          <div class="item-title">${escapeHTML(student?.full_name || student?.username || "Student applicant")}</div>
-          <div class="item-desc">${escapeHTML(student?.university || "Institution not provided")}<br>Applied ${dateText(application.created_at)}</div>
-          ${statusPill(application.status)}
-        </div>
-        <div class="actions applicant-actions"></div>
-      `;
-
-      const actions = applicant.querySelector(".applicant-actions");
-      const status = String(application.status || "pending").toLowerCase();
-
-      if(status === "pending"){
-        const accept = document.createElement("button");
-        accept.className = "btn small-btn";
-        accept.textContent = "Accept";
-        accept.addEventListener("click",() => updateApplication(application,job,"accepted",accept));
-
-        const reject = document.createElement("button");
-        reject.className = "btn secondary small-btn";
-        reject.textContent = "Reject";
-        reject.addEventListener("click",() => updateApplication(application,job,"rejected",reject));
-
-        actions.append(accept,reject);
-      }else if(status === "accepted"){
-        const chat = document.createElement("button");
-        chat.className = "btn secondary small-btn";
-        chat.textContent = "Open chat";
-        chat.addEventListener("click",async() => {
-          const conversation = await getOrCreateConversation(application.student_id,job.id);
-          if(conversation){
-            await loadChats();
-            await openConversation(conversation);
-            showSection("chats");
-          }
-        });
-        actions.appendChild(chat);
-      }
-
-      applicantBox.appendChild(applicant);
-    }
-  }
-}
-
-async function updateApplication(application,job,newStatus,button){
-  if(!confirm(newStatus === "accepted"
-    ? "Accept this student's application? This will enable an in-app conversation."
-    : "Reject this student's application?")) return;
-
-  setBusy(button,true,"Updating...");
-
-  try{
-    const {error} = await db.from("job_applications")
-      .update({status:newStatus})
-      .eq("id",application.id);
-
-    if(error) throw error;
-
-    if(newStatus === "accepted"){
-      await getOrCreateConversation(application.student_id,job.id);
-      toast("Application accepted. In-app chat is ready.");
-    }else{
-      toast("Application updated.");
-    }
-
-    await loadJobs();
-  }catch(error){
-    toast("Could not update application: " + error.message);
-  }finally{
-    setBusy(button,false);
-  }
-}
-
-/* BUSINESS DEALS */
-async function loadDeals(){
-  if(currentRole !== "business" || !business) return;
-
-  const box = $("myDeals");
-  const {data,error} = await db.from("business_deals")
-    .select("id,title,offer,category,image_url,status,expires_at,created_at")
-    .eq("business_id",business.id)
-    .order("created_at",{ascending:false});
-
-  if(error){
-    box.innerHTML = `<div class="empty">Could not load deals: ${escapeHTML(error.message)}</div>`;
-    return;
-  }
-
-  if(!data?.length){
-    box.innerHTML = '<div class="empty">You have not submitted a deal yet.</div>';
-    return;
-  }
-
-  box.innerHTML = data.map(deal => `
-    <div class="item">
-      <div style="display:flex;gap:12px;min-width:0">
-        ${deal.image_url ? `<img class="deal-preview" src="${escapeHTML(deal.image_url)}" alt="">` : ""}
-        <div>
-          <div class="item-title">${escapeHTML(deal.title)}</div>
-          <div class="item-desc">${escapeHTML(deal.offer)} · ${escapeHTML(deal.category || "Deal")}<br>Expires: ${dateText(deal.expires_at)}</div>
-        </div>
-      </div>
-      ${statusPill(deal.status)}
-    </div>
-  `).join("");
-}
-
-/* BUSINESS SUBSCRIPTION */
-async function loadSubscription(){
-  if(currentRole !== "business") return;
-
-  const box = $("subscriptionDetails");
-
-  if(!business){
-    box.innerHTML = '<div class="empty">Complete your business profile before viewing subscription details.</div>';
-    return;
-  }
-
-  const {data,error} = await db.from("business_subscriptions")
-    .select("*")
-    .eq("business_id",business.id)
-    .order("created_at",{ascending:false})
-    .limit(1);
-
-  if(error){
-    box.innerHTML = `<div class="empty">Could not load subscription: ${escapeHTML(error.message)}</div>`;
-    return;
-  }
-
-  const subscription = data?.[0];
-
-  if(!subscription){
-    box.innerHTML = '<div class="notice">No subscription record was found. The 30-day trial must be created by the backend when your first deal is approved and published.</div>';
-    return;
-  }
-
-  box.innerHTML = `
-    <div class="item">
-      <div>
-        <div class="item-title">Business Hub subscription</div>
-        <div class="item-desc">
-          Trial start: ${dateText(subscription.trial_start_at)}<br>
-          Trial end: ${dateText(subscription.trial_end_at)}<br>
-          Monthly price: R399
-        </div>
-      </div>
-      ${statusPill(subscription.status)}
-    </div>
-  `;
-}
-
-/* STUDENT WALLET */
-async function loadWallet(){
-  if(currentRole !== "student"){
-    $("walletAvailable").textContent = "—";
-    $("walletPending").textContent = "—";
-    $("walletMonth").textContent = "—";
-    $("walletTransactions").innerHTML = '<div class="empty">Wallet information is available to student accounts.</div>';
-    $("payoutRequests").innerHTML = '<div class="empty">Payout requests are available to student accounts.</div>';
-    return;
-  }
-
-  const {data:wallet,error} = await db.from("student_wallets")
-    .select("available_balance,pending_balance,month_net")
-    .eq("user_id",currentUser.id)
-    .maybeSingle();
-
-  if(error) console.warn("Wallet:",error.message);
-
-  $("walletAvailable").textContent = money(wallet?.available_balance);
-  $("walletPending").textContent = money(wallet?.pending_balance);
-  $("walletMonth").textContent = money(wallet?.month_net);
-  $("statThree").textContent = money(wallet?.available_balance);
-
-  const {data:transactions,error:txError} = await db.from("wallet_transactions")
-    .select("id,transaction_type,direction,amount,description,status,created_at")
-    .eq("user_id",currentUser.id)
-    .order("created_at",{ascending:false})
-    .limit(30);
-
-  if(txError){
-    $("walletTransactions").innerHTML = `<div class="empty">Wallet activity unavailable: ${escapeHTML(txError.message)}</div>`;
-  }else if(!transactions?.length){
-    $("walletTransactions").innerHTML = '<div class="empty">No wallet transactions yet.</div>';
-  }else{
-    $("walletTransactions").innerHTML = transactions.map(transaction => `
-      <div class="item">
-        <div>
-          <div class="item-title">${escapeHTML(transaction.description || transaction.transaction_type || "Wallet activity")}</div>
-          <div class="item-desc">${dateText(transaction.created_at)} · ${escapeHTML(transaction.direction || "")}</div>
-        </div>
-        <div style="text-align:right">
-          <div class="item-title">${money(transaction.amount)}</div>
-          ${statusPill(transaction.status)}
-        </div>
-      </div>
-    `).join("");
-  }
-
-  const {data:payouts,error:payoutError} = await db.from("student_withdrawal_requests")
-    .select("id,amount,currency,status,requested_at,processed_at,failure_reason")
-    .eq("user_id",currentUser.id)
-    .order("requested_at",{ascending:false})
-    .limit(20);
-
-  if(payoutError){
-    $("payoutRequests").innerHTML = `<div class="empty">Payout requests unavailable: ${escapeHTML(payoutError.message)}</div>`;
-  }else if(!payouts?.length){
-    $("payoutRequests").innerHTML = '<div class="empty">No payout requests yet.</div>';
-  }else{
-    $("payoutRequests").innerHTML = payouts.map(payout => `
-      <div class="item">
-        <div>
-          <div class="item-title">${money(payout.amount)} ${escapeHTML(payout.currency || "ZAR")}</div>
-          <div class="item-desc">Requested: ${dateText(payout.requested_at)}${payout.failure_reason ? "<br>" + escapeHTML(payout.failure_reason) : ""}</div>
-        </div>
-        ${statusPill(payout.status)}
-      </div>
-    `).join("");
-  }
-}
-
-/* NOTIFICATIONS */
-async function loadNotifications(){
-  const {data,error} = await db.from("notifications")
-    .select("id,title,message,body,read,created_at")
-    .eq("user_id",currentUser.id)
-    .order("created_at",{ascending:false})
-    .limit(30);
-
-  const all = $("allNotifications");
-  const overview = $("overviewNotifications");
-
-  if(error){
-    const message = `Could not load notifications: ${escapeHTML(error.message)}`;
-    all.innerHTML = `<div class="empty">${message}</div>`;
-    overview.innerHTML = `<div class="empty">${message}</div>`;
-    return;
-  }
-
-  if(!data?.length){
-    all.innerHTML = '<div class="empty">You have no notifications.</div>';
-    overview.innerHTML = '<div class="empty">No new notifications.</div>';
-    return;
-  }
-
-  all.innerHTML = data.map(notification => `
-    <div class="item">
-      <div>
-        <div class="item-title">${escapeHTML(notification.title || "Zep Swipe update")}</div>
-        <div class="item-desc">${escapeHTML(notification.message || notification.body || "")}<br>${dateText(notification.created_at)}</div>
-      </div>
-      ${notification.read ? '<span class="pill">Read</span>' : '<span class="pill pending">New</span>'}
-    </div>
-  `).join("");
-
-  overview.innerHTML = data.slice(0,3).map(notification => `
-    <div class="item">
-      <div>
-        <div class="item-title">${escapeHTML(notification.title || "Zep Swipe update")}</div>
-        <div class="item-desc">${escapeHTML(notification.message || notification.body || "")} · ${dateText(notification.created_at)}</div>
-      </div>
-    </div>
-  `).join("");
-}
-
-/* =========================================================
-   IN-APP CHAT
-
-   A conversation is created only after an application is
-   accepted. RLS must restrict access to the two participants.
-
-   If your database has a unique constraint on
-   (user_one_id,user_two_id,context_type,context_id), this
-   function will also handle duplicate creation safely.
-========================================================= */
-
-async function getOrCreateConversation(otherUserId,jobId){
-  if(!currentUser || !otherUserId || !jobId) return null;
-
-  const userOne = currentUser.id < otherUserId ? currentUser.id : otherUserId;
-  const userTwo = currentUser.id < otherUserId ? otherUserId : currentUser.id;
-
-  const {data:existing,error:findError} = await db.from("chat_conversations")
-    .select("*")
-    .eq("user_one_id",userOne)
-    .eq("user_two_id",userTwo)
-    .eq("context_type","job")
-    .eq("context_id",jobId)
-    .maybeSingle();
-
-  if(findError){
-    console.error("Conversation lookup:",findError);
-    toast("Could not check chat access: " + findError.message);
-    return null;
-  }
-
-  if(existing) return existing;
-
-  const {data:created,error:createError} = await db.from("chat_conversations")
-    .insert({
-      user_one_id:userOne,
-      user_two_id:userTwo,
-      context_type:"job",
-      context_id:jobId
-    })
-    .select("*")
-    .single();
-
-  if(createError){
-    // A second request may have created the same conversation.
-    const {data:retry} = await db.from("chat_conversations")
-      .select("*")
-      .eq("user_one_id",userOne)
-      .eq("user_two_id",userTwo)
-      .eq("context_type","job")
-      .eq("context_id",jobId)
-      .maybeSingle();
-
-    if(retry) return retry;
-
-    console.error(createError);
-    toast("Could not create chat. Check chat table permissions.");
-    return null;
-  }
-
-  return created;
-}
-
-async function loadChats(){
-  const box = $("chatList");
-
-  const {data:conversations,error} = await db.from("chat_conversations")
-    .select("*")
-    .or(`user_one_id.eq.${currentUser.id},user_two_id.eq.${currentUser.id}`)
-    .order("last_message_at",{ascending:false})
-    .limit(50);
-
-  if(error){
-    box.innerHTML = `<div class="empty">Could not load conversations: ${escapeHTML(error.message)}</div>`;
-    return;
-  }
-
-  if(!conversations?.length){
-    box.innerHTML = '<div class="empty">No conversations yet. Conversations become available when a job application is accepted.</div>';
-    return;
-  }
-
-  box.innerHTML = "";
-
-  for(const conversation of conversations){
-    const otherUserId = conversation.user_one_id === currentUser.id
-      ? conversation.user_two_id
-      : conversation.user_one_id;
-
-    const {data:otherProfile} = await db.from("profiles")
-      .select("full_name,username")
-      .eq("id",otherUserId)
-      .maybeSingle();
-
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "chat-person";
-    button.dataset.conversationId = conversation.id;
-    button.innerHTML = `
-      <strong>${escapeHTML(otherProfile?.full_name || otherProfile?.username || "Zep Swipe member")}</strong>
-      <div class="muted small">Job conversation</div>
-    `;
-
-    button.addEventListener("click",() => openConversation(conversation));
-    box.appendChild(button);
-  }
-}
-
-async function openConversation(conversation){
-  activeConversation = conversation;
-
-  document.querySelectorAll(".chat-person").forEach(button => {
-    button.classList.toggle("active",button.dataset.conversationId === conversation.id);
-  });
-
-  const otherUserId = conversation.user_one_id === currentUser.id
-    ? conversation.user_two_id
-    : conversation.user_one_id;
-
-  const {data:otherProfile} = await db.from("profiles")
-    .select("full_name,username")
-    .eq("id",otherUserId)
-    .maybeSingle();
-
-  $("chatHeading").textContent = otherProfile?.full_name || otherProfile?.username || "Zep Swipe member";
-  $("chatInput").disabled = false;
-  $("sendChatBtn").disabled = false;
-
-  await loadMessages();
-}
-
-async function loadMessages(){
-  if(!activeConversation) return;
-
-  const box = $("chatMessages");
-
-  const {data:messages,error} = await db.from("chat_messages")
-    .select("id,conversation_id,sender_id,message,read_at,created_at")
-    .eq("conversation_id",activeConversation.id)
-    .order("created_at",{ascending:true})
-    .limit(200);
-
-  if(error){
-    box.innerHTML = `<div class="empty">Could not load messages: ${escapeHTML(error.message)}</div>`;
-    return;
-  }
-
-  if(!messages?.length){
-    box.innerHTML = '<div class="empty">No messages yet. Start the conversation.</div>';
-    return;
-  }
-
-  box.innerHTML = messages.map(message => `
-    <div class="chat-bubble ${message.sender_id === currentUser.id ? "mine" : ""}">
-      ${escapeHTML(message.message)}
-      <div style="font-size:10px;opacity:.65;margin-top:5px">${dateText(message.created_at)}</div>
-    </div>
-  `).join("");
-
-  box.scrollTop = box.scrollHeight;
-}
-
-$("chatForm").addEventListener("submit",async event => {
-  event.preventDefault();
-
-  if(!activeConversation){
-    toast("Select a conversation first.");
-    return;
-  }
-
-  const message = $("chatInput").value.trim();
-  if(!message) return;
-
-  const button = $("sendChatBtn");
-  setBusy(button,true,"Sending...");
-
-  try{
-    const {error} = await db.from("chat_messages").insert({
-      conversation_id:activeConversation.id,
-      sender_id:currentUser.id,
-      message
-    });
-
-    if(error) throw error;
-
-    await db.from("chat_conversations")
-      .update({last_message_at:new Date().toISOString()})
-      .eq("id",activeConversation.id);
-
-    $("chatInput").value = "";
-    await loadMessages();
-  }catch(error){
-    toast("Message could not be sent: " + error.message);
-  }finally{
-    setBusy(button,false);
-  }
-});
-
-/* MOBILITY REWARDS
-   Read-only display. Voucher approval and issue must happen
-   through a secure admin/backend workflow, not this browser.
-*/
-async function loadMobilityRewards(){
-  const box = $("mobilityRewardStatus");
-
-  const {data,error} = await db.from("mobility_reward_claims")
-    .select("*")
-    .eq("user_id",currentUser.id)
-    .order("created_at",{ascending:false})
-    .limit(10);
-
-  if(error){
-    console.warn("Mobility reward lookup:",error.message);
-    box.innerHTML = `
-      <div class="notice warning">
-        Your reward tracking is not connected yet. The Mobility reward table or its access policies may still need to be configured.
-        Your R250 voucher is not automatically issued by this dashboard.
-      </div>
-    `;
-    return;
-  }
-
-  if(!data?.length){
-    box.innerHTML = `
-      <div class="empty">
-        No Mobility reward claim is linked to your account yet.
-        <br><br>
-        <a class="btn secondary" href="mobility.html">Submit a Mobility enquiry</a>
-      </div>
-    `;
-    return;
-  }
-
-  box.innerHTML = data.map(claim => {
-    const callDone = claim.specialist_call_completed === true;
-    const subscriptionVerified = claim.subscription_verified === true;
-    const voucherIssued = Boolean(claim.voucher_issued_at || claim.voucher_code);
-    const claimStatus = claim.status || "pending";
-
-    return `
-      <div class="panel" style="background:#0b0d0b;margin-bottom:12px">
-        <div class="item" style="padding-top:0">
-          <div>
-            <div class="item-title">R250 Takealot voucher</div>
-            <div class="item-desc">Claim created: ${dateText(claim.created_at)}</div>
-          </div>
-          ${statusPill(claimStatus)}
-        </div>
-        <div class="reward-steps">
-          <div class="reward-step"><span class="step-icon">${callDone ? "✓" : "○"}</span><div>Specialist call ${callDone ? "completed" : "awaiting confirmation"}</div></div>
-          <div class="reward-step"><span class="step-icon">${subscriptionVerified ? "✓" : "○"}</span><div>Cartrack subscription ${subscriptionVerified ? "verified" : "awaiting verification"}</div></div>
-          <div class="reward-step"><span class="step-icon">${voucherIssued ? "✓" : "○"}</span><div>${voucherIssued ? "Voucher issued" : "Voucher not yet issued"}</div></div>
-        </div>
-        ${claim.voucher_code ? `<div class="notice success" style="margin-top:12px">Voucher code: <strong>${escapeHTML(claim.voucher_code)}</strong></div>` : ""}
-        ${claim.subscription_code ? `<div class="item-desc" style="margin-top:10px">Subscription code submitted: ${escapeHTML(claim.subscription_code)}</div>` : ""}
-      </div>
-    `;
-  }).join("");
-}
-
-/* REFRESH */
-async function refreshAll(){
-  await Promise.allSettled([
-    loadVerification(),
-    loadServices(),
-    loadApplications(),
-    loadJobs(),
-    loadDeals(),
-    loadSubscription(),
-    loadWallet(),
-    loadNotifications(),
-    loadMobilityRewards()
-  ]);
-}
-
-/* INITIALIZE */
-async function initialize(){
-  if(SUPABASE_ANON_KEY === "YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY"){
-    messageBox("Add your Supabase public anon/publishable key in the account.html configuration before using this page.","error");
-    return;
-  }
-
+async function loadAccount() {
   const {data:{session},error} = await db.auth.getSession();
-
-  if(error || !session){
-    window.location.href = "auth.html";
+  if (error) throw error;
+  if (!session?.user) {
+    showLogin();
     return;
   }
 
   currentUser = session.user;
+  await loadProfile();
+  showApp();
+  renderIdentity();
+  await loadDashboard();
+}
 
-  try{
-    profile = await getProfile();
-    currentRole = normalizeRole(profile.role || currentUser.user_metadata?.role);
+async function loadProfile() {
+  const {data,error} = await db.from("profiles")
+    .select("*")
+    .eq("id",currentUser.id)
+    .maybeSingle();
 
-    await loadBusiness();
-    roleVisibility();
-    renderProfile();
+  if (error) throw error;
 
-    if(currentRole === "student"){
-      $("roleWelcome").textContent = "Build your student profile, submit verification, list services, apply for jobs and track your Mobility reward progress.";
-      $("statOneLabel").textContent = "Your account";
-      $("statOne").textContent = "Student";
-      $("statTwoLabel").textContent = "Verification";
-      $("statThreeLabel").textContent = "Available wallet";
-      $("studentServiceNotice").textContent = "Your service listing may require student verification and approval before it appears publicly.";
-    }else if(currentRole === "customer"){
-      $("roleWelcome").textContent = "Post a job, review student applications, accept a suitable student and communicate through in-app chat.";
-      $("statOneLabel").textContent = "Your account";
-      $("statOne").textContent = "Customer";
-      $("statTwoLabel").textContent = "Job activity";
-      $("statTwo").textContent = "Manage jobs";
-      $("statThreeLabel").textContent = "Mobility reward";
-      $("statThree").textContent = "R250";
-    }else if(currentRole === "business"){
-      $("roleWelcome").textContent = "Publish student deals, promote your business and reach the Zep Swipe community.";
-      $("statOneLabel").textContent = "Your account";
-      $("statOne").textContent = "Business";
-      $("statTwoLabel").textContent = "Business Hub";
-      $("statTwo").textContent = "R399/mo";
-      $("statThreeLabel").textContent = "Mobility reward";
-      $("statThree").textContent = "R250";
-    }else{
-      $("roleWelcome").textContent = "Administrative account detected. Use your secure admin tools to review submissions and manage the platform.";
-      $("statOne").textContent = "Admin";
-    }
+  profile = data || {
+    id:currentUser.id,
+    full_name:currentUser.user_metadata?.full_name || "",
+    email:currentUser.email
+  };
 
-    if(currentRole === "business"){
-      $("businessNotice").textContent = business
-        ? "Business profile: " + (business.business_name || "Your business") + ". Deal submissions are subject to review."
-        : "No business profile is linked to this account yet. Complete business setup before submitting deals.";
-    }
+  accountRole = normaliseRole(profile.role || currentUser.user_metadata?.role || "customer");
 
-    await refreshAll();
-
-    if(chatRefreshTimer) clearInterval(chatRefreshTimer);
-    chatRefreshTimer = setInterval(() => {
-      if(activeConversation && $("section-chats").classList.contains("active")){
-        loadMessages();
-      }
-    },10000);
-
-  }catch(error){
-    console.error(error);
-    messageBox("Your account could not be loaded. " + (error.message || "Check your Supabase profile table and Row Level Security policies."),"error");
+  if (accountRole === "business") {
+    const result = await db.from("businesses").select("*").eq("user_id",currentUser.id).maybeSingle();
+    if (!result.error) businessRecord = result.data;
   }
 }
 
-/* SAVE PROFILE */
-$("profileForm").addEventListener("submit",async event => {
-  event.preventDefault();
+function renderIdentity() {
+  const name = profile.full_name || currentUser.email?.split("@")[0] || "there";
+  $("welcomeName").textContent = name;
+  $("welcomeText").textContent = {
+    student:"Manage your student services, job applications and rewards.",
+    customer:"Post jobs, connect with students and track your requests.",
+    business:"Promote your business and reach the Zep Swipe student community.",
+    admin:"Manage your Zep Swipe account."
+  }[accountRole] || "Manage your Zep Swipe account.";
 
-  const button = event.submitter;
-  setBusy(button,true,"Saving...");
+  $("rolePill").textContent = accountRole.charAt(0).toUpperCase()+accountRole.slice(1);
+  $("profileRole").textContent = accountRole;
+  $("mobilityRoleBadge").textContent = accountRole;
+  $("profileName").value = profile.full_name || "";
+  $("profileEmail").value = currentUser.email || "";
+  $("profilePhone").value = profile.phone || "";
+  $("profileUniversity").value = profile.university || "";
+  $("profileBio").value = profile.bio || "";
 
-  try{
-    const updates = {
-      full_name:$("fullName").value.trim(),
-      phone:$("phone").value.trim() || null,
-      university:$("university").value.trim() || null,
-      username:$("username").value.trim() || null,
-      bio:$("bio").value.trim() || null,
-      updated_at:new Date().toISOString()
-    };
+  $("studentMarketplace").classList.toggle("hidden",accountRole !== "student");
+  $("customerMarketplace").classList.toggle("hidden",accountRole !== "customer");
+  $("businessMarketplace").classList.toggle("hidden",accountRole !== "business");
 
-    const {error} = await db.from("profiles")
-      .update(updates)
-      .eq("id",currentUser.id);
+  $("statServices").textContent = "0";
+  $("statJobs").textContent = "0";
+  $("statDeals").textContent = "0";
 
-    if(error) throw error;
+  $("roleOverview").textContent = {
+    student:"Build your profile, publish your services and apply for available jobs.",
+    customer:"Post a job and connect with students offering services.",
+    business:"Publish student-focused deals and manage your business presence.",
+    admin:"Administrator account."
+  }[accountRole];
+}
 
-    profile = {...profile,...updates};
-    renderProfile();
-    toast("Profile updated successfully.");
-  }catch(error){
-    toast("Could not save profile: " + error.message);
-  }finally{
-    setBusy(button,false);
+async function loadDashboard() {
+  await Promise.allSettled([
+    loadVerification(),
+    loadMobilityClaims(),
+    loadRecentActivity()
+  ]);
+
+  if (accountRole === "student") {
+    await Promise.allSettled([loadMyServices(),loadAvailableJobs(),loadMyApplications()]);
+  } else if (accountRole === "customer") {
+    await Promise.allSettled([loadMyJobs(),loadJobApplicants()]);
+  } else if (accountRole === "business") {
+    await Promise.allSettled([loadMyDeals(),loadBusinessSubscription()]);
   }
-});
+}
 
-/* PROFILE PHOTO */
-$("avatarFile").addEventListener("change",async event => {
-  const file = event.target.files?.[0];
-  if(!file) return;
+async function loadVerification() {
+  const {data,error} = await db.from("account_verifications")
+    .select("status,role,submitted_at,reviewed_at,admin_note")
+    .eq("user_id",currentUser.id)
+    .order("submitted_at",{ascending:false})
+    .limit(1);
 
-  if(file.size > 5 * 1024 * 1024){
-    toast("Image must be smaller than 5MB.");
+  if (error) {
+    $("verificationInfo").innerHTML = `<div class="empty">Verification status is not available right now.</div>`;
+    $("verificationBadge").textContent = "Status unavailable";
     return;
   }
 
-  try{
-    const ext = file.name.split(".").pop().toLowerCase();
-    const path = `${currentUser.id}/avatar-${Date.now()}.${ext}`;
+  const record = data?.[0];
+  const status = record?.status || profile.verification_status || "not submitted";
+  $("verificationBadge").textContent = status;
+  $("verificationInfo").innerHTML = `
+    <div class="item">
+      <div class="item-title">Current status</div>
+      ${statusBadge(status)}
+      <p class="item-meta">Submitted: ${escapeHTML(formatDate(record?.submitted_at))}</p>
+      ${record?.admin_note ? `<p class="item-meta">Admin note: ${escapeHTML(record.admin_note)}</p>` : ""}
+    </div>`;
+}
 
-    await uploadFile(PROFILE_BUCKET,file,path);
-    const url = publicFileUrl(PROFILE_BUCKET,path);
-
-    const {error} = await db.from("profiles")
-      .update({avatar_url:url,updated_at:new Date().toISOString()})
-      .eq("id",currentUser.id);
-
-    if(error) throw error;
-
-    profile.avatar_url = url;
-    renderProfile();
-    toast("Profile photo updated.");
-  }catch(error){
-    toast("Photo upload failed: " + error.message);
+async function loadRecentActivity() {
+  $("recentActivity").innerHTML = `<div class="empty">No recent activity available.</div>`;
+  if (accountRole === "student") {
+    const {data,error} = await db.from("services").select("title,status,created_at")
+      .eq("provider_id",currentUser.id).order("created_at",{ascending:false}).limit(4);
+    if (!error && data?.length) {
+      $("recentActivity").innerHTML = data.map(item => `
+        <div class="item"><div class="item-title">${escapeHTML(item.title)}</div>
+        <div class="item-meta">${statusBadge(item.status)} · ${escapeHTML(formatDate(item.created_at))}</div></div>`).join("");
+    }
+  } else if (accountRole === "customer") {
+    const {data,error} = await db.from("jobs").select("title,status,created_at")
+      .eq("created_by",currentUser.id).order("created_at",{ascending:false}).limit(4);
+    if (!error && data?.length) {
+      $("recentActivity").innerHTML = data.map(item => `
+        <div class="item"><div class="item-title">${escapeHTML(item.title)}</div>
+        <div class="item-meta">${statusBadge(item.status)} · ${escapeHTML(formatDate(item.created_at))}</div></div>`).join("");
+    }
+  } else if (accountRole === "business" && businessRecord) {
+    const {data,error} = await db.from("business_deals").select("title,status,created_at")
+      .eq("business_id",businessRecord.id).order("created_at",{ascending:false}).limit(4);
+    if (!error && data?.length) {
+      $("recentActivity").innerHTML = data.map(item => `
+        <div class="item"><div class="item-title">${escapeHTML(item.title)}</div>
+        <div class="item-meta">${statusBadge(item.status)} · ${escapeHTML(formatDate(item.created_at))}</div></div>`).join("");
+    }
   }
+}
+
+/* STUDENT: SERVICES */
+async function loadMyServices() {
+  const {data,error} = await db.from("services").select("*")
+    .eq("provider_id",currentUser.id).order("created_at",{ascending:false});
+  if (error) {
+    $("myServices").innerHTML = `<div class="empty">Could not load services: ${escapeHTML(error.message)}</div>`;
+    return;
+  }
+  $("statServices").textContent = data.length;
+  $("myServices").innerHTML = data.length ? data.map(s => `
+    <div class="item">
+      <div class="item-title">${escapeHTML(s.title)}</div>
+      <div class="item-meta">${escapeHTML(s.category || "Service")} · R${escapeHTML(s.price ?? "0")} · ${statusBadge(s.status)}</div>
+      <p class="smalltext">${escapeHTML(s.description || "")}</p>
+    </div>`).join("") : `<div class="empty">You have not listed a service yet.</div>`;
+}
+
+$("serviceForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const form = e.currentTarget;
+  const fd = new FormData(form);
+  const payload = {
+    provider_id:currentUser.id,
+    title:String(fd.get("title")).trim(),
+    category:String(fd.get("category")).trim(),
+    price:Number(fd.get("price")),
+    delivery_time:String(fd.get("delivery_time") || "").trim(),
+    description:String(fd.get("description")).trim(),
+    status:"pending"
+  };
+  if (!payload.title || !payload.category || !payload.description || !(payload.price > 0)) {
+    notify("Please complete all required service details.","error"); return;
+  }
+  const {error} = await db.from("services").insert(payload);
+  if (error) { showError(error,"Could not submit service."); return; }
+  form.reset();
+  notify("Your service has been submitted.","success");
+  await loadMyServices();
 });
 
-/* PASSWORD RESET */
-$("resetPasswordBtn").addEventListener("click",async() => {
-  if(!currentUser?.email) return;
+/* STUDENT: AVAILABLE JOBS AND APPLICATIONS */
+async function loadAvailableJobs() {
+  const {data,error} = await db.from("jobs").select("*")
+    .eq("status","active").order("created_at",{ascending:false}).limit(30);
+  if (error) {
+    $("availableJobs").innerHTML = `<div class="empty">Could not load jobs. ${escapeHTML(error.message)}</div>`;
+    return;
+  }
+  $("availableJobs").innerHTML = data.length ? data.map(job => `
+    <div class="item">
+      <div class="item-title">${escapeHTML(job.title)}</div>
+      <div class="item-meta">${escapeHTML(job.category || "General")} · ${escapeHTML(job.location || "Location not specified")} · ${statusBadge(job.status)}</div>
+      <p class="smalltext">${escapeHTML(job.description || "")}</p>
+      <button class="btn small apply-job" data-job="${escapeHTML(job.id)}" type="button">Apply for job</button>
+    </div>`).join("") : `<div class="empty">There are no active jobs available at the moment.</div>`;
 
-  const {error} = await db.auth.resetPasswordForEmail(currentUser.email,{
-    redirectTo:window.location.origin + "/auth.html"
+  document.querySelectorAll(".apply-job").forEach(btn => btn.addEventListener("click",()=>applyForJob(btn.dataset.job)));
+}
+
+async function applyForJob(jobId) {
+  const {data:existing,error:checkError} = await db.from("job_applications")
+    .select("id").eq("job_id",jobId).eq("student_id",currentUser.id).maybeSingle();
+  if (checkError && checkError.code !== "PGRST116") { showError(checkError); return; }
+  if (existing) { notify("You have already applied for this job."); return; }
+
+  const {error} = await db.from("job_applications").insert({
+    job_id:jobId,student_id:currentUser.id,status:"pending"
   });
+  if (error) { showError(error,"Could not submit your application."); return; }
+  notify("Your application has been submitted.","success");
+  await loadMyApplications();
+}
 
-  if(error) toast(error.message);
-  else toast("Password reset email sent.");
-});
-
-/* STUDENT VERIFICATION SUBMISSION */
-$("verificationForm").addEventListener("submit",async event => {
-  event.preventDefault();
-
-  if(currentRole !== "student") return;
-
-  const button = event.submitter;
-  const file = $("verificationFile").files?.[0];
-
-  if(!file){
-    toast("Please select your student document.");
+async function loadMyApplications() {
+  const {data,error} = await db.from("job_applications").select("*")
+    .eq("student_id",currentUser.id).order("created_at",{ascending:false});
+  if (error) {
+    $("myApplications").innerHTML = `<div class="empty">Could not load applications: ${escapeHTML(error.message)}</div>`;
     return;
   }
+  $("statJobs").textContent = data.length;
+  $("myApplications").innerHTML = data.length ? data.map(a => `
+    <div class="item"><div class="item-title">Job application</div>
+    <div class="item-meta">Job ID: ${escapeHTML(a.job_id)} · ${statusBadge(a.status)}</div>
+    <p class="smalltext">Applied: ${escapeHTML(formatDate(a.created_at))}</p></div>`).join("") :
+    `<div class="empty">You have not applied for any jobs yet.</div>`;
+}
 
-  if(file.size > 5 * 1024 * 1024){
-    toast("Document must be smaller than 5MB.");
-    return;
-  }
+/* CUSTOMER: JOB POSTING */
+$("jobForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const form=e.currentTarget, fd=new FormData(form);
+  const title=String(fd.get("title")).trim();
+  const description=String(fd.get("description")).trim();
+  if (!title || !description) { notify("Please complete the job details.","error"); return; }
 
-  setBusy(button,true,"Uploading...");
-
-  try{
-    const ext = file.name.split(".").pop().toLowerCase();
-    const path = `${currentUser.id}/${Date.now()}-${crypto.randomUUID()}.${ext}`;
-    const stored = await uploadFile(VERIFICATION_BUCKET,file,path);
-
-    const {error} = await db.from("account_verifications").insert({
-      user_id:currentUser.id,
-      role:"student",
-      status:"pending",
-      document_type:$("documentType").value,
-      document_path:stored,
-      submitted_at:new Date().toISOString()
-    });
-
-    if(error) throw error;
-
-    $("verificationFile").value = "";
-    $("documentType").value = "";
-    toast("Verification submitted for review.");
-    await loadVerification();
-  }catch(error){
-    toast("Verification submission failed: " + error.message);
-  }finally{
-    setBusy(button,false);
-  }
+  const budget=fd.get("budget");
+  const payload={
+    created_by:currentUser.id,
+    customer_id:currentUser.id,
+    title,
+    category:String(fd.get("category")).trim(),
+    description,
+    location:String(fd.get("location") || "").trim(),
+    budget:budget ? Number(budget) : null,
+    status:"active"
+  };
+  const {error}=await db.from("jobs").insert(payload);
+  if(error){showError(error,"Could not post job.");return;}
+  form.reset();
+  notify("Your job has been submitted.","success");
+  await loadMyJobs();
 });
 
-/* STUDENT SERVICE SUBMISSION */
-$("serviceForm").addEventListener("submit",async event => {
-  event.preventDefault();
-  if(currentRole !== "student") return;
+async function loadMyJobs() {
+  const {data,error}=await db.from("jobs").select("*")
+    .eq("created_by",currentUser.id).order("created_at",{ascending:false});
+  if(error){$("myJobs").innerHTML=`<div class="empty">${escapeHTML(error.message)}</div>`;return;}
+  $("statJobs").textContent=data.length;
+  $("myJobs").innerHTML=data.length?data.map(j=>`
+    <div class="item"><div class="item-title">${escapeHTML(j.title)}</div>
+    <div class="item-meta">${escapeHTML(j.category || "General")} · ${statusBadge(j.status)} · ${escapeHTML(formatDate(j.created_at))}</div>
+    <p class="smalltext">${escapeHTML(j.description || "")}</p></div>`).join(""):`<div class="empty">You have not posted any jobs yet.</div>`;
+}
 
-  const button = event.submitter;
-  setBusy(button,true,"Submitting...");
+/* CUSTOMER: REVIEW STUDENT APPLICATIONS */
+async function loadJobApplicants() {
+  const {data:jobs,error:jobError}=await db.from("jobs").select("id,title")
+    .eq("created_by",currentUser.id);
+  if(jobError){$("jobApplicants").innerHTML=`<div class="empty">${escapeHTML(jobError.message)}</div>`;return;}
+  if(!jobs?.length){$("jobApplicants").innerHTML=`<div class="empty">Applications for your jobs will appear here.</div>`;return;}
 
-  try{
-    const {error} = await db.from("services").insert({
-      provider_id:currentUser.id,
-      title:$("serviceTitle").value.trim(),
-      category:$("serviceCategory").value,
-      price:Number($("servicePrice").value),
-      delivery_time:$("serviceDelivery").value.trim() || null,
-      description:$("serviceDescription").value.trim(),
-      status:"pending"
-    });
+  const jobIds=jobs.map(j=>j.id);
+  const {data:apps,error}=await db.from("job_applications").select("*")
+    .in("job_id",jobIds).order("created_at",{ascending:false});
+  if(error){$("jobApplicants").innerHTML=`<div class="empty">Could not load applications: ${escapeHTML(error.message)}</div>`;return;}
 
-    if(error) throw error;
+  const titleMap=Object.fromEntries(jobs.map(j=>[j.id,j.title]));
+  $("jobApplicants").innerHTML=apps.length?apps.map(a=>`
+    <div class="item">
+      <div class="item-title">${escapeHTML(titleMap[a.job_id] || "Your job")}</div>
+      <div class="item-meta">Student ID: ${escapeHTML(a.student_id)} · ${statusBadge(a.status)}</div>
+      <div class="form-actions" style="margin-top:10px">
+        ${a.status==="pending" ? `
+          <button class="btn small application-action" data-id="${escapeHTML(a.id)}" data-status="accepted" type="button">Accept</button>
+          <button class="btn danger small application-action" data-id="${escapeHTML(a.id)}" data-status="rejected" type="button">Decline</button>` : ""}
+      </div>
+    </div>`).join(""):`<div class="empty">No applications received yet.</div>`;
 
-    event.target.reset();
-    toast("Service submitted for approval.");
-    await loadServices();
-  }catch(error){
-    toast("Service submission failed: " + error.message);
-  }finally{
-    setBusy(button,false);
-  }
-});
+  document.querySelectorAll(".application-action").forEach(btn=>{
+    btn.addEventListener("click",()=>updateApplication(btn.dataset.id,btn.dataset.status));
+  });
+}
 
-/* CUSTOMER JOB SUBMISSION */
-$("jobForm").addEventListener("submit",async event => {
-  event.preventDefault();
-  if(currentRole !== "customer") return;
+async function updateApplication(id,status) {
+  const {error}=await db.from("job_applications").update({status}).eq("id",id);
+  if(error){showError(error,"Could not update application.");return;}
+  notify(status==="accepted"?"Application accepted.":"Application declined.","success");
+  await loadJobApplicants();
+}
 
-  const button = event.submitter;
-  setBusy(button,true,"Submitting...");
-
-  try{
-    const job = {
-      created_by:currentUser.id,
-      customer_id:currentUser.id,
-      title:$("jobTitle").value.trim(),
-      category:$("jobCategory").value,
-      budget:Number($("jobBudget").value),
-      location:$("jobLocation").value.trim() || null,
-      deadline:$("jobDeadline").value || null,
-      employment_type:$("jobType").value,
-      work_type:$("jobType").value,
-      description:$("jobDescription").value.trim(),
-      status:"pending"
-    };
-
-    const {error} = await db.from("jobs").insert(job);
-    if(error) throw error;
-
-    event.target.reset();
-    toast("Job submitted. It may require approval before publication.");
-    await loadJobs();
-  }catch(error){
-    toast("Job submission failed: " + error.message);
-  }finally{
-    setBusy(button,false);
-  }
-});
-
-/* BUSINESS DEAL SUBMISSION */
-$("dealForm").addEventListener("submit",async event => {
-  event.preventDefault();
-
-  if(currentRole !== "business" || !business){
-    toast("A linked business profile is required.");
+/* BUSINESS: DEALS */
+async function loadMyDeals() {
+  if(!businessRecord){
+    $("myDeals").innerHTML=`<div class="empty">No business profile is linked to this account yet. Contact Zep Swipe to complete business setup.</div>`;
     return;
   }
+  const {data,error}=await db.from("business_deals").select("*")
+    .eq("business_id",businessRecord.id).order("created_at",{ascending:false});
+  if(error){$("myDeals").innerHTML=`<div class="empty">${escapeHTML(error.message)}</div>`;return;}
+  $("statDeals").textContent=data.length;
+  $("myDeals").innerHTML=data.length?data.map(d=>`
+    <div class="item"><div class="item-title">${escapeHTML(d.title)}</div>
+    <div class="item-meta">${escapeHTML(d.offer || "")} · ${statusBadge(d.status)}</div>
+    ${d.image_url?`<p><a href="${escapeHTML(d.image_url)}" target="_blank" rel="noopener">View deal image</a></p>`:""}
+    <p class="smalltext">Expires: ${escapeHTML(formatDate(d.expires_at))} · Claims: ${escapeHTML(d.claims ?? 0)}</p></div>`).join(""):`<div class="empty">You have not submitted any deals yet.</div>`;
+}
 
-  const button = event.submitter;
-  const file = $("dealImage").files?.[0];
+$("dealForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(!businessRecord){notify("Your business profile is not linked to this account.","error");return;}
+  const form=e.currentTarget,fd=new FormData(form),file=fd.get("image");
+  if(!(file instanceof File)||!file.size){notify("A deal image is required.","error");return;}
+  if(!file.type.startsWith("image/")){notify("Please upload an image file.","error");return;}
+  if(file.size>5*1024*1024){notify("Please use an image smaller than 5MB.","error");return;}
 
-  if(!file){
-    toast("A deal image is compulsory.");
-    return;
-  }
+  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+  const path=`${currentUser.id}/${Date.now()}-${safeName}`;
+  const upload=await db.storage.from("business-deal-images").upload(path,file,{upsert:false});
+  if(upload.error){showError(upload.error,"Could not upload deal image. Check the business-deal-images storage bucket and its policies.");return;}
 
-  if(file.size > 5 * 1024 * 1024){
-    toast("Deal image must be smaller than 5MB.");
-    return;
-  }
-
-  setBusy(button,true,"Uploading image...");
-
-  try{
-    const ext = file.name.split(".").pop().toLowerCase();
-    const path = `${business.id}/${Date.now()}-${crypto.randomUUID()}.${ext}`;
-
-    await uploadFile(DEAL_IMAGE_BUCKET,file,path);
-    const imageUrl = publicFileUrl(DEAL_IMAGE_BUCKET,path);
-    const limit = $("dealLimit").value;
-
-    const {error} = await db.from("business_deals").insert({
-      business_id:business.id,
-      title:$("dealTitle").value.trim(),
-      offer:$("dealOffer").value.trim(),
-      category:$("dealCategory").value,
-      description:$("dealDescription").value.trim(),
-      image_url:imageUrl,
-      expires_at:$("dealExpiry").value || null,
-      redemption_limit:limit ? Number(limit) : null,
-      status:"pending"
-    });
-
-    if(error) throw error;
-
-    event.target.reset();
-    toast("Deal submitted for approval.");
-    await loadDeals();
-    await loadSubscription();
-  }catch(error){
-    toast("Deal submission failed: " + error.message);
-  }finally{
-    setBusy(button,false);
-  }
+  const {data:publicData}=db.storage.from("business-deal-images").getPublicUrl(path);
+  const payload={
+    business_id:businessRecord.id,
+    title:String(fd.get("title")).trim(),
+    category:String(fd.get("category")).trim(),
+    offer:String(fd.get("offer")).trim(),
+    description:String(fd.get("description")).trim(),
+    expires_at:fd.get("expires_at") || null,
+    redemption_limit:fd.get("redemption_limit")?Number(fd.get("redemption_limit")):null,
+    image_url:publicData.publicUrl,
+    status:"pending"
+  };
+  const {error}=await db.from("business_deals").insert(payload);
+  if(error){showError(error,"Image uploaded, but the deal could not be saved. Contact support before trying again.");return;}
+  form.reset();
+  notify("Your deal has been submitted for review.","success");
+  await loadMyDeals();
 });
 
-/* REFRESH BUTTONS */
-$("refreshWalletBtn").addEventListener("click",loadWallet);
-$("refreshNotificationsBtn").addEventListener("click",loadNotifications);
+async function loadBusinessSubscription() {
+  const box=$("businessSubscription");
+  if(!businessRecord){box.innerHTML=`<div class="empty">No business profile is linked to this account.</div>`;return;}
+  const {data,error}=await db.from("business_subscriptions").select("*")
+    .eq("business_id",businessRecord.id).maybeSingle();
+  if(error){box.innerHTML=`<div class="empty">Subscription information is unavailable: ${escapeHTML(error.message)}</div>`;return;}
+  if(!data){box.innerHTML=`<div class="empty">No subscription record found. Contact Zep Swipe to activate your Business Hub trial.</div>`;return;}
+  box.innerHTML=`
+    <div class="item"><div class="item-title">Subscription status</div>
+    ${statusBadge(data.status || "not active")}
+    <p class="item-meta">Trial start: ${escapeHTML(formatDate(data.trial_start_at))}</p>
+    <p class="item-meta">Trial end: ${escapeHTML(formatDate(data.trial_end_at))}</p>
+    <p class="smalltext">Subscription payments and recurring billing are managed securely through the billing system, not this page.</p></div>`;
+}
 
-/* SIGN OUT */
-$("signOutBtn").addEventListener("click",async() => {
-  const {error} = await db.auth.signOut();
+/* MOBILITY REWARD CLAIMS
+   This form uses the mobility_reward_claims table.
+   It intentionally inserts only the user's code and submitted status.
+   Verification and voucher issuance must be done by an authorised backend/admin.
+*/
+async function loadMobilityClaims() {
+  const box=$("mobilityClaims");
+  const {data,error}=await db.from("mobility_reward_claims")
+    .select("id,status,subscription_code,voucher_code,specialist_call_completed,subscription_verified,voucher_issued_at,created_at")
+    .eq("user_id",currentUser.id)
+    .order("created_at",{ascending:false});
 
   if(error){
-    toast(error.message);
+    box.innerHTML=`<div class="notice error">Mobility Reward claims could not be loaded. The mobility_reward_claims table and its access policies must exist in Supabase. Details: ${escapeHTML(error.message)}</div>`;
+    return;
+  }
+  if(!data?.length){
+    box.innerHTML=`<div class="empty">You have not submitted a subscription code yet.</div>`;
     return;
   }
 
-  window.location.href = "auth.html";
+  box.innerHTML=data.map(claim=>{
+    const status=claim.voucher_issued_at || claim.status==="issued" ? "Voucher issued" :
+      claim.subscription_verified || claim.status==="verified" ? "Verified — reward approved" :
+      claim.status==="rejected" ? "Rejected" :
+      claim.status==="submitted" || claim.status==="pending" ? "Code submitted — awaiting verification" :
+      claim.status || "Under review";
+    return `<div class="item">
+      <div class="item-title">Mobility Reward claim</div>
+      ${statusBadge(status)}
+      <p class="item-meta">Submitted: ${escapeHTML(formatDate(claim.created_at))}</p>
+      <p class="item-meta">Specialist call: ${claim.specialist_call_completed ? "Completed" : "Not confirmed"}</p>
+      <p class="item-meta">Subscription verification: ${claim.subscription_verified ? "Verified" : "Pending"}</p>
+      ${claim.voucher_issued_at ? `<p class="item-meta">Voucher issued: ${escapeHTML(formatDate(claim.voucher_issued_at))}</p>` : ""}
+      ${claim.voucher_code ? `<p class="item-meta">Voucher reference: ${escapeHTML(claim.voucher_code)}</p>` : ""}
+      <p class="smalltext">Subscription code: ${escapeHTML(maskCode(claim.subscription_code))}</p>
+    </div>`;
+  }).join("");
+}
+
+function maskCode(code) {
+  if(!code) return "Not provided";
+  const value=String(code);
+  return value.length<5 ? "••••" : "••••" + value.slice(-4);
+}
+
+$("mobilityForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const form=e.currentTarget;
+  const code=$("subscriptionCode").value.trim();
+  const specialist=$("specialistCompleted").value;
+  if(!code){notify("Enter your Cartrack subscription code.","error");return;}
+  if(!specialist){notify("Please confirm whether you completed the specialist call.","error");return;}
+
+  const btn=$("mobilitySubmitBtn");
+  btn.disabled=true;
+  btn.textContent="Submitting…";
+
+  const payload={
+    user_id:currentUser.id,
+    subscription_code:code,
+    status:"submitted",
+    specialist_call_completed:specialist==="yes"
+  };
+
+  const {error}=await db.from("mobility_reward_claims").insert(payload);
+  btn.disabled=false;
+  btn.textContent="Submit code for verification";
+
+  if(error){
+    showError(error,"Your code could not be submitted. Check that the mobility_reward_claims table and insert policy are configured.");
+    return;
+  }
+
+  form.reset();
+  notify("Your subscription code has been submitted for verification.","success");
+  await loadMobilityClaims();
 });
 
-/* AUTH SESSION CHANGES */
-db.auth.onAuthStateChange(event => {
-  if(event === "SIGNED_OUT"){
-    window.location.href = "auth.html";
+/* PROFILE */
+$("profileForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const payload={
+    full_name:$("profileName").value.trim(),
+    phone:$("profilePhone").value.trim(),
+    university:$("profileUniversity").value.trim(),
+    bio:$("profileBio").value.trim(),
+    updated_at:new Date().toISOString()
+  };
+  const {error}=await db.from("profiles").update(payload).eq("id",currentUser.id);
+  if(error){showError(error,"Could not update your profile.");return;}
+  profile={...profile,...payload};
+  $("welcomeName").textContent=profile.full_name || "there";
+  notify("Your profile has been updated.","success");
+});
+
+async function sendPasswordReset() {
+  if(!currentUser?.email){notify("No email address found for this account.","error");return;}
+  const {error}=await db.auth.resetPasswordForEmail(currentUser.email,{
+    redirectTo:window.location.origin + "/auth.html"
+  });
+  if(error){showError(error,"Could not send password reset email.");return;}
+  notify("Password reset email sent. Check your inbox.","success");
+}
+
+$("profileResetBtn").addEventListener("click",sendPasswordReset);
+$("resetPasswordBtn").addEventListener("click",async()=>{
+  const email=$("loginEmail").value.trim();
+  if(!email){notify("Enter your email address first.","error");return;}
+  const {error}=await db.auth.resetPasswordForEmail(email,{
+    redirectTo:window.location.origin + "/auth.html"
+  });
+  if(error){showError(error);return;}
+  notify("Password reset email sent.","success");
+});
+
+$("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const email=$("loginEmail").value.trim();
+  const password=$("loginPassword").value;
+  const {error}=await db.auth.signInWithPassword({email,password});
+  if(error){showError(error,"Sign in failed.");return;}
+  await start();
+});
+
+$("signOutBtn").addEventListener("click",async()=>{
+  const {error}=await db.auth.signOut();
+  if(error){showError(error,"Could not sign out.");return;}
+  currentUser=null;
+  profile=null;
+  showLogin();
+});
+
+async function start() {
+  try {
+    if(SUPABASE_ANON_KEY==="YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY"){
+      setLoading(true);
+      $("loading").innerHTML=`<div class="notice warning">Add your Supabase public anon/publishable key in the SUPABASE_ANON_KEY setting near the bottom of this file.</div>`;
+      return;
+    }
+    await loadAccount();
+  } catch(error) {
+    console.error(error);
+    setLoading(true);
+    $("loading").innerHTML=`<div class="notice error">Could not load your account: ${escapeHTML(error.message || "Unknown error")}</div><button class="btn secondary" onclick="location.reload()">Try again</button>`;
+  }
+}
+
+db.auth.onAuthStateChange((event,session)=>{
+  if(event==="SIGNED_OUT"){
+    currentUser=null;
+    showLogin();
   }
 });
 
-/* START */
-initialize();
+start();
 </script>
 </body>
 </html>
