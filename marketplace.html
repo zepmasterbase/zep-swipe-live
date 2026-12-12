@@ -1,459 +1,851 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#070707">
-<title>Zep Swipe | Student Marketplace</title>
-<meta name="description" content="Discover. Earn. Connect. Build. Zep Swipe is the student opportunity network.">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080909">
+  <meta name="description" content="Discover student services, local opportunities and business deals on Zep Swipe.">
+  <title>Discover | Zep Swipe</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-<style>
-:root{--bg:#070707;--card:#141414;--line:#292929;--white:#f8faf6;--muted:#a0a99b;--green:#b8ff3b}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif;overflow-x:hidden}
-button,input{font:inherit}
-button,a{-webkit-tap-highlight-color:transparent}
-button{cursor:pointer}
-a{color:inherit;text-decoration:none}
-.container{width:min(1440px,100%);margin:auto;padding:0 30px 100px}
-.topbar{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
-.logo{width:43px;height:43px;border-radius:50%;padding:3px;border:1px solid #b8ff3b88;overflow:hidden;background:#111}
-.logo img{width:100%;height:100%;object-fit:contain}
-.brand-name{font-weight:900;font-size:18px;letter-spacing:-.8px}
-.brand-name span{color:var(--green)}
-.desktop-nav{display:flex;gap:25px;align-items:center}
-.desktop-nav a{font-size:12px;font-weight:700;color:#c0c8bb}
-.desktop-nav a:hover{color:var(--green)}
-.header-actions{display:flex;align-items:center;gap:9px}
-.header-btn{padding:12px 17px;border:1px solid var(--line);border-radius:30px;background:transparent;color:white;font-size:11px;font-weight:800}
-.join-btn{background:var(--green);color:#080b05;border-color:var(--green)}
-.profile-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:white;display:grid;place-items:center}
-.mobile-menu{display:none}
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-/* CINEMATIC HERO */
-.hero{position:relative;isolation:isolate;overflow:hidden;min-height:620px;margin-top:24px;border-radius:27px;border:1px solid #b8ff3b55;display:flex;align-items:center;background:#10140e;box-shadow:0 25px 80px #0009}
-.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 43%;z-index:-2;animation:heroZoom 24s ease-in-out infinite alternate}
-.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(3,6,3,.86) 0%,rgba(3,6,3,.65) 35%,rgba(3,6,3,.17) 76%,rgba(3,6,3,.10) 100%),linear-gradient(0deg,rgba(3,6,3,.58),transparent 65%)}
-@keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.09)}}
-.hero-content{padding:clamp(25px,5vw,60px);max-width:760px}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border-radius:30px;border:1px solid #b8ff3b70;background:#10190cdd;color:var(--green);font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
-.hero h1{font-size:clamp(42px,6vw,76px);line-height:.99;letter-spacing:-3px;margin:24px 0 18px;font-weight:900;max-width:700px;text-shadow:0 3px 25px #0009}
-.hero h1 span{color:var(--green)}
-.hero p{max-width:490px;color:#f0f3ed;font-size:14px;line-height:1.8;text-shadow:0 2px 12px #000}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
-.btn{min-height:47px;padding:0 19px;border-radius:30px;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-size:12px;font-weight:800;border:1px solid transparent;transition:.2s}
-.btn:hover{transform:translateY(-2px)}
-.primary{background:var(--green);color:#071006}
-.secondary{background:#080b08d9;color:white;border-color:#ffffff70}
-.hero-note{font-size:10px;color:#e2e9dc;margin-top:18px;text-shadow:0 2px 10px #000}
+  <style>
+    :root {
+      --bg:#080909;
+      --surface:#111313;
+      --surface2:#171a19;
+      --line:rgba(255,255,255,.09);
+      --text:#f7f8f5;
+      --muted:#929892;
+      --lime:#b8ff3b;
+      --radius:20px;
+      --max:1440px;
+    }
 
-/* SEARCH AND SECTIONS */
-.search{height:55px;margin-top:24px;padding:0 17px;display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:30px;background:var(--card)}
-.search svg{color:var(--muted)}
-.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:white;font-size:13px}
-.search input::placeholder{color:#858c80}
-.search button{background:none;border:0;color:var(--muted)}
-.section{margin-top:38px;scroll-margin-top:90px}
-.section-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:16px}
-.section-head h2{font-size:19px;margin:0;letter-spacing:-.5px}
-.section-head p{font-size:11px;color:var(--muted);margin:6px 0 0}
-.categories{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
-.category{min-height:105px;padding:14px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#191d16,#10110f);color:white;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
-.category svg{color:var(--green);width:22px;height:22px}
-.category span{font-size:11px;font-weight:800}
-.category:hover,.category.active{border-color:var(--green);background:#182012}
-.path-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.path-card{position:relative;isolation:isolate;overflow:hidden;min-height:185px;padding:17px;border:1px solid #ffffff25;border-radius:18px;color:white;text-align:left;display:flex;flex-direction:column;align-items:flex-start;background-size:cover;background-position:center;transition:.2s}
-.path-card:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#050705f5,#05070555)}
-.path-card:hover{transform:translateY(-3px);border-color:var(--green)}
-.path-jobs{background-image:url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=700&q=85")}
-.path-skills{background-image:url("https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=700&q=85")}
-.path-services{background-image:url("https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=700&q=85")}
-.path-deals{background-image:url("https://images.unsplash.com/photo-1521335629791-ce4aec67dd47?auto=format&fit=crop&w=700&q=85")}
-.path-mobility{background-image:url("https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=700&q=85")}
-.path-connect{background-image:url("https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=700&q=85")}
-.path-build,.path-business{background-image:url("https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=700&q=85")}
-.path-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:var(--green);background:#080b08e8;border:1px solid #b8ff3b60}
-.path-card strong{font-size:12px;margin-top:13px}
-.path-card p{font-size:10px;color:#e0e7d9;line-height:1.5;margin:6px 0}
-.path-link{font-size:10px;color:var(--green);font-weight:800;margin-top:auto;padding-top:10px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
-.stat{padding:15px;border:1px solid var(--line);border-radius:16px;background:var(--card);display:flex;align-items:center;gap:11px}
-.stat-icon{width:38px;height:38px;flex:none;border-radius:11px;background:#b8ff3b12;color:var(--green);display:grid;place-items:center}
-.stat b{font-size:20px;display:block}
-.stat small{font-size:9px;color:var(--muted);display:block;margin-top:4px}
-.list-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
-.listing{padding:0;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:var(--card);color:white;text-align:left;display:flex;flex-direction:column;transition:.2s}
-.listing:hover{transform:translateY(-3px);border-color:#b8ff3b99}
-.listing-image{height:175px;position:relative;background:#20251d}
-.listing-image img{width:100%;height:100%;object-fit:cover}
-.listing-tag{position:absolute;left:11px;top:11px;padding:7px 10px;border-radius:30px;background:#080b08e8;border:1px solid #ffffff35;color:var(--green);font-size:9px;font-weight:800}
-.listing-content{padding:14px;display:flex;flex-direction:column;flex:1}
-.listing-content strong{font-size:13px;line-height:1.5}
-.listing-content p{font-size:10px;color:var(--muted);margin:7px 0}
-.listing-description{font-size:10px;line-height:1.5;color:#c2cabb}
-.listing-footer{margin-top:15px;display:flex;justify-content:space-between;align-items:center;color:var(--green);font-size:10px;font-weight:800}
-.arrow{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#080b05}
-.empty{grid-column:1/-1;padding:24px;text-align:center;border:1px dashed #ffffff25;border-radius:15px;color:var(--muted);font-size:11px}
-.promo{position:relative;isolation:isolate;overflow:hidden;min-height:240px;border-radius:22px;border:1px solid #b8ff3b50;display:flex;align-items:center;background:url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1500&q=85") center/cover}
-.promo:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#050805ed,#050805a8 70%,#05080530)}
-.promo-content{padding:30px;max-width:650px}
-.promo h2{font-size:28px;letter-spacing:-1px;margin:16px 0 9px}
-.promo p{font-size:12px;line-height:1.7;color:#d0d8ca}
-.footer{margin-top:50px;padding:24px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:10px}
-.footer strong{color:white}
-.bottom-nav{display:none}
-.toast{position:fixed;top:15px;left:50%;transform:translate(-50%,-150%);z-index:100;background:#151a12;border:1px solid #b8ff3b70;border-radius:12px;padding:12px 17px;font-size:12px;transition:.2s}
-.toast.show{transform:translate(-50%,0)}
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+      font-family:Inter,system-ui,sans-serif;
+      -webkit-font-smoothing:antialiased;
+    }
+    button,input { font:inherit; }
+    button,a { -webkit-tap-highlight-color:transparent; }
+    a { color:inherit;text-decoration:none; }
+    button { cursor:pointer; }
+    img { display:block;max-width:100%; }
+    .shell { width:min(var(--max),100% - 56px);margin:auto; }
 
-@media(max-width:1000px){.desktop-nav{gap:13px}.categories{grid-template-columns:repeat(3,1fr)}.path-grid{grid-template-columns:repeat(2,1fr)}.list-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:700px){
-.container{padding:0 14px 100px}
-.topbar{height:65px}
-.desktop-nav{display:none}
-.mobile-menu{display:grid}
-.login-btn{display:none}
-.logo{width:36px;height:36px}
-.brand-name{font-size:15px}
-.hero{min-height:540px;margin-top:15px;border-radius:20px}
-.hero-bg{object-position:60% center}
-.hero:after{background:linear-gradient(90deg,rgba(3,6,3,.78),rgba(3,6,3,.30)),linear-gradient(0deg,rgba(3,6,3,.68),transparent 80%)}
-.hero-content{padding:22px}
-.hero h1{font-size:45px;letter-spacing:-2px}
-.hero p{font-size:12px}
-.btn{padding:0 14px;font-size:11px}
-.section{margin-top:27px}
-.section-head h2{font-size:17px}
-.categories{display:flex;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory}
-.categories::-webkit-scrollbar{display:none}
-.category{min-width:105px;scroll-snap-align:start}
-.path-card{min-height:160px;padding:13px}
-.path-card strong{font-size:11px}
-.path-card p{font-size:9px}
-.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.stat{padding:11px;gap:8px}
-.stat b{font-size:18px}
-.list-grid{display:flex;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;padding-bottom:12px}
-.list-grid::-webkit-scrollbar{display:none}
-.listing{min-width:270px;max-width:85vw;scroll-snap-align:start}
-.listing-image{height:160px}
-.promo-content{padding:22px}
-.promo h2{font-size:23px}
-.bottom-nav{position:fixed;z-index:50;bottom:10px;left:50%;transform:translateX(-50%);width:calc(100% - 20px);display:grid;grid-template-columns:repeat(5,1fr);padding:8px;border:1px solid #ffffff25;border-radius:28px;background:#080b08ed;backdrop-filter:blur(20px);box-shadow:0 15px 45px #000b}
-.nav-item{background:none;border:0;color:#a0aa9a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:9px;font-weight:700}
-.nav-item svg{width:19px;height:19px}
-.nav-item.active{color:var(--green)}
-.nav-middle{width:42px;height:42px;border-radius:50%;margin-top:-22px;background:var(--green);color:#080b05;border:4px solid #080b08;display:grid;place-items:center}
-}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+    /* Navigation */
+    .topbar {
+      position:sticky;top:0;z-index:50;
+      background:rgba(8,9,9,.88);
+      backdrop-filter:blur(20px);
+      border-bottom:1px solid var(--line);
+    }
+    .nav {
+      height:76px;display:flex;align-items:center;
+      justify-content:space-between;gap:24px;
+    }
+    .brand { display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-1px;font-size:21px; }
+    .brand-mark {
+      width:34px;height:34px;border-radius:11px;background:var(--lime);
+      color:#080909;display:grid;place-items:center;font-weight:900;font-size:18px;
+    }
+    .nav-links { display:flex;align-items:center;gap:28px;color:#c2c7c1;font-size:13px;font-weight:600; }
+    .nav-links a:hover,.nav-links a.active { color:var(--lime); }
+    .nav-actions { display:flex;align-items:center;gap:12px; }
+    .location {
+      border:1px solid var(--line);border-radius:30px;padding:10px 14px;
+      color:#d9ddd7;font-size:12px;background:var(--surface);
+      display:flex;gap:8px;align-items:center;
+    }
+    .location i { color:var(--lime); }
+    .account-btn {
+      background:var(--lime);color:#080909;border:0;border-radius:30px;
+      padding:12px 19px;font-size:12px;font-weight:800;
+    }
+    .mobile-menu { display:none;background:none;border:0;color:white;font-size:21px; }
+
+    /* Hero */
+    .hero-wrap { padding:28px 0 0; }
+    .hero {
+      min-height:460px;border-radius:28px;overflow:hidden;position:relative;
+      display:flex;align-items:flex-end;
+      background:
+        linear-gradient(90deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.58) 48%,rgba(0,0,0,.08) 100%),
+        linear-gradient(0deg,rgba(0,0,0,.48),transparent 55%),
+        url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=2000&q=85") center 42%/cover;
+    }
+    .hero-content { padding:clamp(28px,6vw,76px);max-width:760px;position:relative;z-index:2; }
+    .eyebrow {
+      display:inline-flex;align-items:center;gap:9px;color:var(--lime);
+      font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;
+      margin-bottom:22px;
+    }
+    .eyebrow:before { content:"";width:22px;height:2px;background:var(--lime); }
+    .hero h1 {
+      margin:0;font-size:clamp(42px,6.5vw,82px);line-height:.98;
+      letter-spacing:-5px;font-weight:900;max-width:720px;
+    }
+    .hero h1 span { color:var(--lime); }
+    .hero p { color:#d2d5d0;max-width:470px;line-height:1.7;font-size:15px;margin:22px 0 28px; }
+    .hero-actions { display:flex;gap:12px;flex-wrap:wrap; }
+    .btn-primary,.btn-ghost {
+      border-radius:30px;padding:15px 22px;font-size:12px;font-weight:800;
+      display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    }
+    .btn-primary { background:var(--lime);color:#080909;border:1px solid var(--lime); }
+    .btn-ghost { background:rgba(255,255,255,.09);color:white;border:1px solid rgba(255,255,255,.2); }
+    .btn-primary:hover { background:#d0ff7c; }
+    .btn-ghost:hover { background:rgba(255,255,255,.16); }
+
+    /* Search */
+    .search-area { margin:26px 0 34px; }
+    .searchbox {
+      display:flex;align-items:center;gap:14px;padding:8px 9px 8px 20px;
+      background:#fff;color:#161816;border-radius:16px;max-width:850px;
+      box-shadow:0 14px 40px rgba(0,0,0,.2);
+    }
+    .searchbox i { color:#737a72; }
+    .searchbox input {
+      border:0;outline:0;flex:1;min-width:0;background:transparent;
+      color:#161816;font-size:14px;padding:12px 0;
+    }
+    .searchbox button {
+      border:0;background:#101311;color:var(--lime);border-radius:11px;
+      padding:14px 20px;font-weight:800;font-size:12px;
+    }
+
+    /* Categories */
+    .section { padding:30px 0; }
+    .section-head { display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:20px; }
+    .section-kicker { color:var(--lime);font-size:10px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;margin-bottom:8px; }
+    .section h2 { font-size:clamp(22px,3vw,30px);letter-spacing:-1.2px;margin:0;font-weight:800; }
+    .section-sub { color:var(--muted);font-size:12px;margin-top:8px; }
+    .text-link { color:var(--lime);font-size:12px;font-weight:700;white-space:nowrap; }
+    .category-grid { display:grid;grid-template-columns:repeat(6,1fr);gap:12px; }
+    .category {
+      position:relative;overflow:hidden;border:1px solid var(--line);
+      border-radius:17px;min-height:150px;padding:17px;
+      display:flex;flex-direction:column;justify-content:space-between;
+      background:var(--surface);transition:.25s;
+      text-align:left;color:white;
+    }
+    .category:hover { transform:translateY(-4px);border-color:rgba(184,255,59,.55); }
+    .category i { font-size:23px;color:var(--lime); }
+    .category strong { font-size:13px;line-height:1.3; }
+    .category small { color:var(--muted);font-size:10px;margin-top:5px; }
+
+    /* Filters and listing cards */
+    .filters { display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 22px; }
+    .filter {
+      border:1px solid var(--line);background:var(--surface);color:#c5cac3;
+      border-radius:30px;padding:10px 16px;font-size:11px;font-weight:700;
+    }
+    .filter.active { background:var(--lime);border-color:var(--lime);color:#080909; }
+    .cards {
+      display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;
+    }
+    .listing {
+      min-width:0;background:var(--surface);border:1px solid var(--line);
+      border-radius:19px;overflow:hidden;transition:.25s;
+    }
+    .listing:hover { transform:translateY(-4px);border-color:rgba(184,255,59,.4); }
+    .listing-image { height:205px;position:relative;background:#202421;overflow:hidden; }
+    .listing-image img { width:100%;height:100%;object-fit:cover;transition:transform .5s; }
+    .listing:hover .listing-image img { transform:scale(1.045); }
+    .listing-tag {
+      position:absolute;top:13px;left:13px;background:rgba(8,9,9,.82);
+      border:1px solid rgba(255,255,255,.12);border-radius:30px;
+      padding:7px 10px;font-size:9px;font-weight:800;letter-spacing:.5px;
+      text-transform:uppercase;
+    }
+    .listing-body { padding:17px; }
+    .listing-meta { display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:10px;margin-bottom:10px; }
+    .listing h3 { margin:0 0 8px;font-size:16px;letter-spacing:-.4px; }
+    .listing-description { color:#a9afa8;font-size:11px;line-height:1.6;min-height:36px; }
+    .listing-bottom { display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:17px; }
+    .price { font-size:14px;font-weight:800; }
+    .price small { display:block;color:var(--muted);font-size:9px;font-weight:500;margin-top:4px; }
+    .open-listing {
+      background:var(--lime);border:0;color:#080909;border-radius:30px;
+      padding:10px 14px;font-size:10px;font-weight:800;
+    }
+    .empty-state {
+      grid-column:1/-1;text-align:center;padding:45px 20px;
+      border:1px dashed rgba(255,255,255,.15);border-radius:18px;color:var(--muted);
+    }
+    .empty-state i { color:var(--lime);font-size:25px;margin-bottom:12px; }
+    .empty-state strong { display:block;color:white;margin-bottom:7px; }
+
+    /* Feature strip */
+    .feature-strip {
+      margin:40px 0 20px;padding:32px;border:1px solid var(--line);
+      border-radius:22px;background:linear-gradient(110deg,#171d13,#111313 65%);
+      display:flex;align-items:center;justify-content:space-between;gap:24px;
+    }
+    .feature-strip h2 { font-size:clamp(22px,3vw,32px);letter-spacing:-1px;margin:0 0 9px; }
+    .feature-strip p { color:#aeb5aa;font-size:12px;line-height:1.7;margin:0;max-width:520px; }
+    .feature-icon {
+      flex:0 0 76px;width:76px;height:76px;border-radius:22px;
+      display:grid;place-items:center;background:var(--lime);color:#080909;font-size:29px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display:none;position:fixed;inset:0;z-index:100;
+      background:rgba(0,0,0,.78);backdrop-filter:blur(8px);
+      align-items:center;justify-content:center;padding:18px;
+    }
+    .modal-backdrop.show { display:flex; }
+    .modal {
+      width:min(560px,100%);max-height:90vh;overflow:auto;
+      background:#121514;border:1px solid var(--line);border-radius:22px;
+      position:relative;
+    }
+    .modal img { width:100%;height:250px;object-fit:cover; }
+    .modal-content { padding:24px; }
+    .modal-content h2 { margin:8px 0;font-size:24px;letter-spacing:-1px; }
+    .modal-content p { color:#b1b7b0;font-size:13px;line-height:1.7;white-space:pre-wrap; }
+    .modal-close {
+      position:absolute;right:14px;top:14px;width:36px;height:36px;
+      border:0;border-radius:50%;background:rgba(0,0,0,.7);color:white;font-size:16px;
+    }
+    .modal-actions { display:flex;gap:10px;flex-wrap:wrap;margin-top:20px; }
+    .modal-actions a { flex:1; }
+
+    /* Footer */
+    footer { margin-top:65px;border-top:1px solid var(--line);padding:38px 0 100px; }
+    .footer-inner { display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap; }
+    .footer-copy { color:var(--muted);font-size:11px;line-height:1.8;margin-top:12px;max-width:360px; }
+    .footer-links { display:flex;gap:22px;flex-wrap:wrap;color:#c3c8c1;font-size:11px; }
+    .footer-links a:hover { color:var(--lime); }
+
+    .bottom-nav { display:none; }
+    .toast {
+      position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);
+      background:#f5f7f2;color:#111;padding:12px 18px;border-radius:30px;
+      font-size:12px;font-weight:700;opacity:0;pointer-events:none;
+      transition:.25s;z-index:150;box-shadow:0 8px 30px #0008;
+    }
+    .toast.show { opacity:1;transform:translate(-50%,0); }
+
+    @media(max-width:1000px) {
+      .category-grid { grid-template-columns:repeat(3,1fr); }
+      .cards { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .nav-links { gap:16px; }
+    }
+    @media(max-width:700px) {
+      .shell { width:min(100% - 30px,var(--max)); }
+      .nav { height:62px; }
+      .nav-links,.location { display:none; }
+      .mobile-menu { display:block; }
+      .brand { font-size:19px; }
+      .account-btn { padding:10px 14px; }
+      .hero-wrap { padding-top:14px; }
+      .hero { min-height:480px;border-radius:21px;background-position:58% center; }
+      .hero-content { padding:27px 23px; }
+      .hero h1 { letter-spacing:-3px;font-size:51px; }
+      .hero p { font-size:13px; }
+      .search-area { margin:17px 0 22px; }
+      .searchbox { border-radius:13px;padding-left:14px;gap:9px; }
+      .searchbox input { font-size:12px; }
+      .searchbox button { padding:13px 14px; }
+      .section { padding:24px 0; }
+      .category-grid { grid-template-columns:repeat(2,1fr);gap:9px; }
+      .category { min-height:125px;padding:14px; }
+      .cards { grid-template-columns:1fr;gap:13px; }
+      .listing { display:grid;grid-template-columns:120px 1fr;min-height:150px; }
+      .listing-image { height:100%;min-height:150px; }
+      .listing-body { padding:13px; }
+      .listing h3 { font-size:14px; }
+      .listing-description { font-size:10px;min-height:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden; }
+      .listing-bottom { margin-top:12px; }
+      .price { font-size:12px; }
+      .open-listing { padding:9px 11px;font-size:9px; }
+      .feature-strip { padding:22px; }
+      .feature-icon { flex-basis:56px;width:56px;height:56px;font-size:22px; }
+      footer { padding-bottom:105px; }
+      .bottom-nav {
+        display:flex;position:fixed;bottom:0;left:0;right:0;z-index:60;
+        height:70px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));
+        background:rgba(10,12,11,.96);backdrop-filter:blur(20px);
+        border-top:1px solid var(--line);justify-content:space-around;
+      }
+      .bottom-nav a { display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:55px;color:#858c84;font-size:9px;font-weight:600; }
+      .bottom-nav a i { font-size:17px; }
+      .bottom-nav a.active { color:var(--lime); }
+      .modal img { height:190px; }
+    }
+    @media(max-width:380px) {
+      .hero h1 { font-size:43px; }
+      .listing { grid-template-columns:105px 1fr; }
+      .listing-image { min-height:160px; }
+    }
+  </style>
 </head>
 
 <body>
-<main class="container">
-<header class="topbar">
-<a class="brand" href="marketplace.html">
-<span class="logo"><img src="https://payhip.com/cdn-cgi/image/format=auto,width=1500/https://pe56d.s3.amazonaws.com/o_1jrl9bj473pej4dqgtbqh12315.png" alt="Zep Swipe logo"></span>
-<span class="brand-name"><span>ZEP</span> SWIPE</span>
-</a>
-<nav class="desktop-nav">
-<a href="#discover">Discover</a><a href="#services">Services</a><a href="#deals">Student deals</a><a href="#jobs">Jobs & gigs</a><a href="opportunity.html">Opportunities</a>
-</nav>
-<div class="header-actions">
-<a class="header-btn" id="loginBtn" href="auth.html?redirect=customer.html">Log in</a>
-<a class="header-btn join-btn" id="joinBtn" href="auth.html?redirect=customer.html">Join Zep Swipe</a>
-<button class="profile-btn" id="profileBtn" aria-label="Profile"><i data-lucide="user-round"></i></button>
-<button class="profile-btn mobile-menu" id="mobileMenu" aria-label="Menu"><i data-lucide="menu"></i></button>
-</div>
-</header>
+  <header class="topbar">
+    <div class="shell nav">
+      <a class="brand" href="marketplace.html" aria-label="Zep Swipe home">
+        <span class="brand-mark">Z</span>
+        <span>ZEP<span style="color:var(--lime)">SWIPE</span></span>
+      </a>
 
-<section class="hero" id="discover">
-<img class="hero-bg" src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=2400&q=95" alt="University students on campus">
-<div class="hero-content">
-<div class="eyebrow"><span class="dot"></span> The student opportunity network</div>
-<h1>Your next opportunity <span>starts here.</span></h1>
-<p>Discover opportunities, learn valuable skills, earn through your abilities, unlock student deals and build your future with Zep Swipe.</p>
-<div class="actions">
-<a class="btn primary" href="#pathways">Explore Zep Swipe <i data-lucide="arrow-up-right"></i></a>
-<a class="btn secondary" href="auth.html?redirect=customer.html">Create free account <i data-lucide="user-plus"></i></a>
-</div>
-<div class="hero-note">One platform. More opportunities. A stronger student economy.</div>
-</div>
-</section>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="marketplace.html" class="active">Discover</a>
+        <a href="#services">Services</a>
+        <a href="#jobs">Jobs & Gigs</a>
+        <a href="#deals">Deals</a>
+        <a href="mobility.html">Mobility</a>
+      </nav>
 
-<div class="search">
-<i data-lucide="search"></i>
-<input id="searchInput" type="search" placeholder="Search jobs, services, deals and businesses..." aria-label="Search marketplace">
-<button id="clearSearch" aria-label="Clear search"><i data-lucide="x"></i></button>
-</div>
+      <div class="nav-actions">
+        <div class="location"><i class="fa-solid fa-location-dot"></i><span>Discover nearby</span></div>
+        <a href="account.html" class="account-btn">My account <i class="fa-solid fa-arrow-right"></i></a>
+        <button class="mobile-menu" id="menuButton" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
 
-<section class="section">
-<div class="section-head"><div><h2>Explore the marketplace</h2><p>Find what you need. Discover what is possible.</p></div></div>
-<div class="categories">
-<button class="category active" data-target="services"><i data-lucide="sparkles"></i><span>Services</span></button>
-<button class="category" data-target="deals"><i data-lucide="ticket-percent"></i><span>Student deals</span></button>
-<button class="category" data-target="jobs"><i data-lucide="briefcase-business"></i><span>Quick jobs</span></button>
-<button class="category" data-target="businesses"><i data-lucide="store"></i><span>Businesses</span></button>
-<button class="category" data-target="pathways"><i data-lucide="graduation-cap"></i><span>Student life</span></button>
-<button class="category" data-target="opportunities"><i data-lucide="rocket"></i><span>Opportunities</span></button>
-</div>
-</section>
+  <main>
+    <div class="shell hero-wrap">
+      <section class="hero">
+        <div class="hero-content">
+          <div class="eyebrow">Your world. More opportunities.</div>
+          <h1>Discover more.<br><span>Do more.</span></h1>
+          <p>Find talented student providers, discover local businesses, explore deals and connect with opportunities around you.</p>
+          <div class="hero-actions">
+            <a href="#discover" class="btn-primary">Explore marketplace <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="account.html" class="btn-ghost">Join Zep Swipe</a>
+          </div>
+        </div>
+      </section>
 
-<section class="section" id="pathways">
-<div class="section-head"><div><h2>What would you like to do?</h2><p>Your journey starts with one choice.</p></div></div>
-<div class="path-grid">
-<button class="path-card path-jobs" data-action="jobs"><span class="path-icon"><i data-lucide="briefcase-business"></i></span><strong>Find work</strong><p>Discover jobs, gigs and internships.</p><span class="path-link">Explore jobs →</span></button>
-<button class="path-card path-skills" data-action="offer"><span class="path-icon"><i data-lucide="laptop"></i></span><strong>Earn through skills</strong><p>Turn your abilities into opportunities.</p><span class="path-link">Start earning →</span></button>
-<button class="path-card path-services" data-action="services"><span class="path-icon"><i data-lucide="wrench"></i></span><strong>Find a service</strong><p>Discover student talent and providers.</p><span class="path-link">Find services →</span></button>
-<button class="path-card path-deals" data-action="deals"><span class="path-icon"><i data-lucide="ticket-percent"></i></span><strong>Unlock student deals</strong><p>Discover offers from businesses.</p><span class="path-link">Explore deals →</span></button>
-<button class="path-card path-mobility" data-action="mobility"><span class="path-icon"><i data-lucide="car-front"></i></span><strong>Mobility opportunities</strong><p>Explore mobility services and offers.</p><span class="path-link">Explore mobility →</span></button>
-<button class="path-card path-connect" data-action="connect"><span class="path-icon"><i data-lucide="users"></i></span><strong>Connect with others</strong><p>Discover student communities.</p><span class="path-link">Connect →</span></button>
-<button class="path-card path-build" data-action="build"><span class="path-icon"><i data-lucide="rocket"></i></span><strong>Build an idea</strong><p>Develop your business and startup ideas.</p><span class="path-link">Start building →</span></button>
-<button class="path-card path-business" data-action="business"><span class="path-icon"><i data-lucide="building-2"></i></span><strong>I'm a business</strong><p>Reach students and promote your offers.</p><span class="path-link">Partner with us →</span></button>
-</div>
-</section>
+      <div class="search-area" id="discover">
+        <label class="searchbox">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input id="searchInput" type="search" placeholder="Search services, jobs, deals..." autocomplete="off">
+          <button type="button" id="searchButton">Search</button>
+        </label>
+      </div>
+    </div>
 
-<section class="section">
-<div class="section-head"><div><h2>Inside the student economy</h2><p>Discover what's active on Zep Swipe.</p></div></div>
-<div class="stats">
-<div class="stat"><span class="stat-icon"><i data-lucide="briefcase-business"></i></span><div><b id="jobsCount">0</b><small>Active jobs</small></div></div>
-<div class="stat"><span class="stat-icon"><i data-lucide="sparkles"></i></span><div><b id="servicesCount">0</b><small>Services</small></div></div>
-<div class="stat"><span class="stat-icon"><i data-lucide="ticket-percent"></i></span><div><b id="dealsCount">0</b><small>Student deals</small></div></div>
-<div class="stat"><span class="stat-icon"><i data-lucide="store"></i></span><div><b id="businessesCount">0</b><small>Businesses</small></div></div>
-</div>
-</section>
+    <section class="shell section">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Explore Zep</div>
+          <h2>What are you looking for?</h2>
+          <div class="section-sub">One marketplace. More ways to discover.</div>
+        </div>
+      </div>
 
-<section class="section" id="services">
-<div class="section-head"><div><h2>Student services</h2><p>Discover skills and services from the community.</p></div></div>
-<div class="list-grid" id="servicesGrid"></div>
-</section>
+      <div class="category-grid">
+        <button class="category" data-category="Design">
+          <i class="fa-solid fa-pen-ruler"></i>
+          <span><strong>Design & Creative</strong><small>Creative talent and services</small></span>
+        </button>
+        <button class="category" data-category="Technology">
+          <i class="fa-solid fa-laptop-code"></i>
+          <span><strong>Technology</strong><small>Digital and tech support</small></span>
+        </button>
+        <button class="category" data-category="Education">
+          <i class="fa-solid fa-graduation-cap"></i>
+          <span><strong>Tutoring & Education</strong><small>Learn and grow</small></span>
+        </button>
+        <button class="category" data-category="Lifestyle">
+          <i class="fa-solid fa-camera"></i>
+          <span><strong>Lifestyle & Events</strong><small>Photography and more</small></span>
+        </button>
+        <button class="category" data-category="Cleaning">
+          <i class="fa-solid fa-spray-can-sparkles"></i>
+          <span><strong>Home & Cleaning</strong><small>Everyday services</small></span>
+        </button>
+        <button class="category" data-category="All">
+          <i class="fa-solid fa-grid-2"></i>
+          <span><strong>Explore everything</strong><small>See all listings</small></span>
+        </button>
+      </div>
+    </section>
 
-<section class="section" id="deals">
-<div class="section-head"><div><h2>Student deals</h2><p>Offers from businesses in the Zep Swipe network.</p></div></div>
-<div class="list-grid" id="dealsGrid"></div>
-</section>
+    <section class="shell section" id="services">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Discover talent</div>
+          <h2>Student services</h2>
+          <div class="section-sub">Find skills, services and talent from student providers.</div>
+        </div>
+        <a class="text-link" href="account.html">Become a provider <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="filters" id="serviceFilters">
+        <button class="filter active" data-filter="All">All services</button>
+        <button class="filter" data-filter="Design">Design</button>
+        <button class="filter" data-filter="Technology">Technology</button>
+        <button class="filter" data-filter="Education">Education</button>
+        <button class="filter" data-filter="Lifestyle">Lifestyle</button>
+        <button class="filter" data-filter="Cleaning">Cleaning</button>
+      </div>
+      <div class="cards" id="serviceCards">
+        <div class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i><strong>Discovering services</strong>Loading approved student services...</div>
+      </div>
+    </section>
 
-<section class="section" id="jobs">
-<div class="section-head"><div><h2>Jobs & gigs</h2><p>Find flexible work and new opportunities.</p></div></div>
-<div class="list-grid" id="jobsGrid"></div>
-</section>
+    <section class="shell section" id="jobs">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Make your next move</div>
+          <h2>Jobs & gigs</h2>
+          <div class="section-sub">Explore active opportunities and take your next step.</div>
+        </div>
+        <a class="text-link" href="account.html">Post or apply <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="cards" id="jobCards">
+        <div class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i><strong>Finding opportunities</strong>Loading active jobs and gigs...</div>
+      </div>
+    </section>
 
-<section class="section" id="businesses">
-<div class="section-head"><div><h2>Discover businesses</h2><p>Meet businesses creating opportunities for students.</p></div></div>
-<div class="list-grid" id="businessesGrid"></div>
-</section>
+    <section class="shell section" id="deals">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Worth discovering</div>
+          <h2>Business deals</h2>
+          <div class="section-sub">Discover offers from participating businesses.</div>
+        </div>
+        <a class="text-link" href="account.html">Business Hub <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="cards" id="dealCards">
+        <div class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i><strong>Discovering deals</strong>Loading participating business offers...</div>
+      </div>
+    </section>
 
-<section class="section" id="opportunities">
-<div class="promo"><div class="promo-content">
-<div class="eyebrow"><span class="dot"></span> Your future starts now</div>
-<h2>More than a marketplace. A world of opportunity.</h2>
-<p>Discover internships, scholarships, graduate programmes and opportunities that help you move forward.</p>
-<a href="opportunity.html" class="btn primary">Explore Opportunity Hub <i data-lucide="arrow-up-right"></i></a>
-</div></div>
-</section>
+    <section class="shell">
+      <div class="feature-strip">
+        <div>
+          <div class="section-kicker">Opportunity moves</div>
+          <h2>Your skills. Your business. Your next move.</h2>
+          <p>Join a marketplace connecting students, customers and businesses. Create your account to list a service, find work or grow your business.</p>
+          <div style="margin-top:20px"><a href="account.html" class="btn-primary">Get started <i class="fa-solid fa-arrow-right"></i></a></div>
+        </div>
+        <div class="feature-icon"><i class="fa-solid fa-arrow-trend-up"></i></div>
+      </div>
+    </section>
+  </main>
 
-<footer class="footer"><div><strong>ZEP SWIPE</strong> · Discover. Earn. Connect. Build.</div><div>Built for the student economy.</div></footer>
-</main>
+  <footer>
+    <div class="shell footer-inner">
+      <div>
+        <a class="brand" href="marketplace.html"><span class="brand-mark">Z</span><span>ZEP<span style="color:var(--lime)">SWIPE</span></span></a>
+        <div class="footer-copy">DISCOVER. EARN. CONNECT. BUILD.<br>Connecting students, customers and businesses through opportunity.</div>
+      </div>
+      <div class="footer-links">
+        <a href="marketplace.html">Discover</a>
+        <a href="mobility.html">Mobility</a>
+        <a href="account.html">My account</a>
+        <a href="mailto:hello@zepswipe.com">Contact</a>
+        <a href="https://www.zepswipe.com">Zep Swipe</a>
+      </div>
+    </div>
+  </footer>
 
-<nav class="bottom-nav" aria-label="Mobile navigation">
-<button class="nav-item active" data-scroll="discover"><i data-lucide="house"></i><span>Home</span></button>
-<button class="nav-item" data-scroll="deals"><i data-lucide="ticket-percent"></i><span>Deals</span></button>
-<button class="nav-item" id="exploreNav"><span class="nav-middle"><i data-lucide="plus"></i></span><span>Explore</span></button>
-<button class="nav-item" id="messagesNav"><i data-lucide="message-square"></i><span>Messages</span></button>
-<button class="nav-item" id="accountNav"><i data-lucide="user-round"></i><span>Account</span></button>
-</nav>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <nav class="bottom-nav" aria-label="Mobile navigation">
+    <a class="active" href="marketplace.html"><i class="fa-solid fa-compass"></i>Discover</a>
+    <a href="#services"><i class="fa-solid fa-wand-magic-sparkles"></i>Services</a>
+    <a href="#jobs"><i class="fa-solid fa-briefcase"></i>Jobs</a>
+    <a href="mobility.html"><i class="fa-solid fa-car"></i>Mobility</a>
+    <a href="account.html"><i class="fa-solid fa-user"></i>Account</a>
+  </nav>
 
-<script>
-"use strict";
+  <div class="modal-backdrop" id="listingModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <button class="modal-close" id="modalClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      <img id="modalImage" src="" alt="">
+      <div class="modal-content">
+        <div class="section-kicker" id="modalType">Zep Swipe listing</div>
+        <h2 id="modalTitle">Listing title</h2>
+        <div class="price" id="modalPrice"></div>
+        <p id="modalDescription"></p>
+        <div class="modal-actions">
+          <a href="account.html" class="btn-primary" id="modalAction">Sign in to continue <i class="fa-solid fa-arrow-right"></i></a>
+          <button class="btn-ghost" id="modalDismiss" type="button">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
-/* Replace this value with your PUBLIC Supabase anon/publishable key.
-   Keep the key matched to the project URL below. */
-const SUPABASE_URL="https://qhwjtdsbkjfdgwevemiv.supabase.co";
-const SUPABASE_ANON_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFod2p0ZHNia2pmZGd3ZXZlbWl2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg1MTM2ODQsImV4cCI6MjEwNDA4OTY4NH0.BauF1Ef7dDUu3JRFSwl4WX3-8AYnIAcEC0nk58ryJTo";
+  <div class="toast" id="toast"></div>
 
-const db=window.supabase && SUPABASE_ANON_KEY!=="PASTE_YOUR_SUPABASE_ANON_KEY_HERE"
- ? window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY)
- : null;
+  <script>
+    (() => {
+      "use strict";
 
-const $=id=>document.getElementById(id);
-let currentUser=null,currentProfile={},searchTerm="",busy=false;
-const records={services:[],deals:[],jobs:[],businesses:[]};
-const queryErrors={};
+      // Use the same public anon/publishable key as auth.html.
+      // Never place a Supabase service-role key in browser code.
+      const SUPABASE_URL = "https://qhwjtdsbkjfdgwevemiv.supabase.co";
+      const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
 
-const fallback={
- services:"https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=700&q=80",
- deals:"https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=700&q=80",
- jobs:"https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=700&q=80",
- businesses:"https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=700&q=80"
-};
+      const FALLBACK_IMAGE = "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=80";
 
-function refreshIcons(){window.lucide?.createIcons()}
-function safe(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function go(url){window.location.href=url}
-function scroll(id){$(id)?.scrollIntoView({behavior:"smooth",block:"start"})}
-function showToast(message){const el=$("toast");el.textContent=message;el.classList.add("show");clearTimeout(window.zepToastTimer);window.zepToastTimer=setTimeout(()=>el.classList.remove("show"),2800)}
+      const state = {
+        services: [],
+        jobs: [],
+        deals: [],
+        serviceFilter: "All",
+        search: "",
+        supabase: null
+      };
 
-function dashboard(){
- const role=currentProfile.role||currentUser?.user_metadata?.role;
- if(role==="provider")return "provider.html";
- if(role==="business")return "business-deals.html";
- return "customer.html";
-}
-function openAccount(destination="customer.html"){
- if(currentUser)go(dashboard());
- else go("auth.html?redirect="+encodeURIComponent(destination));
-}
+      const $ = (id) => document.getElementById(id);
 
-async function loadSession(){
- if(!db)return;
- try{
-  const {data,error}=await db.auth.getSession();
-  if(error)throw error;
-  currentUser=data.session?.user||null;
-  if(!currentUser)return;
-  const result=await db.from("profiles").select("*").eq("id",currentUser.id).maybeSingle();
-  if(!result.error)currentProfile=result.data||{};
-  $("loginBtn").textContent="My account";
-  $("loginBtn").href=dashboard();
-  $("joinBtn").textContent="Dashboard";
-  $("joinBtn").href=dashboard();
- }catch(error){console.warn("Session lookup failed:",error)}
-}
+      function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, char => ({
+          "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#039;"
+        })[char]);
+      }
 
-function cardInfo(item,type){
- let title,subtitle,description,route,tag;
- if(type==="services"){
-  title=item.title||item.name||"Student service";
-  subtitle=[item.category,item.price!==undefined&&item.price!==null&&item.price!==""?"R"+item.price:""].filter(Boolean).join(" · ");
-  description=item.short_description||item.description||"";
-  route="service.html?id="+encodeURIComponent(item.id||"");tag="STUDENT SERVICE";
- }else if(type==="deals"){
-  title=item.title||item.offer||item.name||"Student deal";
-  subtitle=[item.category,item.business_name||item.merchant_name].filter(Boolean).join(" · ");
-  description=item.short_description||item.description||item.terms||"";
-  route="deal.html?id="+encodeURIComponent(item.id||"");tag="STUDENT DEAL";
- }else if(type==="jobs"){
-  title=item.title||item.name||"Job opportunity";
-  subtitle=[item.category,item.location].filter(Boolean).join(" · ");
-  description=item.short_description||item.description||"";
-  route="job.html?id="+encodeURIComponent(item.id||"");tag="JOB OPPORTUNITY";
- }else{
-  title=item.name||item.business_name||"Business";
-  subtitle=item.category||item.city||"Student-facing business";
-  description=item.short_description||item.description||"";
-  route="business.html?id="+encodeURIComponent(item.id||"");tag="CAMPUS BUSINESS";
- }
- return {title,subtitle,description,route,tag,image:item.image_url||item.image||item.cover_url||fallback[type]};
-}
+      function safeImage(url) {
+        if (!url || typeof url !== "string") return FALLBACK_IMAGE;
+        try {
+          const parsed = new URL(url, window.location.origin);
+          return ["https:", "http:"].includes(parsed.protocol) ? parsed.href : FALLBACK_IMAGE;
+        } catch {
+          return FALLBACK_IMAGE;
+        }
+      }
 
-function makeCard(item,type){
- const d=cardInfo(item,type);
- return `<button class="listing" type="button" data-route="${safe(d.route)}">
- <span class="listing-image"><img src="${safe(d.image)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${safe(fallback[type])}'"><span class="listing-tag">${d.tag}</span></span>
- <span class="listing-content"><strong>${safe(d.title)}</strong><p>${safe(d.subtitle)}</p><span class="listing-description">${safe(d.description)}</span>
- <span class="listing-footer">Explore details <span class="arrow"><i data-lucide="arrow-up-right" width="15"></i></span></span></span></button>`;
-}
+      function money(value) {
+        if (value === null || value === undefined || value === "") return "Price on request";
+        const amount = Number(value);
+        if (!Number.isFinite(amount)) return escapeHTML(value);
+        return new Intl.NumberFormat("en-ZA", {
+          style:"currency", currency:"ZAR", maximumFractionDigits:2
+        }).format(amount);
+      }
 
-function render(type){
- const grid=$(type+"Grid");
- if(queryErrors[type]){grid.innerHTML="";return}
- const filtered=records[type].filter(item=>!searchTerm||JSON.stringify(item).toLowerCase().includes(searchTerm));
- if(!filtered.length){grid.innerHTML="";return}
- grid.innerHTML=filtered.slice(0,12).map(item=>makeCard(item,type)).join("");
- grid.querySelectorAll("[data-route]").forEach(card=>card.addEventListener("click",()=>go(card.dataset.route)));
- refreshIcons();
-}
-function renderAll(){
- ["services","deals","jobs","businesses"].forEach(render);
- $("servicesCount").textContent=queryErrors.services?"":records.services.length;
- $("dealsCount").textContent=queryErrors.deals?"":records.deals.length;
- $("jobsCount").textContent=queryErrors.jobs?"":records.jobs.length;
- $("businessesCount").textContent=queryErrors.businesses?"":records.businesses.length;
-}
+      function showToast(message) {
+        const toast = $("toast");
+        toast.textContent = message;
+        toast.classList.add("show");
+        window.setTimeout(() => toast.classList.remove("show"), 2600);
+      }
 
-async function fetchActive(table){
- const {data,error}=await db.from(table).select("*").eq("status","active").order("created_at",{ascending:false}).limit(100);
- if(error)throw error;
- return data||[];
-}
-async function loadMarketplace(){
- if(!db||busy)return;
- busy=true;
- try{
-  const names=["services","deals","jobs","businesses"];
-  const results=await Promise.allSettled(names.map(fetchActive));
-  names.forEach((name,index)=>{
-   const result=results[index];
-   records[name]=result.status==="fulfilled"?result.value:[];
-   queryErrors[name]=result.status==="rejected";
-   if(queryErrors[name])console.warn("Marketplace data query failed:",name,result.reason);
-  });
-  renderAll();
- }finally{busy=false}
-}
+      function normaliseCategory(value) {
+        const category = String(value || "").toLowerCase();
+        if (category.includes("design") || category.includes("creative") || category.includes("graphic")) return "Design";
+        if (category.includes("tech") || category.includes("computer") || category.includes("digital")) return "Technology";
+        if (category.includes("tutor") || category.includes("education") || category.includes("academic")) return "Education";
+        if (category.includes("photo") || category.includes("event") || category.includes("lifestyle")) return "Lifestyle";
+        if (category.includes("clean") || category.includes("home")) return "Cleaning";
+        return value || "Other";
+      }
 
-function setup(){
- $("searchInput").addEventListener("input",event=>{
-  searchTerm=event.target.value.trim().toLowerCase();renderAll();
- });
- $("clearSearch").addEventListener("click",()=>{
-  $("searchInput").value="";searchTerm="";renderAll();$("searchInput").focus();
- });
+      function matchesSearch(item) {
+        if (!state.search) return true;
+        const haystack = [
+          item.title, item.description, item.category, item.offer,
+          item.location, item.work_type, item.employment_type
+        ].join(" ").toLowerCase();
+        return haystack.includes(state.search);
+      }
 
- document.querySelectorAll(".category").forEach(button=>{
-  button.addEventListener("click",()=>{
-   document.querySelectorAll(".category").forEach(el=>el.classList.remove("active"));
-   button.classList.add("active");scroll(button.dataset.target);
-  });
- });
- document.querySelectorAll("[data-action]").forEach(button=>{
-  button.addEventListener("click",()=>{
-   const actions={
-    jobs:()=>scroll("jobs"),
-    offer:()=>openAccount("provider.html"),
-    services:()=>scroll("services"),
-    deals:()=>scroll("deals"),
-    mobility:()=>go("mobility.html"),
-    connect:()=>go("communities.html"),
-    build:()=>go("https://studentstartupstudio.com"),
-    business:()=>openAccount("business-deals.html")
-   };
-   actions[button.dataset.action]?.();
-  });
- });
- document.querySelectorAll("[data-scroll]").forEach(button=>button.addEventListener("click",()=>scroll(button.dataset.scroll)));
- $("profileBtn").addEventListener("click",()=>openAccount());
- $("accountNav").addEventListener("click",()=>openAccount());
- $("messagesNav").addEventListener("click",()=>openAccount("message.html"));
- $("exploreNav").addEventListener("click",()=>go("opportunity.html"));
- $("mobileMenu").addEventListener("click",()=>scroll("pathways"));
-}
+      function serviceCard(item) {
+        const title = escapeHTML(item.title || "Student service");
+        const category = escapeHTML(normaliseCategory(item.category));
+        const description = escapeHTML(item.description || "Connect with this student provider through Zep Swipe.");
+        const image = safeImage(item.image_url);
+        const price = money(item.price);
+        return `
+          <article class="listing">
+            <div class="listing-image">
+              <img src="${image}" alt="${title}" loading="lazy" onerror="this.src='${FALLBACK_IMAGE}'">
+              <span class="listing-tag">${category}</span>
+            </div>
+            <div class="listing-body">
+              <div class="listing-meta"><span>STUDENT SERVICE</span><span><i class="fa-solid fa-circle-check" style="color:var(--lime)"></i> Approved listing</span></div>
+              <h3>${title}</h3>
+              <div class="listing-description">${description}</div>
+              <div class="listing-bottom">
+                <div class="price">${price}<small>${escapeHTML(item.delivery_time || "Contact provider for details")}</small></div>
+                <button class="open-listing" data-kind="service" data-id="${escapeHTML(item.id)}">View service</button>
+              </div>
+            </div>
+          </article>`;
+      }
 
-async function init(){
- refreshIcons();setup();
- if(!db)return;
- await loadSession();
- await loadMarketplace();
- window.setInterval(loadMarketplace,60000);
- try{
-  db.channel("zep-marketplace-live")
-   .on("postgres_changes",{event:"*",schema:"public",table:"services"},loadMarketplace)
-   .on("postgres_changes",{event:"*",schema:"public",table:"deals"},loadMarketplace)
-   .on("postgres_changes",{event:"*",schema:"public",table:"jobs"},loadMarketplace)
-   .on("postgres_changes",{event:"*",schema:"public",table:"businesses"},loadMarketplace)
-   .subscribe();
- }catch(error){console.warn("Realtime updates unavailable:",error)}
-}
-init();
-</script>
+      function jobCard(item) {
+        const title = escapeHTML(item.title || "Opportunity");
+        const category = escapeHTML(item.category || item.work_type || item.employment_type || "Opportunity");
+        const description = escapeHTML(item.description || "Explore this opportunity on Zep Swipe.");
+        const place = escapeHTML(item.location || "Location not specified");
+        const budget = item.budget ?? item.compensation;
+        const price = budget === null || budget === undefined ? "See details" : money(budget);
+        const image = safeImage(item.image_url);
+        return `
+          <article class="listing">
+            <div class="listing-image">
+              <img src="${image}" alt="${title}" loading="lazy" onerror="this.src='${FALLBACK_IMAGE}'">
+              <span class="listing-tag">${category}</span>
+            </div>
+            <div class="listing-body">
+              <div class="listing-meta"><span>JOB / GIG</span><span><i class="fa-solid fa-location-dot"></i> ${place}</span></div>
+              <h3>${title}</h3>
+              <div class="listing-description">${description}</div>
+              <div class="listing-bottom">
+                <div class="price">${price}<small>${escapeHTML(item.compensation_type || item.budget_type || "Compensation")}</small></div>
+                <button class="open-listing" data-kind="job" data-id="${escapeHTML(item.id)}">View opportunity</button>
+              </div>
+            </div>
+          </article>`;
+      }
+
+      function dealCard(item) {
+        const title = escapeHTML(item.title || "Business offer");
+        const category = escapeHTML(item.category || "Business deal");
+        const description = escapeHTML(item.description || item.offer || "Discover this participating business offer.");
+        const image = safeImage(item.image_url);
+        const offer = escapeHTML(item.offer || "Special offer");
+        return `
+          <article class="listing">
+            <div class="listing-image">
+              <img src="${image}" alt="${title}" loading="lazy" onerror="this.src='${FALLBACK_IMAGE}'">
+              <span class="listing-tag">BUSINESS DEAL</span>
+            </div>
+            <div class="listing-body">
+              <div class="listing-meta"><span>${category}</span><span><i class="fa-solid fa-tag" style="color:var(--lime)"></i> Offer</span></div>
+              <h3>${title}</h3>
+              <div class="listing-description">${description}</div>
+              <div class="listing-bottom">
+                <div class="price">${offer}<small>Participating business</small></div>
+                <button class="open-listing" data-kind="deal" data-id="${escapeHTML(item.id)}">View deal</button>
+              </div>
+            </div>
+          </article>`;
+      }
+
+      function renderList(targetId, items, renderer, emptyTitle, emptyText) {
+        const target = $(targetId);
+        if (!items.length) {
+          target.innerHTML = `<div class="empty-state"><i class="fa-regular fa-compass"></i><strong>${escapeHTML(emptyTitle)}</strong>${escapeHTML(emptyText)}</div>`;
+          return;
+        }
+        target.innerHTML = items.map(renderer).join("");
+      }
+
+      function renderServices() {
+        let items = state.services.filter(matchesSearch);
+        if (state.serviceFilter !== "All") {
+          items = items.filter(item => normaliseCategory(item.category) === state.serviceFilter);
+        }
+        renderList("serviceCards", items, serviceCard, "No services found", "Try another search or category.");
+      }
+
+      function renderJobs() {
+        const items = state.jobs.filter(matchesSearch);
+        renderList("jobCards", items, jobCard, "No active jobs yet", "Check back soon for new jobs and gigs.");
+      }
+
+      function renderDeals() {
+        const items = state.deals.filter(matchesSearch);
+        renderList("dealCards", items, dealCard, "No public deals available yet", "Business offers will appear here when public listing access is enabled.");
+      }
+
+      function renderAll() {
+        renderServices();
+        renderJobs();
+        renderDeals();
+      }
+
+      async function loadServices() {
+        const { data, error } = await state.supabase
+          .from("services")
+          .select("id,provider_id,category,title,description,price,delivery_time,image_url,status,created_at")
+          .eq("status", "active")
+          .order("created_at", { ascending:false })
+          .limit(24);
+
+        if (error) {
+          console.warn("Services could not be loaded:", error.message);
+          state.services = [];
+          return;
+        }
+        state.services = data || [];
+      }
+
+      async function loadJobs() {
+        const { data, error } = await state.supabase
+          .from("jobs")
+          .select("id,title,description,category,location,employment_type,compensation,compensation_type,image_url,status,deadline,work_type,budget,budget_type,created_at")
+          .eq("status", "active")
+          .order("created_at", { ascending:false })
+          .limit(24);
+
+        if (error) {
+          console.warn("Jobs could not be loaded:", error.message);
+          state.jobs = [];
+          return;
+        }
+        state.jobs = data || [];
+      }
+
+      async function loadDeals() {
+        // The policies supplied for business_deals currently allow owners to
+        // view their own deals, not public visitors to view all active deals.
+        // This query will return an RLS error until a safe public-read policy
+        // is configured for admin-approved business deals.
+        const { data, error } = await state.supabase
+          .from("business_deals")
+          .select("id,business_id,title,offer,category,description,image_url,expires_at,redemption_limit,views,claims,status,created_at")
+          .eq("status", "active")
+          .or("expires_at.is.null,expires_at.gt." + new Date().toISOString())
+          .order("created_at", { ascending:false })
+          .limit(24);
+
+        if (error) {
+          console.info("Public business deals are not available under current RLS:", error.message);
+          state.deals = [];
+          return;
+        }
+        state.deals = data || [];
+      }
+
+      function openModal(kind, id) {
+        const source = kind === "service" ? state.services :
+                       kind === "job" ? state.jobs : state.deals;
+        const item = source.find(row => String(row.id) === String(id));
+        if (!item) return;
+
+        const title = item.title || "Zep Swipe listing";
+        const description = item.description || item.offer || "Discover this listing on Zep Swipe.";
+        const image = safeImage(item.image_url);
+        let type = "ZEP SWIPE LISTING";
+        let price = "";
+
+        if (kind === "service") {
+          type = "STUDENT SERVICE";
+          price = money(item.price);
+        } else if (kind === "job") {
+          type = "JOB / GIG";
+          const amount = item.budget ?? item.compensation;
+          price = amount === null || amount === undefined ? "Compensation details available on request" : money(amount);
+        } else {
+          type = "BUSINESS DEAL";
+          price = item.offer || "Special offer";
+        }
+
+        $("modalImage").src = image;
+        $("modalImage").alt = title;
+        $("modalType").textContent = type;
+        $("modalTitle").textContent = title;
+        $("modalPrice").textContent = price;
+        $("modalDescription").textContent = description;
+        $("modalAction").href = "account.html";
+        $("modalAction").innerHTML = kind === "job"
+          ? 'Sign in to apply <i class="fa-solid fa-arrow-right"></i>'
+          : kind === "service"
+          ? 'Sign in to request <i class="fa-solid fa-arrow-right"></i>'
+          : 'Sign in to continue <i class="fa-solid fa-arrow-right"></i>';
+
+        $("listingModal").classList.add("show");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeModal() {
+        $("listingModal").classList.remove("show");
+        document.body.style.overflow = "";
+      }
+
+      function setServiceFilter(value) {
+        state.serviceFilter = value;
+        document.querySelectorAll("#serviceFilters .filter").forEach(button => {
+          button.classList.toggle("active", button.dataset.filter === value);
+        });
+        renderServices();
+      }
+
+      function applySearch() {
+        state.search = $("searchInput").value.trim().toLowerCase();
+        renderAll();
+      }
+
+      function wireEvents() {
+        $("searchButton").addEventListener("click", applySearch);
+        $("searchInput").addEventListener("input", applySearch);
+        $("modalClose").addEventListener("click", closeModal);
+        $("modalDismiss").addEventListener("click", closeModal);
+        $("listingModal").addEventListener("click", event => {
+          if (event.target === $("listingModal")) closeModal();
+        });
+
+        document.addEventListener("click", event => {
+          const listingButton = event.target.closest("[data-kind][data-id]");
+          if (listingButton) {
+            openModal(listingButton.dataset.kind, listingButton.dataset.id);
+            return;
+          }
+
+          const filterButton = event.target.closest("[data-filter]");
+          if (filterButton) {
+            setServiceFilter(filterButton.dataset.filter);
+            return;
+          }
+
+          const categoryButton = event.target.closest("[data-category]");
+          if (categoryButton) {
+            const category = categoryButton.dataset.category;
+            setServiceFilter(category);
+            $("services").scrollIntoView({ behavior:"smooth" });
+          }
+        });
+
+        $("menuButton").addEventListener("click", () => {
+          showToast("Use the navigation links below to explore Zep Swipe.");
+        });
+
+        document.addEventListener("keydown", event => {
+          if (event.key === "Escape") closeModal();
+        });
+      }
+
+      async function init() {
+        wireEvents();
+
+        if (!window.supabase || !window.supabase.createClient) {
+          showToast("Marketplace connection could not start.");
+          return;
+        }
+
+        if (!SUPABASE_ANON_KEY || SUPABASE_ANON_KEY === "YOUR_SUPABASE_ANON_KEY") {
+          renderList("serviceCards", [], serviceCard, "Marketplace setup required", "Add your Supabase public anon key to connect live services.");
+          renderList("jobCards", [], jobCard, "Marketplace setup required", "Add your Supabase public anon key to connect live jobs.");
+          renderList("dealCards", [], dealCard, "Marketplace setup required", "Add your Supabase public anon key to connect business deals.");
+          return;
+        }
+
+        state.supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        await Promise.allSettled([
+          loadServices(),
+          loadJobs(),
+          loadDeals()
+        ]);
+
+        renderAll();
+      }
+
+      init().catch(error => {
+        console.error("Marketplace initialisation failed:", error);
+        showToast("Unable to load the marketplace. Please refresh.");
+      });
+    })();
+  </script>
 </body>
 </html>
