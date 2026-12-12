@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,27 +15,15 @@
 
 <style>
 :root{
- --bg:#080a07;
- --surface:#11140f;
- --surface2:#171b14;
- --surface3:#20251b;
- --line:#292f25;
- --lime:#b8ff3b;
- --lime2:#d0ff83;
- --white:#f5f7f1;
- --muted:#969e8e;
- --green:#7de69a;
- --red:#ff7777;
- --amber:#f4ce79;
+ --bg:#080a07;--surface:#11140f;--surface2:#171b14;
+ --surface3:#20251b;--line:#292f25;--lime:#b8ff3b;
+ --lime2:#d0ff83;--white:#f5f7f1;--muted:#969e8e;
+ --green:#7de69a;--red:#ff7777;--amber:#f4ce79;
  --radius:19px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
- margin:0;background:var(--bg);color:var(--white);
- font-family:'DM Sans',sans-serif;
- min-height:100vh;
-}
+body{margin:0;background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;min-height:100vh}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 a{color:inherit;text-decoration:none}
@@ -42,235 +31,104 @@ img{max-width:100%}
 .hidden{display:none!important}
 .muted{color:var(--muted)}
 .small{font-size:12px;color:var(--muted)}
-.eyebrow{
- font-size:10px;letter-spacing:2px;font-weight:800;
- color:var(--lime);text-transform:uppercase;
-}
-.topbar{
- height:72px;padding:0 5%;display:flex;align-items:center;
- justify-content:space-between;border-bottom:1px solid var(--line);
- background:#080a07ed;backdrop-filter:blur(18px);
- position:sticky;top:0;z-index:50;
-}
-.brand{
- display:flex;align-items:center;gap:11px;
- font:700 20px 'Space Grotesk',sans-serif;letter-spacing:-.5px;
-}
+.eyebrow{font-size:10px;letter-spacing:2px;font-weight:800;color:var(--lime);text-transform:uppercase}
+.topbar{height:72px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#080a07ed;backdrop-filter:blur(18px);position:sticky;top:0;z-index:50}
+.brand{display:flex;align-items:center;gap:11px;font:700 20px 'Space Grotesk',sans-serif;letter-spacing:-.5px}
 .brand img{width:42px;height:42px;object-fit:cover;border-radius:12px}
 .brand em{font-style:normal;color:var(--lime)}
 .top-right{display:flex;align-items:center;gap:13px}
-.top-avatar{
- width:36px;height:36px;border-radius:50%;object-fit:cover;
- border:1px solid var(--lime);background:var(--surface3);
-}
-.icon-btn{
- width:40px;height:40px;border:1px solid var(--line);
- border-radius:12px;background:var(--surface);color:white;
- display:grid;place-items:center;font-size:17px;
-}
-.btn{
- display:inline-flex;align-items:center;justify-content:center;gap:8px;
- border:0;border-radius:11px;padding:12px 17px;
- background:var(--lime);color:#10150a;font-weight:800;
- transition:.2s;cursor:pointer;
-}
+.top-avatar{width:36px;height:36px;border-radius:50%;object-fit:cover;border:1px solid var(--lime);background:var(--surface3)}
+.icon-btn{width:40px;height:40px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:white;display:grid;place-items:center;font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:11px;padding:12px 17px;background:var(--lime);color:#10150a;font-weight:800;transition:.2s;cursor:pointer}
 .btn:hover{transform:translateY(-1px);filter:brightness(1.07)}
 .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
-.btn.secondary{
- background:var(--surface3);color:white;border:1px solid var(--line);
-}
+.btn.secondary{background:var(--surface3);color:white;border:1px solid var(--line)}
 .btn.ghost{background:transparent;color:var(--lime);border:1px solid #52653b}
 .btn.danger{background:#3a2020;color:#ffb0b0;border:1px solid #613838}
 .btn.sm{padding:8px 12px;font-size:12px;border-radius:9px}
 .shell{max-width:1440px;margin:auto;padding:30px 5% 80px}
-.welcome{
- display:flex;align-items:center;justify-content:space-between;
- gap:20px;margin:8px 0 25px;
-}
-.welcome h1{
- font:700 clamp(27px,4vw,42px) 'Space Grotesk',sans-serif;
- letter-spacing:-1.5px;margin:7px 0;
-}
+.welcome{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:8px 0 25px}
+.welcome h1{font:700 clamp(27px,4vw,42px) 'Space Grotesk',sans-serif;letter-spacing:-1.5px;margin:7px 0}
 .welcome p{margin:0;color:var(--muted);font-size:14px}
 .welcome-right{display:flex;align-items:center;gap:12px}
-.welcome-avatar{
- width:68px;height:68px;border-radius:50%;object-fit:cover;
- border:2px solid var(--lime);background:var(--surface3);
-}
-.role-tag{
- background:#20291a;color:var(--lime);border:1px solid #3a4d2b;
- padding:7px 11px;border-radius:30px;font-size:10px;font-weight:800;
- text-transform:uppercase;letter-spacing:1px;
-}
-.layout{
- display:grid;grid-template-columns:230px minmax(0,1fr);
- gap:22px;align-items:start;
-}
-.sidebar{
- position:sticky;top:91px;background:var(--surface);
- border:1px solid var(--line);border-radius:var(--radius);
- padding:13px;
-}
-.side-label{
- color:#737d6b;font-size:10px;font-weight:800;
- letter-spacing:1.5px;padding:13px 11px 7px;
-}
-.navbtn{
- width:100%;display:flex;align-items:center;gap:11px;
- border:0;background:transparent;color:#b8c0ae;
- border-radius:11px;padding:12px 11px;margin:2px 0;
- text-align:left;font-size:13px;font-weight:700;
- transition:.18s;
-}
+.welcome-avatar{width:68px;height:68px;border-radius:50%;object-fit:cover;border:2px solid var(--lime);background:var(--surface3)}
+.role-tag{background:#20291a;color:var(--lime);border:1px solid #3a4d2b;padding:7px 11px;border-radius:30px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px;align-items:start}
+.sidebar{position:sticky;top:91px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:13px}
+.side-label{color:#737d6b;font-size:10px;font-weight:800;letter-spacing:1.5px;padding:13px 11px 7px}
+.navbtn{width:100%;display:flex;align-items:center;gap:11px;border:0;background:transparent;color:#b8c0ae;border-radius:11px;padding:12px 11px;margin:2px 0;text-align:left;font-size:13px;font-weight:700;transition:.18s}
 .navbtn .navicon{font-size:17px;width:20px;text-align:center}
-.navbtn:hover,.navbtn.active{
- color:var(--lime);background:#222b19;
-}
-.sidebar-bottom{
- border-top:1px solid var(--line);margin-top:14px;padding-top:12px;
-}
+.navbtn:hover,.navbtn.active{color:var(--lime);background:#222b19}
+.sidebar-bottom{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
 .main{min-width:0}
 .section{display:none}
 .section.active{display:block;animation:fade .2s ease}
 @keyframes fade{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:none}}
-.panel{
- background:var(--surface);border:1px solid var(--line);
- border-radius:var(--radius);padding:21px;margin-bottom:17px;
-}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:21px;margin-bottom:17px}
 .panel h2{font:700 20px 'Space Grotesk',sans-serif;margin:0 0 7px}
 .panel h3{font:700 15px 'Space Grotesk',sans-serif;margin:0 0 8px}
-.panel-head{
- display:flex;align-items:center;justify-content:space-between;
- gap:12px;margin-bottom:17px;
-}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}
 .panel-head p{margin:4px 0 0;color:var(--muted);font-size:12px}
-.hero-card{
- position:relative;overflow:hidden;
- background:linear-gradient(120deg,#1d2a13,#121a0e 55%,#11140f);
- border:1px solid #3c5129;border-radius:22px;padding:25px;
- margin-bottom:17px;
-}
-.hero-card:after{
- content:"";position:absolute;width:210px;height:210px;
- border-radius:50%;background:#b8ff3b0c;right:-55px;top:-80px;
-}
+.hero-card{position:relative;overflow:hidden;background:linear-gradient(120deg,#1d2a13,#121a0e 55%,#11140f);border:1px solid #3c5129;border-radius:22px;padding:25px;margin-bottom:17px}
+.hero-card:after{content:"";position:absolute;width:210px;height:210px;border-radius:50%;background:#b8ff3b0c;right:-55px;top:-80px}
 .hero-card h2{font:700 clamp(22px,3vw,30px) 'Space Grotesk';max-width:540px}
 .hero-card p{color:#bdc9ae;max-width:540px;font-size:13px;line-height:1.65}
 .hero-card .btn{position:relative;z-index:1}
-.stats{
- display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
- gap:12px;margin-bottom:17px;
-}
-.stat{
- background:var(--surface);border:1px solid var(--line);
- border-radius:16px;padding:17px;min-width:0;
-}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:17px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:17px;min-width:0}
 .stat-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.stat-icon{
- width:33px;height:33px;display:grid;place-items:center;
- border-radius:10px;background:#27321c;color:var(--lime);
-}
+.stat-icon{width:33px;height:33px;display:grid;place-items:center;border-radius:10px;background:#27321c;color:var(--lime)}
 .stat-label{font-size:11px;color:var(--muted);font-weight:600}
-.stat strong{
- display:block;font:700 25px 'Space Grotesk';
- color:var(--lime);margin-top:12px;overflow-wrap:anywhere;
-}
+.stat strong{display:block;font:700 25px 'Space Grotesk';color:var(--lime);margin-top:12px;overflow-wrap:anywhere}
 .stat-note{font-size:10px;color:var(--muted);margin-top:4px}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.action-card{
- background:var(--surface);border:1px solid var(--line);
- border-radius:16px;padding:17px;transition:.2s;
-}
+.action-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:17px;transition:.2s}
 .action-card:hover{border-color:#566a3c;transform:translateY(-2px)}
-.action-card .action-icon{
- width:39px;height:39px;border-radius:12px;background:#25311b;
- color:var(--lime);display:grid;place-items:center;font-size:19px;
- margin-bottom:13px;
-}
+.action-card .action-icon{width:39px;height:39px;border-radius:12px;background:#25311b;color:var(--lime);display:grid;place-items:center;font-size:19px;margin-bottom:13px}
 .action-card h3{font:700 15px 'Space Grotesk';margin:0 0 6px}
 .action-card p{font-size:12px;color:var(--muted);line-height:1.5;margin:0 0 13px}
-.action-card button{font-size:11px}
 .daily-list{display:grid;gap:9px}
-.daily-task{
- display:flex;align-items:center;gap:12px;
- padding:12px;border:1px solid var(--line);
- background:#0c0f0b;border-radius:12px;
-}
-.task-icon{
- width:34px;height:34px;flex:0 0 34px;
- border-radius:10px;background:#222b19;color:var(--lime);
- display:grid;place-items:center;
-}
+.daily-task{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);background:#0c0f0b;border-radius:12px}
+.task-icon{width:34px;height:34px;flex:0 0 34px;border-radius:10px;background:#222b19;color:var(--lime);display:grid;place-items:center}
 .task-copy{flex:1;min-width:0}
 .task-copy b{font-size:12px;display:block}
 .task-copy span{font-size:10px;color:var(--muted)}
 .task-arrow{color:var(--lime);font-size:18px}
-.progress-track{
- height:7px;background:#2a3025;border-radius:20px;overflow:hidden;
-}
+.progress-track{height:7px;background:#2a3025;border-radius:20px;overflow:hidden}
 .progress-fill{height:100%;background:var(--lime);border-radius:20px}
 .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
 .field{display:flex;flex-direction:column;gap:7px;margin-bottom:13px}
 .field.full{grid-column:1/-1}
 label{font-size:12px;font-weight:700;color:#dce3d5}
-input,select,textarea{
- width:100%;border:1px solid #343d2f;border-radius:10px;
- background:#090c08;color:white;padding:12px 13px;outline:none;
-}
+input,select,textarea{width:100%;border:1px solid #343d2f;border-radius:10px;background:#090c08;color:white;padding:12px 13px;outline:none}
 input:focus,select:focus,textarea:focus{border-color:var(--lime)}
 input:disabled{opacity:.65}
 textarea{min-height:105px;resize:vertical}
 input[type=file]{padding:9px}
 input[type=checkbox]{width:auto;accent-color:var(--lime)}
-.notice{
- padding:13px 14px;border-radius:11px;background:#20291a;
- border:1px solid #3a4c2b;color:#d9edc4;
- font-size:12px;line-height:1.6;margin:13px 0;
-}
+.notice{padding:13px 14px;border-radius:11px;background:#20291a;border:1px solid #3a4c2b;color:#d9edc4;font-size:12px;line-height:1.6;margin:13px 0}
 .notice.warning{background:#302719;border-color:#604d29;color:#f1d89d}
 .notice.error{background:#321e1e;border-color:#673838;color:#ffb5b5}
 .notice.success{background:#172b1c;border-color:#315c3c;color:#a9edb6}
-.item{
- padding:15px;border:1px solid var(--line);
- background:#0b0e0a;border-radius:13px;margin:10px 0;
-}
+.item{padding:15px;border:1px solid var(--line);background:#0b0e0a;border-radius:13px;margin:10px 0}
 .item-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .item h3{margin:0 0 6px}
 .item p{font-size:12px;line-height:1.6;color:#aeb7a4;margin:6px 0}
 .item-image{width:100%;max-height:190px;object-fit:cover;border-radius:10px;margin:10px 0}
-.pill{
- display:inline-block;border-radius:30px;padding:5px 9px;
- background:#26301d;color:var(--lime);
- font-size:10px;font-weight:800;white-space:nowrap;
-}
+.pill{display:inline-block;border-radius:30px;padding:5px 9px;background:#26301d;color:var(--lime);font-size:10px;font-weight:800;white-space:nowrap}
 .pill.pending{background:#3a301b;color:var(--amber)}
 .pill.rejected{background:#3a2020;color:#ffaaaa}
 .pill.success{background:#183321;color:#9aefae}
-.empty{
- text-align:center;padding:27px 15px;color:var(--muted);
- border:1px dashed #384032;border-radius:13px;font-size:12px;
-}
+.empty{text-align:center;padding:27px 15px;color:var(--muted);border:1px dashed #384032;border-radius:13px;font-size:12px}
 .profile-row{display:flex;align-items:center;gap:16px;margin:17px 0 23px}
-.profile-photo{
- width:86px;height:86px;border-radius:50%;object-fit:cover;
- border:2px solid var(--lime);background:var(--surface3);
-}
-.business-banner{
- background:linear-gradient(130deg,#1c2913,#11150e);
- border:1px solid #41532f;border-radius:17px;padding:21px;margin-bottom:16px;
-}
+.profile-photo{width:86px;height:86px;border-radius:50%;object-fit:cover;border:2px solid var(--lime);background:var(--surface3)}
+.business-banner{background:linear-gradient(130deg,#1c2913,#11150e);border:1px solid #41532f;border-radius:17px;padding:21px;margin-bottom:16px}
 .business-banner h3{font:700 22px 'Space Grotesk';margin:0 0 8px}
 .benefit-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:15px 0}
-.benefit{
- padding:12px;background:#11190e;border:1px solid #35452b;
- border-radius:11px;font-size:11px;color:#bbc5b0;
-}
+.benefit{padding:12px;background:#11190e;border:1px solid #35452b;border-radius:11px;font-size:11px;color:#bbc5b0}
 .benefit b{display:block;color:var(--lime);margin-bottom:5px;font-size:12px}
-.activity-row{
- display:flex;justify-content:space-between;gap:12px;
- padding:12px 0;border-bottom:1px solid var(--line);
-}
+.activity-row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .activity-row:last-child{border:0}
 .activity-row b{font-size:12px}
 .activity-row span{font-size:11px;color:var(--muted)}
@@ -302,18 +160,8 @@ footer{text-align:center;color:#697263;font-size:11px;padding:25px 0}
  .field.full{grid-column:auto}
  .hero-card{padding:19px}
  .benefit-grid{grid-template-columns:1fr}
- .mobile-nav{
-  display:grid;grid-template-columns:repeat(4,1fr);
-  position:fixed;bottom:0;left:0;right:0;z-index:60;
-  background:#0e120cfa;border-top:1px solid var(--line);
-  padding:9px 4% calc(9px + env(safe-area-inset-bottom));
-  backdrop-filter:blur(15px);
- }
- .mobile-nav button{
-  background:transparent;border:0;color:#8f9a84;
-  display:flex;flex-direction:column;align-items:center;gap:4px;
-  font-size:10px;font-weight:700;
- }
+ .mobile-nav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;bottom:0;left:0;right:0;z-index:60;background:#0e120cfa;border-top:1px solid var(--line);padding:9px 4% calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(15px)}
+ .mobile-nav button{background:transparent;border:0;color:#8f9a84;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;font-weight:700}
  .mobile-nav button span{font-size:18px}
  .mobile-nav button.active{color:var(--lime)}
 }
@@ -373,14 +221,11 @@ footer{text-align:center;color:#697263;font-size:11px;padding:25px 0}
     <button class="navbtn" data-section="profile"><span class="navicon">◉</span> My Profile</button>
     <button class="navbtn" data-section="verification"><span class="navicon">✓</span> Verification</button>
     <button class="navbtn" data-section="mobility"><span class="navicon">➜</span> Mobility Rewards</button>
-    <div class="sidebar-bottom">
-     <p class="small">DISCOVER. EARN. CONNECT. BUILD.</p>
-    </div>
+    <div class="sidebar-bottom"><p class="small">DISCOVER. EARN. CONNECT. BUILD.</p></div>
    </aside>
 
    <div class="main">
 
-    <!-- OVERVIEW -->
     <section class="section active" id="section-overview">
      <div class="hero-card">
       <div class="eyebrow">OPPORTUNITY MOVES</div>
@@ -390,25 +235,13 @@ footer{text-align:center;color:#697263;font-size:11px;padding:25px 0}
      </div>
 
      <div class="stats">
-      <div class="stat">
-       <div class="stat-top"><span class="stat-label">Account type</span><span class="stat-icon">◉</span></div>
-       <strong id="statRole">—</strong><div class="stat-note">Your marketplace role</div>
-      </div>
-      <div class="stat">
-       <div class="stat-top"><span class="stat-label">Verification</span><span class="stat-icon">✓</span></div>
-       <strong id="statVerification">—</strong><div class="stat-note">Account status</div>
-      </div>
-      <div class="stat">
-       <div class="stat-top"><span class="stat-label">Your activity</span><span class="stat-icon">↗</span></div>
-       <strong id="statActivity">0</strong><div class="stat-note">Your marketplace listings</div>
-      </div>
+      <div class="stat"><div class="stat-top"><span class="stat-label">Account type</span><span class="stat-icon">◉</span></div><strong id="statRole">—</strong><div class="stat-note">Your marketplace role</div></div>
+      <div class="stat"><div class="stat-top"><span class="stat-label">Verification</span><span class="stat-icon">✓</span></div><strong id="statVerification">—</strong><div class="stat-note">Account status</div></div>
+      <div class="stat"><div class="stat-top"><span class="stat-label">Your activity</span><span class="stat-icon">↗</span></div><strong id="statActivity">0</strong><div class="stat-note">Your marketplace listings</div></div>
      </div>
 
      <div class="panel">
-      <div class="panel-head">
-       <div><h2>Today's Moves</h2><p>Useful actions to help you make progress today.</p></div>
-       <span class="pill">DAILY</span>
-      </div>
+      <div class="panel-head"><div><h2>Today's Moves</h2><p>Useful actions to help you make progress today.</p></div><span class="pill">DAILY</span></div>
       <div id="dailyTasks" class="daily-list"></div>
       <div style="margin-top:15px">
        <div class="activity-row"><b>Daily activity</b><span id="dailyProgressText">0 of 3 actions</span></div>
@@ -428,52 +261,26 @@ footer{text-align:center;color:#697263;font-size:11px;padding:25px 0}
      </div>
     </section>
 
-    <!-- DISCOVER -->
     <section class="section" id="section-discover">
      <div class="panel">
       <div class="panel-head"><div><h2>Discover on Zep Swipe</h2><p>Explore what's happening across the marketplace.</p></div></div>
       <div class="grid2">
-       <div class="action-card">
-        <div class="action-icon">⌕</div><h3>Student opportunities</h3>
-        <p>Explore jobs, gigs and ways to gain experience.</p>
-        <button class="btn sm" onclick="goToRoleSection('opportunities','jobs')">Explore jobs</button>
-       </div>
-       <div class="action-card">
-        <div class="action-icon">✦</div><h3>Student services</h3>
-        <p>Discover skills and services offered by students.</p>
-        <button class="btn sm" onclick="loadDiscoveryServices()">Explore services</button>
-       </div>
-       <div class="action-card">
-        <div class="action-icon">◆</div><h3>Business deals</h3>
-        <p>Find offers, discounts and coupons from businesses.</p>
-        <button class="btn sm" onclick="loadDiscoveryDeals()">Explore deals</button>
-       </div>
-       <div class="action-card">
-        <div class="action-icon">◎</div><h3>Your profile</h3>
-        <p>Build trust and help others understand what you offer.</p>
-        <button class="btn secondary sm" onclick="openSection('profile')">Update profile</button>
-       </div>
+       <div class="action-card"><div class="action-icon">⌕</div><h3>Student opportunities</h3><p>Explore jobs, gigs and ways to gain experience.</p><button class="btn sm" onclick="goToRoleSection('opportunities','jobs')">Explore jobs</button></div>
+       <div class="action-card"><div class="action-icon">✦</div><h3>Student services</h3><p>Discover skills and services offered by students.</p><button class="btn sm" onclick="loadDiscoveryServices()">Explore services</button></div>
+       <div class="action-card"><div class="action-icon">◆</div><h3>Business deals</h3><p>Find offers, discounts and coupons from businesses.</p><button class="btn sm" onclick="loadDiscoveryDeals()">Explore deals</button></div>
+       <div class="action-card"><div class="action-icon">◎</div><h3>Your profile</h3><p>Build trust and help others understand what you offer.</p><button class="btn secondary sm" onclick="openSection('profile')">Update profile</button></div>
       </div>
      </div>
-     <div class="panel">
-      <div class="panel-head"><div><h2>Marketplace feed</h2><p>Recent services and business offers.</p></div></div>
-      <div id="discoveryFeed"><div class="empty">Choose a discovery category to load marketplace listings.</div></div>
-     </div>
+     <div class="panel"><div class="panel-head"><div><h2>Marketplace feed</h2><p>Recent services and business offers.</p></div></div><div id="discoveryFeed"><div class="empty">Choose a discovery category to load marketplace listings.</div></div></div>
     </section>
 
-    <!-- PROFILE -->
     <section class="section" id="section-profile">
      <div class="panel">
       <h2>My profile</h2>
       <p class="muted">Your profile represents you across the Zep Swipe community.</p>
       <div class="profile-row">
        <img id="profilePreview" class="profile-photo" src="assets/images/zep-logo.jpeg" alt="Profile photo">
-       <div>
-        <strong id="profileDisplayName">Your profile</strong>
-        <p class="small">Upload a clear profile picture.</p>
-        <input type="file" id="avatarFile" accept="image/png,image/jpeg,image/webp">
-        <button class="btn sm" id="uploadAvatarBtn" type="button">Upload picture</button>
-       </div>
+       <div><strong id="profileDisplayName">Your profile</strong><p class="small">Upload a clear profile picture.</p><input type="file" id="avatarFile" accept="image/png,image/jpeg,image/webp"><button class="btn sm" id="uploadAvatarBtn" type="button">Upload picture</button></div>
       </div>
       <form id="profileForm">
        <div class="form-grid">
@@ -489,43 +296,38 @@ footer{text-align:center;color:#697263;font-size:11px;padding:25px 0}
      </div>
     </section>
 
-    <!-- STUDENT SERVICES -->
     <section class="section student-only" id="section-services">
      <div class="panel">
       <h2>List your service</h2>
       <p class="muted">Turn your skills into opportunities. Let customers discover what you can do.</p>
+      <div id="serviceVerificationNotice"></div>
       <form id="serviceForm">
        <div class="form-grid">
         <div class="field"><label>Service title</label><input id="serviceTitle" required placeholder="e.g. Graphic design"></div>
-        <div class="field"><label>Category</label>
-         <select id="serviceCategory" required>
-          <option value="">Choose category</option><option>Design & Creative</option><option>Technology</option><option>Tutoring</option><option>Writing & Editing</option><option>Marketing</option><option>Photography</option><option>Events</option><option>Delivery & Errands</option><option>Other</option>
-         </select>
-        </div>
+        <div class="field"><label>Category</label><select id="serviceCategory" required><option value="">Choose category</option><option>Design & Creative</option><option>Technology</option><option>Tutoring</option><option>Writing & Editing</option><option>Marketing</option><option>Photography</option><option>Events</option><option>Delivery & Errands</option><option>Other</option></select></div>
         <div class="field full"><label>Description</label><textarea id="serviceDescription" required placeholder="Explain your service and what customers receive."></textarea></div>
         <div class="field"><label>Price (ZAR)</label><input id="servicePrice" type="number" min="1" step="0.01" required></div>
         <div class="field"><label>Delivery time</label><input id="serviceDelivery" placeholder="e.g. 2 days"></div>
         <div class="field full"><label>Service image (optional)</label><input id="serviceImage" type="file" accept="image/*"></div>
        </div>
        <div class="notice">Your listed price is the amount shown to customers. The planned 10% Zep Swipe service commission applies to completed paid services through the marketplace, subject to the payment system being enabled.</div>
-       <button class="btn">Submit service</button>
+       <button class="btn">Submit service for review</button>
       </form>
       <div id="serviceMessage"></div>
      </div>
      <div class="panel"><h2>My services</h2><div id="myServices"><div class="empty">Your services will appear here.</div></div></div>
     </section>
 
-    <!-- STUDENT JOBS -->
     <section class="section student-only" id="section-opportunities">
      <div class="panel">
       <h2>Find opportunities</h2>
       <p class="muted">Explore jobs posted by customers.</p>
+      <div id="applicationVerificationNotice"></div>
       <div id="availableJobs"><div class="empty">Loading opportunities...</div></div>
      </div>
      <div class="panel"><h2>My applications</h2><div id="myApplications"><div class="empty">Your applications will appear here.</div></div></div>
     </section>
 
-    <!-- CUSTOMER JOBS -->
     <section class="section customer-only" id="section-jobs">
      <div class="panel">
       <h2>Post a job</h2>
@@ -533,11 +335,7 @@ footer{text-align:center;color:#697263;font-size:11px;padding:25px 0}
       <form id="jobForm">
        <div class="form-grid">
         <div class="field"><label>Job title</label><input id="jobTitle" required placeholder="e.g. Need a student photographer"></div>
-        <div class="field"><label>Category</label>
-         <select id="jobCategory" required>
-          <option value="">Choose category</option><option>Design & Creative</option><option>Technology</option><option>Tutoring</option><option>Writing & Editing</option><option>Marketing</option><option>Photography</option><option>Events</option><option>Delivery & Errands</option><option>Other</option>
-         </select>
-        </div>
+        <div class="field"><label>Category</label><select id="jobCategory" required><option value="">Choose category</option><option>Design & Creative</option><option>Technology</option><option>Tutoring</option><option>Writing & Editing</option><option>Marketing</option><option>Photography</option><option>Events</option><option>Delivery & Errands</option><option>Other</option></select></div>
         <div class="field full"><label>Job description</label><textarea id="jobDescription" required placeholder="Describe the work, requirements and expected result."></textarea></div>
         <div class="field"><label>Location</label><input id="jobLocation" required placeholder="e.g. Johannesburg / Remote"></div>
         <div class="field"><label>Budget (ZAR)</label><input id="jobBudget" type="number" min="1" step="0.01" required></div>
@@ -553,19 +351,15 @@ footer{text-align:center;color:#697263;font-size:11px;padding:25px 0}
      <div class="panel"><h2>My job listings</h2><div id="myJobs"><div class="empty">Your job listings will appear here.</div></div></div>
     </section>
 
-    <!-- BUSINESS DEALS -->
     <section class="section business-only" id="section-deals">
      <div class="panel">
       <h2>Publish a deal or coupon</h2>
       <p class="muted">Bring your business to the student community with offers worth discovering.</p>
+      <div id="dealVerificationNotice"></div>
       <form id="dealForm">
        <div class="form-grid">
         <div class="field"><label>Deal title</label><input id="dealTitle" required placeholder="e.g. Student meal special"></div>
-        <div class="field"><label>Category</label>
-         <select id="dealCategory" required>
-          <option value="">Choose category</option><option>Food & Restaurants</option><option>Fashion</option><option>Technology</option><option>Health & Beauty</option><option>Entertainment</option><option>Education</option><option>Transport</option><option>Shopping</option><option>Other</option>
-         </select>
-        </div>
+        <div class="field"><label>Category</label><select id="dealCategory" required><option value="">Choose category</option><option>Food & Restaurants</option><option>Fashion</option><option>Technology</option><option>Health & Beauty</option><option>Entertainment</option><option>Education</option><option>Transport</option><option>Shopping</option><option>Other</option></select></div>
         <div class="field"><label>Offer type</label><select id="dealType"><option value="daily">Daily deal</option><option value="weekly">Weekly deal</option><option value="coupon">Coupon</option></select></div>
         <div class="field"><label>Offer / discount</label><input id="dealOffer" required placeholder="e.g. 20% off"></div>
         <div class="field full"><label>Description and redemption instructions</label><textarea id="dealDescription" required placeholder="Explain the offer, terms and how customers redeem it."></textarea></div>
@@ -574,15 +368,14 @@ footer{text-align:center;color:#697263;font-size:11px;padding:25px 0}
         <div class="field"><label>Redemption limit (optional)</label><input id="dealLimit" type="number" min="1" placeholder="Maximum claims"></div>
         <div class="field"><label>Deal image</label><input id="dealImage" type="file" accept="image/*"></div>
        </div>
-       <div class="notice">Your deal may be reviewed before publication. Daily, weekly and coupon listings give students more ways to discover your business.</div>
-       <button class="btn">Submit deal</button>
+       <div class="notice">Deals are submitted as pending and must pass the required account and listing review before publication.</div>
+       <button class="btn">Submit deal for review</button>
       </form>
       <div id="dealMessage"></div>
      </div>
      <div class="panel"><h2>My deals and coupons</h2><div id="myDeals"><div class="empty">Your deals will appear here.</div></div></div>
     </section>
 
-    <!-- BUSINESS GROWTH -->
     <section class="section business-only" id="section-growth">
      <div class="business-banner">
       <div class="eyebrow">ZEP SWIPE BUSINESS HUB</div>
@@ -635,7 +428,6 @@ footer{text-align:center;color:#697263;font-size:11px;padding:25px 0}
      </div>
     </section>
 
-    <!-- VERIFICATION -->
     <section class="section" id="section-verification">
      <div class="panel">
       <h2>Account verification</h2>
@@ -652,14 +444,13 @@ footer{text-align:center;color:#697263;font-size:11px;padding:25px 0}
         </select>
        </div>
        <div class="field"><label>Upload document</label><input type="file" id="verificationFile" accept="image/*,.pdf" required></div>
-       <div class="notice warning">Verification documents must be stored in private Supabase Storage buckets. Only authorised reviewers should access these files.</div>
+       <div class="notice warning">Your document is submitted privately for administrator review. Uploading it does not automatically approve your account.</div>
        <button class="btn">Submit for verification</button>
       </form>
       <div id="verificationMessage"></div>
      </div>
     </section>
 
-    <!-- MOBILITY -->
     <section class="section" id="section-mobility">
      <div class="panel">
       <div class="eyebrow">ZEP SWIPE MOBILITY REWARDS</div>
@@ -695,13 +486,13 @@ footer{text-align:center;color:#697263;font-size:11px;padding:25px 0}
 
 <script>
 /* ==========================================================
-   CONFIGURATION
-   Use your Supabase public anon/publishable key only.
-   Never put service_role or Paystack secret keys here.
+   ZEP SWIPE ACCOUNT DASHBOARD
+   Browser key: Supabase public anon/publishable key ONLY.
+   Never place service_role or Paystack secret keys here.
 ========================================================== */
 
 const SUPABASE_URL = "https://qhwjtdsbkjfdgwevemiv.supabase.co";
-const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFod2p0ZHNia2pmZGd3ZXZlbWl2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg1MTM2ODQsImV4cCI6MjEwNDA4OTY4NH0.BauF1Ef7dDUu3JRFSwl4WX3-8AYnIAcEC0nk58ryJTo";
+const SUPABASE_ANON_KEY = "PASTE_YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY_HERE";
 
 const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 
@@ -712,7 +503,9 @@ let role = "";
 let business = null;
 let dealsCache = [];
 let dailyDone = new Set();
+let latestVerification = null;
 
+/* Helpers */
 function esc(v){
  return String(v ?? "").replace(/[&<>"']/g,c=>({
   "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
@@ -725,7 +518,9 @@ function notify(id,text,type="notice"){
  const el=$(id);if(!el)return;
  el.innerHTML="";
  const d=document.createElement("div");
- d.className="notice "+type;d.textContent=text;el.appendChild(d);
+ d.className="notice "+type;
+ d.textContent=text;
+ el.appendChild(d);
 }
 function roleName(r){
  return ({student:"Student",customer:"Customer",business:"Business",admin:"Administrator"})[r]||r;
@@ -738,10 +533,22 @@ function normaliseRole(r){
 function imageFallback(el,url){
  if(el)el.src=url||"assets/images/zep-logo.jpeg";
 }
+function isVerified(){
+ return role==="admin" || profile.is_verified===true;
+}
+function verificationLabel(){
+ if(role==="admin")return "Admin";
+ if(isVerified())return "Verified";
+ const s=String(profile.verification_status||latestVerification?.status||"").toLowerCase();
+ if(s==="rejected")return "Rejected";
+ if(s==="pending")return "Pending";
+ return "Not verified";
+}
 function openSection(name){
- document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
  const target=$("section-"+name);
- if(target)target.classList.add("active");
+ if(!target || target.classList.contains("hidden"))return;
+ document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+ target.classList.add("active");
  document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.section===name));
  document.querySelectorAll("[data-mobile-section]").forEach(b=>b.classList.toggle("active",b.dataset.mobileSection===name));
  window.scrollTo({top:0,behavior:"smooth"});
@@ -767,14 +574,17 @@ function showRoleElements(){
  document.querySelectorAll(".business-option").forEach(e=>e.hidden=role!=="business");
 }
 
+/* Profile */
 async function loadProfile(){
  const {data,error}=await db.from("profiles").select("*").eq("id",user.id).maybeSingle();
  if(error)throw error;
  if(data)return data;
+
  const initial={
-  id:user.id,email:user.email,
+  id:user.id,
+  email:user.email,
   full_name:user.user_metadata?.full_name||user.user_metadata?.name||"",
-  role:user.user_metadata?.role||"customer"
+  role:normaliseRole(user.user_metadata?.role||"customer")
  };
  const result=await db.from("profiles").insert(initial).select("*").single();
  if(result.error)throw result.error;
@@ -792,7 +602,7 @@ function renderProfile(){
  })[role]||"Your next move starts here.";
  $("roleTag").textContent=roleName(role);
  $("statRole").textContent=roleName(role);
- $("statVerification").textContent=profile.is_verified?"Verified":(profile.verification_status||"Pending");
+ $("statVerification").textContent=verificationLabel();
  $("fullName").value=profile.full_name||"";
  $("phone").value=profile.phone||"";
  $("university").value=profile.university||"";
@@ -801,6 +611,37 @@ function renderProfile(){
  imageFallback($("welcomeAvatar"),profile.avatar_url);
  imageFallback($("profilePreview"),profile.avatar_url);
  imageFallback($("topAvatar"),profile.avatar_url);
+ renderVerificationGuidance();
+}
+
+/*
+ * Publication rules:
+ * - Users may submit service/deal drafts while unverified.
+ * - Every new service/deal is inserted as pending.
+ * - Only administrator-approved listings should be public.
+ * - Students must be verified before applying for jobs.
+ *
+ * is_verified must be changed by a trusted administrator process,
+ * never by this browser page.
+ */
+function renderVerificationGuidance(){
+ const verified=isVerified();
+
+ if(role==="student"){
+  $("serviceVerificationNotice").innerHTML=verified
+   ?'<div class="notice success">Your account is verified. New services will still be reviewed before publication.</div>'
+   :'<div class="notice warning">Your account is not verified yet. You may submit a service for review, but it must remain unpublished until your account and listing are approved. <button type="button" class="btn sm secondary" onclick="openSection(\'verification\')">Verify account</button></div>';
+
+  $("applicationVerificationNotice").innerHTML=verified
+   ?'<div class="notice success">Your account is verified. You can apply for available jobs.</div>'
+   :'<div class="notice warning">You can browse jobs now, but you must complete account verification before applying. <button type="button" class="btn sm secondary" onclick="openSection(\'verification\')">Verify account</button></div>';
+ }
+
+ if(role==="business"){
+  $("dealVerificationNotice").innerHTML=verified
+   ?'<div class="notice success">Your business account is verified. New deals will still be reviewed before publication.</div>'
+   :'<div class="notice warning">Your business is not verified yet. You may submit a deal for review, but it must remain unpublished until your business account and deal are approved. <button type="button" class="btn sm secondary" onclick="openSection(\'verification\')">Verify business</button></div>';
+ }
 }
 
 async function uploadStorage(bucket,file,path){
@@ -830,9 +671,7 @@ async function requireBusinessId(){
  return business.id;
 }
 
-/* DAILY ACTIONS
-   These are useful prompts, not fabricated achievements.
-   Completion is session-only and is not a monetary reward. */
+/* Daily actions */
 function buildDailyTasks(){
  let tasks=[];
  if(role==="student"){
@@ -877,7 +716,7 @@ function updateDailyProgress(){
  $("dailyProgress").style.width=(done/count*100)+"%";
 }
 
-/* QUICK ACTIONS */
+/* Quick actions */
 function buildQuickActions(){
  let cards=[];
  if(role==="student"){
@@ -906,7 +745,7 @@ function buildQuickActions(){
   </div>`).join("");
 }
 
-/* PROFILE FORM */
+/* Profile form */
 $("profileForm").addEventListener("submit",async e=>{
  e.preventDefault();
  const updates={
@@ -918,11 +757,12 @@ $("profileForm").addEventListener("submit",async e=>{
  };
  const {data,error}=await db.from("profiles").update(updates).eq("id",user.id).select("*").single();
  if(error){notify("profileMessage",error.message,"error");return;}
- profile={...profile,...data};renderProfile();
+ profile={...profile,...data};
+ renderProfile();
  notify("profileMessage","Your profile has been updated.","success");
 });
 
-/* PROFILE PHOTO */
+/* Profile picture */
 $("uploadAvatarBtn").addEventListener("click",async()=>{
  const file=$("avatarFile").files[0];
  if(!file){notify("profileMessage","Choose a picture first.","warning");return;}
@@ -933,22 +773,25 @@ $("uploadAvatarBtn").addEventListener("click",async()=>{
   const url=publicUrl("profile-media",path);
   const {error}=await db.from("profiles").update({avatar_url:url,updated_at:new Date().toISOString()}).eq("id",user.id);
   if(error)throw error;
-  profile.avatar_url=url;renderProfile();
+  profile.avatar_url=url;
+  renderProfile();
   notify("profileMessage","Your profile picture has been updated.","success");
  }catch(e){notify("profileMessage","Picture upload failed: "+e.message,"error");}
 });
 
-/* STUDENT SERVICES */
+/* Student services */
 $("serviceForm").addEventListener("submit",async e=>{
  e.preventDefault();
  try{
   const file=$("serviceImage").files[0];
   let image=null;
   if(file){
+   if(file.size>5*1024*1024)throw new Error("Choose an image smaller than 5 MB.");
    const path=makePath(file);
    await uploadStorage("service-images",file,path);
    image=publicUrl("service-images",path);
   }
+
   const row={
    provider_id:user.id,
    title:$("serviceTitle").value.trim(),
@@ -959,11 +802,14 @@ $("serviceForm").addEventListener("submit",async e=>{
    image_url:image,
    status:"pending"
   };
+
   const {error}=await db.from("services").insert(row);
   if(error)throw error;
+
   $("serviceForm").reset();
-  notify("serviceMessage","Your service has been submitted for review.","success");
-  await loadServices();await loadOverviewData();
+  notify("serviceMessage","Your service has been submitted as pending. It will not be publicly listed until the required account and listing approvals are complete.","success");
+  await loadServices();
+  await loadOverviewData();
  }catch(e){notify("serviceMessage","Could not submit service: "+e.message,"error");}
 });
 
@@ -980,7 +826,7 @@ async function loadServices(){
   </div>`).join("");
 }
 
-/* CUSTOMER JOB POSTS */
+/* Customer job posts */
 $("jobForm").addEventListener("submit",async e=>{
  e.preventDefault();
  try{
@@ -1004,7 +850,8 @@ $("jobForm").addEventListener("submit",async e=>{
   if(error)throw error;
   $("jobForm").reset();
   notify("jobMessage","Your job has been submitted.","success");
-  await loadCustomerJobs();await loadOverviewData();
+  await loadCustomerJobs();
+  await loadOverviewData();
  }catch(e){notify("jobMessage","Could not post your job: "+e.message,"error");}
 });
 
@@ -1023,7 +870,8 @@ async function loadCustomerJobs(){
   </div>`).join("");
 }
 async function viewApplications(jobId){
- const box=$("applications-"+jobId);if(!box)return;
+ const box=$("applications-"+jobId);
+ if(!box)return;
  box.innerHTML='<p class="small">Loading applications...</p>';
  const {data,error}=await db.from("job_applications").select("*").eq("job_id",jobId).order("created_at",{ascending:false});
  if(error){box.innerHTML=`<p class="small">${esc(error.message)}</p>`;return;}
@@ -1057,7 +905,7 @@ async function rejectApplication(id){
 window.acceptApplication=acceptApplication;
 window.rejectApplication=rejectApplication;
 
-/* STUDENT JOB DISCOVERY */
+/* Student job discovery */
 async function loadJobs(){
  const box=$("availableJobs");
  const {data,error}=await db.from("jobs").select("*").eq("status","open").order("created_at",{ascending:false}).limit(50);
@@ -1068,10 +916,23 @@ async function loadJobs(){
    <div class="item-top"><div><h3>${esc(j.title)}</h3><p>${esc(j.category||"")} · ${esc(j.location||"")}</p></div><span class="pill">Open</span></div>
    <p>${esc(j.description||"")}</p>
    <p><b>${money(j.budget??j.compensation)}</b> · ${esc(j.work_type||j.employment_type||"")}</p>
-   <button class="btn sm" onclick="applyForJob('${j.id}')">Apply for job</button>
+   ${isVerified()
+    ?`<button class="btn sm" onclick="applyForJob('${j.id}')">Apply for job</button>`
+    :'<button class="btn secondary sm" type="button" onclick="openSection(\'verification\')">Verify to apply</button>'}
   </div>`).join("");
 }
 async function applyForJob(jobId){
+ /* Recheck the current profile before every application attempt. */
+ const {data:current,error:profileError}=await db.from("profiles").select("is_verified").eq("id",user.id).single();
+ if(profileError){alert("Could not confirm your verification status. Please try again.");return;}
+ if(current?.is_verified!==true){
+  profile.is_verified=false;
+  renderProfile();
+  alert("Please complete account verification before applying for jobs.");
+  openSection("verification");
+  await loadJobs();
+  return;
+ }
  const note=prompt("Write a short message explaining why you are suitable for this job:");
  if(note===null)return;
  const {error}=await db.from("job_applications").insert({
@@ -1094,7 +955,7 @@ async function loadApplications(){
   ${a.status==="accepted"?'<p class="small">Your application is marked accepted. Chat access also requires verified payment and backend authorisation.</p>':""}</div>`).join("");
 }
 
-/* BUSINESS DEALS */
+/* Business deals */
 $("dealForm").addEventListener("submit",async e=>{
  e.preventDefault();
  try{
@@ -1102,13 +963,16 @@ $("dealForm").addEventListener("submit",async e=>{
   const type=$("dealType").value;
   const coupon=$("couponCode").value.trim()||null;
   if(type==="coupon"&&!coupon){notify("dealMessage","Enter a coupon code for this coupon listing.","warning");return;}
+
   const file=$("dealImage").files[0];
   let image=null;
   if(file){
+   if(file.size>5*1024*1024)throw new Error("Choose an image smaller than 5 MB.");
    const path=makePath(file);
    await uploadStorage("business-deal-images",file,path);
    image=publicUrl("business-deal-images",path);
   }
+
   const row={
    business_id:businessId,
    title:$("dealTitle").value.trim(),
@@ -1122,11 +986,14 @@ $("dealForm").addEventListener("submit",async e=>{
    redemption_limit:$("dealLimit").value?Number($("dealLimit").value):null,
    status:"pending"
   };
+
   const {error}=await db.from("business_deals").insert(row);
   if(error)throw error;
+
   $("dealForm").reset();
-  notify("dealMessage","Your deal has been submitted for review.","success");
-  await loadDeals();await loadOverviewData();
+  notify("dealMessage","Your deal has been submitted as pending. It will not be publicly listed until the required account and deal approvals are complete.","success");
+  await loadDeals();
+  await loadOverviewData();
  }catch(e){notify("dealMessage","Could not submit your deal: "+e.message+". Check the business profile, table columns and storage policies.","error");}
 });
 
@@ -1156,7 +1023,7 @@ function updateDealStats(){
  $("dealPublished").textContent=dealsCache.filter(d=>["approved","active","published"].includes(String(d.status||"").toLowerCase())).length;
 }
 
-/* BUSINESS SUBSCRIPTION */
+/* Business subscription */
 async function loadSubscription(){
  const el=$("subscriptionDetails");
  try{
@@ -1175,38 +1042,83 @@ $("subscribeBtn").addEventListener("click",()=>{
  notify("subscriptionMessage","Subscription checkout must be connected to your secure Paystack backend. This page does not collect card details.","warning");
 });
 
-/* VERIFICATION */
+/* Verification */
 async function loadVerification(){
  const box=$("verificationStatus");
  const {data,error}=await db.from("account_verifications").select("*")
   .eq("user_id",user.id).order("created_at",{ascending:false}).limit(1);
- if(error){box.textContent="Verification status unavailable: "+error.message;return;}
- if(!data?.length){box.textContent="Not submitted. Upload your document to request account verification.";return;}
- const v=data[0];
- box.textContent=`Latest status: ${v.status||"pending"}. ${v.admin_note||""}`;
- box.className="notice "+(v.status==="approved"?"success":v.status==="rejected"?"error":"warning");
+
+ if(error){
+  box.textContent="Verification status unavailable: "+error.message;
+  box.className="notice warning";
+  return;
+ }
+
+ latestVerification=data?.[0]||null;
+
+ /* profiles.is_verified is the authoritative publishing permission.
+    A document row marked approved alone does not grant access. */
+ const status=latestVerification?.status||profile.verification_status||"not submitted";
+
+ if(profile.is_verified===true){
+  box.textContent="Your account is verified. You can use the verified features available to your account.";
+  box.className="notice success";
+ }else if(status==="rejected"){
+  box.textContent="Your latest verification was rejected. "+(latestVerification?.admin_note||"Please review your documents and submit again.");
+  box.className="notice error";
+ }else if(status==="pending"){
+  box.textContent="Your verification is awaiting administrator review. You can continue using the marketplace while you wait.";
+  box.className="notice warning";
+ }else{
+  box.textContent="Your account has not been verified yet. Submit your document to request verification.";
+  box.className="notice warning";
+ }
+
+ renderProfile();
+ if(role==="student"){
+  renderVerificationGuidance();
+  await loadJobs();
+ }
 }
+
 $("verificationForm").addEventListener("submit",async e=>{
  e.preventDefault();
  try{
+  if(isVerified()){
+   notify("verificationMessage","Your account is already verified.","success");
+   return;
+  }
+
   const file=$("verificationFile").files[0];
   const type=$("verificationType").value;
   if(!file||!type)throw new Error("Choose a document and document type.");
+  if(file.size>10*1024*1024)throw new Error("Your document must be smaller than 10 MB.");
+
+  const allowed=["image/jpeg","image/png","image/webp","application/pdf"];
+  if(!allowed.includes(file.type))throw new Error("Upload a JPG, PNG, WEBP or PDF document.");
+
   const bucket=role==="student"?"student-verification-documents":"business-verification-documents";
   const path=makePath(file);
+
   await uploadStorage(bucket,file,path);
+
   const {error}=await db.from("account_verifications").insert({
-   user_id:user.id,role,document_type:type,document_path:path,
-   status:"pending",submitted_at:new Date().toISOString()
+   user_id:user.id,
+   role,
+   document_type:type,
+   document_path:path,
+   status:"pending",
+   submitted_at:new Date().toISOString()
   });
   if(error)throw error;
+
   $("verificationForm").reset();
-  notify("verificationMessage","Your document has been submitted for review.","success");
+  notify("verificationMessage","Your document has been submitted for administrator review. Your account will remain unverified until an administrator approves it.","success");
   await loadVerification();
  }catch(e){notify("verificationMessage","Verification submission failed: "+e.message,"error");}
 });
 
-/* MOBILITY REWARDS */
+/* Mobility rewards */
 async function loadMobility(){
  const box=$("mobilityStatus");
  const {data,error}=await db.from("mobility_reward_claims").select("*")
@@ -1232,7 +1144,7 @@ $("mobilityForm").addEventListener("submit",async e=>{
  }catch(e){notify("mobilityMessage","Could not submit your claim: "+e.message,"error");}
 });
 
-/* DISCOVERY FEED */
+/* Discovery */
 async function loadDiscoveryServices(){
  const box=$("discoveryFeed");
  box.innerHTML='<div class="empty">Loading student services...</div>';
@@ -1260,21 +1172,24 @@ async function loadDiscoveryDeals(){
 }
 window.loadDiscoveryDeals=loadDiscoveryDeals;
 
-/* OVERVIEW DATA */
+/* Overview */
 async function loadOverviewData(){
  let count=0,recent=[];
  try{
   if(role==="student"){
    const {data}=await db.from("services").select("id,title,status,created_at").eq("provider_id",user.id).order("created_at",{ascending:false}).limit(5);
-   recent=data||[];count=recent.length;
+   recent=data||[];
+   count=recent.length;
   }else if(role==="customer"){
    const {data}=await db.from("jobs").select("id,title,status,created_at").eq("customer_id",user.id).order("created_at",{ascending:false}).limit(5);
-   recent=data||[];count=recent.length;
+   recent=data||[];
+   count=recent.length;
   }else if(role==="business"){
    if(!business)await getBusiness();
    if(business){
     const {data}=await db.from("business_deals").select("id,title,status,created_at").eq("business_id",business.id).order("created_at",{ascending:false}).limit(5);
-    recent=data||[];count=recent.length;
+    recent=data||[];
+    count=recent.length;
    }
   }
  }catch(e){console.warn("Overview:",e.message);}
@@ -1286,42 +1201,61 @@ async function loadOverviewData(){
   <span class="pill">${esc(x.status||"pending")}</span></div>`).join("");
 }
 
-/* INITIALISE */
+/* Initialise */
 async function initialise(){
  if(SUPABASE_ANON_KEY.includes("PASTE_YOUR")){
   $("loading").innerHTML='<div class="notice warning">Add your Supabase public anon/publishable key in the configuration before using this dashboard.</div>';
   return;
  }
+
  const {data:{user:authUser},error}=await db.auth.getUser();
  if(error)throw error;
+
  if(!authUser){
-  $("loading").classList.add("hidden");$("loginNotice").classList.remove("hidden");return;
+  $("loading").classList.add("hidden");
+  $("loginNotice").classList.remove("hidden");
+  return;
  }
+
  user=authUser;
  profile=await loadProfile();
  role=normaliseRole(profile.role||user.user_metadata?.role||"customer");
+
+ if(!["student","customer","business","admin"].includes(role)){
+  throw new Error("Your account role is not recognised. Please contact Zep Swipe support.");
+ }
+
  $("loading").classList.add("hidden");
  $("dashboard").classList.remove("hidden");
+
  showRoleElements();
  renderProfile();
  buildDailyTasks();
  buildQuickActions();
 
+ /* Load verification before presenting role-specific actions. */
+ await loadVerification();
+
  if(role==="student"){
-  await Promise.all([loadServices(),loadJobs(),loadApplications()]);
+  await Promise.all([loadServices(),loadApplications()]);
+  await loadJobs();
  }
+
  if(role==="customer")await loadCustomerJobs();
+
  if(role==="business"){
   try{await getBusiness();}catch(e){console.warn(e.message);}
   await Promise.all([loadDeals(),loadSubscription()]);
  }
- await Promise.all([loadVerification(),loadMobility(),loadOverviewData()]);
+
+ await Promise.all([loadMobility(),loadOverviewData()]);
 }
 
 $("signOutBtn").addEventListener("click",async()=>{
  await db.auth.signOut();
  location.href="auth.html";
 });
+
 $("year").textContent=new Date().getFullYear();
 
 initialise().catch(e=>{
